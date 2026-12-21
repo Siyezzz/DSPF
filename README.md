@@ -2,6 +2,8 @@
 
 **A verifiable monthly equity-style monitoring service.**
 
+**Status: preserved provisional prototype, not the selected final-product idea.** The core high-minus-low question is derived from the supplied pandas exercise, so it does not meet the owner's requirement for a financial product independent of lecture exercises. New implementation files and tests do not establish independent product originality. Further StyleScope product development is paused for a different customer problem; see the [complete 154-page lecture application audit](docs/lecture-application-audit.md) for provenance, applied methods, remaining gaps, and alternatives.
+
 StyleScope combines **investment style** with **scope**, a tool for examining something closely. Here, investment style means grouping stocks by characteristics such as company size and book-to-market. High book-to-market is used as a value-style proxy; low book-to-market is used as a growth-style proxy. These classifications are not claims about whether a stock is fairly valued.
 
 ## Company, customer, and product
@@ -21,15 +23,15 @@ The longer-term company ambition is recurring coverage across multiple portfolio
 
 ## Current implementation
 
-This project is being built from scratch in lecture order. The earlier course exercises remain unchanged in their own repositories.
+The implementation was written in a separate repository following lecture methods. Its financial question reuses an exercise concept; it must not be described as an independent final-project idea. The earlier course exercises remain unchanged in their own repositories. The company and product sections above preserve the prototype's original proposal, rather than an approved replacement direction.
 
 | Milestone | Status |
 | --- | --- |
-| Company, customer, question, and quality contract | Defined below and in the task brief |
+| Company, customer, question, and quality contract | Prototype defined; independent final-product decision pending |
 | Deterministic monthly evidence calculation | Implemented; run and check commands below |
-| GPT research and independent Critic team | Planned, not implemented |
-| Controller gates, persistent state, and recovery | Planned, not implemented |
-| Reviewed report delivery and evaluated improvement | Planned, not implemented |
+| GPT research and independent Critic team | Proposed; redesign for the independent product before implementation |
+| Controller gates, persistent state, and recovery | Proposed, not implemented |
+| Reviewed report delivery and evaluated improvement | Proposed, not implemented |
 
 The current program produces JSON evidence, not an AI-written brief. It does not call a model, run an agent team, connect to a broker, or predict future returns. This foundation alone is not the completed final project.
 
@@ -88,7 +90,7 @@ The agent stage will use GPT in the current VS Code/Copilot environment rather t
 
 The local and online QT specifications differ in packaging and some review details. This project uses their workflow principles for a monitoring company; it does not claim to implement the full QT trading-research specification or its commands.
 
-See [the task brief and staged implementation contract](docs/plans/task.md) for the lecture sequence, role contracts, proposed state machine, and acceptance demonstrations.
+See [the task brief and staged implementation contract](docs/plans/task.md) for the preserved prototype contract and proposals, and [the page-by-page audit](docs/lecture-application-audit.md) for every lecture page's actual application or reasoned disposition. An introductory page, host alternative, or optional output format need not become a product feature.
 
 ## File guide
 
@@ -99,10 +101,12 @@ See [the task brief and staged implementation contract](docs/plans/task.md) for 
 - [Saved synthetic packet](examples/synthetic-2020-02.json): actual CLI output, not an agent run or historical investment evidence.
 - [Verification record](docs/verification.md): executed checks, limitations, and remaining work.
 - [Engineering instructions](AGENTS.md): shareable coding and evidence rules.
+- [Lecture application audit](docs/lecture-application-audit.md): all 154 pages, originality finding, evidence gaps, and independent alternatives.
+- [Git workflow](docs/git-workflow.md): explicit staging, focused checks, meaningful commits, safe push, and remote verification.
 
 ## Submission and repository status
 
-Intended upstream repository: <https://github.com/Siyezzz/DSPF>. Remote synchronization is pending; this local build is not a successful checkout of the upstream history. Existing local exercises and the remote repository have not been replaced or rewritten.
+Repository: <https://github.com/Siyezzz/DSPF>. The project uses the dedicated `final-project` branch and the existing SSH authentication. Local development history and the unrelated upstream scaffold history are preserved separately; publishing this branch does not replace remote `main` or rewrite either history. Follow the [Git workflow](docs/git-workflow.md); successful publication requires a verified remote commit, not merely a configured remote.
 
 Before final submission, identify the student by their confirmed name and student ID, finish the agent workflow, preserve meaningful development commits, and create `studentID-aic.zip` from the actual local project including the complete hidden `.git` directory. Do not use GitHub Download ZIP or `git archive`. Exclude credentials and private notes from both files and history. The current foundation is not ready to package as the final submission.
 

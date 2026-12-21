@@ -4,6 +4,8 @@
 
 Executed on 2026-12-21 using Python 3.14.3 on Windows, with no third-party Python packages or model calls. This record covers stages 0-2 of the [build contract](plans/task.md). It is not evidence of an implemented agent team or a completed final project.
 
+Subsequent originality review found that this prototype extends the supplied pandas exercise. These checks remain valid for the preserved calculator; they do not establish an independent final-product idea. See the [lecture application audit](lecture-application-audit.md) for the finding and the outstanding product decision. Documentation-only audit changes do not represent a fresh execution of the financial tests.
+
 Run from the project root in PowerShell:
 
 ```powershell
@@ -56,13 +58,24 @@ Both spreads increased but remained negative: high book-to-market portfolios sti
 
 The course input remains outside this repository. A reviewer can reproduce the synthetic checks offline, but cannot reproduce this course-data check from this repository alone until an appropriately documented, redistributable input is supplied.
 
+## Lecture audit and publication checks
+
+The documentation-only audit was checked separately from the financial program:
+
+- PASS: exactly 154 unique page rows, covering Lecture 1 pages 1-40 and Lectures 2 and 3 pages 1-57 without missing or duplicate page identifiers.
+- PASS: all 35 relative Markdown links across the six changed documentation files resolved in the local course layout. The two provenance links outside this repository are local course references; they are not included in a remote checkout.
+- PASS: `git diff --check` reported no whitespace errors. The staged diff is inspected again before committing.
+- PASS: existing SSH authentication identified Siyezzz, and a full fetch retrieved the two existing remote branches. Local prototype history and upstream scaffold history have no common ancestor; a separate `final-project` publication branch preserves both.
+
+This audit does not rerun the unchanged financial suite or prove any proposed agent behavior. A push is complete only after the remote branch's object ID matches the local commit, as required by the [Git workflow](git-workflow.md).
+
 ## Not checked or not implemented
 
 - Other Python versions and operating systems.
 - Source units, publication times, revision history, and redistribution permission for the course data.
 - Actual GPT delegation, agent permissions, independent model review, report quality, and human-approved delivery.
 - Persistent controller state, pause/recovery, stale-review invalidation, recurring updates, and evaluated Evo changes.
-- Remote synchronization and reconciliation with the existing GitHub repository history.
+- Final-product integration with remote `main`. The separate histories have since been inspected and fetched; publication uses the dedicated branch described in the [Git workflow](git-workflow.md), without claiming a merge of those histories.
 - Final identity details, submission archive, archive extraction, and a full offline final-project review.
 
 These are outstanding work, not passing checks. The proposed agent/controller design requires owner review before the long-running implementation begins.

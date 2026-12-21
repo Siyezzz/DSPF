@@ -1,5 +1,7 @@
 # StyleScope: Task Brief and Build Contract
 
+**Scope correction:** This is the preserved contract for an exercise-derived prototype. The supplied pandas notebook already asks for the small high-minus-low spread, so extending it to both size groups and months does not satisfy the owner's independent final-project requirement. See the [154-page lecture application audit](../lecture-application-audit.md). The tested calculator and history are retained; further product implementation is paused for an independent customer problem. Sections below record the old proposal and are not approval to build it unchanged. The replacement must receive a new mandate, source model, and minimal justified team contract.
+
 ## 1. Mandate
 
 Build a recurring monthly equity-style monitoring service for student investment-fund analysts. The narrow prototype question is:
@@ -10,7 +12,9 @@ The deliverable is ultimately a reviewed monthly brief and its reproducible evid
 
 Do not add strategy optimization, live execution, accounts, billing, a database server, or a custom chat application to establish this workflow. They do not address the current customer question.
 
-## 2. Lecture-by-lecture sequence
+## 2. Preserved lecture-level sequence
+
+This table is a coarse build sequence, not the requested page-by-page account. The [complete audit](../lecture-application-audit.md) considers all 154 lecture pages and distinguishes existing evidence from proposed work.
 
 | Stage | Lecture method | Concrete work | Exit condition |
 | --- | --- | --- | --- |
@@ -44,7 +48,7 @@ Return one JSON object with `schema_version`, `source`, `requested_month`, `prev
 
 The source digest binds the entire file, including later observations. A future row changing that digest does not mean the selected month's numerical values changed. Releasing a report still requires exact version binding.
 
-The first fixture uses synthetic values. Its identity must remain visible in documentation and run evidence. The course input may be used locally for a historical demonstration, but final packaging needs a documented input snapshot whose redistribution is appropriate.
+The first fixture uses synthetic values. Its identity must remain visible in documentation and run evidence. The recorded course replay is preserved historical verification of this prototype, not an input proposal or originality claim for the independent final product. Do not extend the lecture dataset or question as the new product; its source model and any redistribution permissions must be specified separately.
 
 ### Planned customer delivery
 
@@ -92,7 +96,7 @@ flowchart TD
     E --> V[Independent evaluation and owner adoption]
 ```
 
-The distinct Critic roles may run in parallel because they receive the same frozen candidate. Drafting depends on verified evidence; delivery depends on all reviews and owner approval. A changed draft or evidence version invalidates earlier acceptance.
+The distinct Critic roles may run in parallel because they receive the same frozen candidate. Drafting depends on verified evidence; delivery depends on all reviews and owner approval. A changed draft or evidence version invalidates earlier acceptance. This team is an unimplemented proposal: Lecture 3 page 10 favors the smallest team with a real benefit. Reconsider the number of roles for the replacement rather than building this diagram merely to match the reference example.
 
 ## 5. Proposed controller rules for review
 
@@ -101,7 +105,7 @@ The distinct Critic roles may run in parallel because they receive the same froz
 - Findings route to `changes_requested`, then a new candidate. `blocked`, `cancelled`, and `exhausted` are explicit non-success outcomes.
 - Pausing preserves `resume_from`. After interruption, reconcile pending dispatches and returned artifacts before resuming. Quarantine duplicate, stale, or identity-mismatched returns.
 - Freeze input identity, run ID, candidate ID, role request IDs, engine version, and artifact identities. A report cannot inherit approval from another version.
-- Follow QT's reference idea of two clean full review rounds on the same candidate. Each round includes both Critic roles in fresh contexts. A candidate edit resets the clean-review count.
+- Consider QT's reference idea of two clean full review rounds on the same candidate. Each round includes both Critic roles in fresh contexts. A candidate edit resets the clean-review count. This is a reference policy choice, not a final-brief requirement; the replacement contract must justify its own review depth and cost.
 - Proposed bounds: at most two repair cycles and six full review rounds per run. An initial failed review, a repair, and two clean reviews need at least three rounds. Budget exhaustion never becomes approval.
 - New month or changed evidence is an explicit update case, not silent mutation of an accepted delivery. Duplicate triggers must not cause duplicate customer deliveries.
 - Release requires a human approval naming the frozen candidate. Evo adoption requires a separate human approval; a good monthly brief does not authorize changing the system.
@@ -119,7 +123,7 @@ These rules are a proposed implementation contract, not a claim that the control
 4. Add extreme future observations and confirm selected numerical results do not change.
 5. Reject missing months, duplicate dates, duplicate/missing columns, malformed rows, invalid dates, and invalid selected numbers.
 6. Check repeated successful CLI invocations produce identical JSON and invalid CLI input produces nonzero exit, stderr, and empty stdout.
-7. Run the calculation against the unchanged local course CSV and independently check the selected source rows. Preserve the unknown-unit/publication-time caveat.
+7. Preserve the already executed course-data replay and independent source-row check with their unknown-unit/publication-time caveat. This historical check does not establish an independent final-product question.
 
 ### Agent and long-running workflow
 
@@ -140,6 +144,7 @@ Record an actual observed weakness, a scoped candidate change, baseline/candidat
 - Include company brief, annotated workflow diagram, role/tool/permission contracts, prompts, skills, configuration examples, implementation, and inputs/outputs.
 - Document commands, dependencies, limitations, verification, update, recovery, and Evo evidence. Clearly separate replay from fresh model execution.
 - Preserve genuine development commits and the complete non-shallow local Git history. Resolve upstream synchronization without overwriting either existing history.
+- Follow the [Git workflow](../git-workflow.md): work on `final-project`, stage exact task files, commit checked work, push without force, and verify the remote object ID. Keep existing upstream branches unchanged.
 - Verify a self-contained input and saved evidence package can be reviewed offline. Fresh model runs may require the reviewer's own host access; say so explicitly.
 - Commit final changes, inspect tracked content and history for secrets, then create `studentID-aic.zip` including the actual `.git` directory.
 - Inspect the extracted archive in a separate directory and rerun the documented offline checks before submission.

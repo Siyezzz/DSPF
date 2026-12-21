@@ -6,4 +6,6 @@
 - Document source, observation period, units, and limitations. Do not describe synthetic data or historical replays as live investment results.
 - Verify the requested behavior, record actual results, and distinguish proposed features from implemented ones.
 - Keep credentials, machine configuration, and private session notes out of Git and submission packages.
+- Transfer lecture engineering methods, not exercise datasets, financial questions, or demo products. Do not claim independent originality for an exercise extension.
+- Follow docs/git-workflow.md: stage only task files, commit verified work with meaningful messages, push to final-project without force, and verify the remote commit. Preserve existing upstream branches.
 
