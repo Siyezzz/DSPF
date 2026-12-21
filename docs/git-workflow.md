@@ -35,7 +35,7 @@ git diff --check
 git diff
 ```
 
-Inspect staged content for credentials, customer information, private notes, unintended input files, generated state, and unrelated changes. Ignore rules do not prove that files or history are safe. Only deliberate, sanitized synthetic examples belong in public `runs/` evidence.
+Inspect staged content for credentials, customer information, private notes, unintended input files, generated state, and unrelated changes. Ignore rules do not prove that files or history are safe. Public evidence, including any `runs/` examples, may contain deliberate sanitized synthetic examples or owner-approved factual numeric research extracts and derived briefs. Record provenance, visible declared assumptions and exact scope, and distinguish synthetic inputs, prepared replays and actual host executions. Export does not automatically authorize publication. This narrow approval does not establish a provider redistribution licence. Raw provider archives, unrelated private source and full private operating state remain excluded; never force-add ignored evidence merely to publish a result.
 
 ## Stage exact files and commit
 
@@ -75,4 +75,4 @@ git clone --branch final-project git@github.com:Siyezzz/DSPF.git
 
 ## Delivery packages
 
-A Git push and a portable research archive are separate deliverables. Package only authorized source, synthetic or redistributable examples, reviewed outputs, manifests, and documented dependencies. Exclude customer information, credentials, private state, environments, and personal notes. Inspect extraction and perform the advertised offline checks before claiming portability. If a handover requires Git history, verify it separately; source archives do not automatically contain it, and raw local Git configuration can contain private machine settings.
+A Git push and a portable research archive are separate deliverables. Package only authorized implementation source, synthetic examples or deliberately approved factual numeric research extracts, released briefs, manifests, and documented dependencies. Carry provenance, declared assumptions and exact scope with approved extracts. Exclude raw provider archives, unrelated private source, customer information, credentials, full private operating state, environments, and personal notes. Inspect extraction and perform the advertised offline checks before claiming portability. If a handover requires Git history, verify it separately; source archives do not automatically contain it, and raw local Git configuration can contain private machine settings.

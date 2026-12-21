@@ -88,6 +88,15 @@ class AnalyticsTests(unittest.TestCase):
         rows = [[row[0], *(format(Decimal(value) / 100, "f") for value in row[1:])] for row in self.rows]
         request["scenarios"][0]["shocks"] = {key: format(Decimal(value) / 100, "f") for key, value in request["scenarios"][0]["shocks"].items()}
         decimal = self.run_analysis(request, rows)
+        for units, result in (("percent", baseline), ("decimal", decimal)):
+            with self.subTest(units=units):
+                limitations = " ".join(result["limitations"])
+                self.assertIn(f"Requested {units} units permit compounding", limitations)
+                self.assertIn("does not independently verify", limitations)
+                self.assertNotIn("Source units block", limitations)
+                for metric_id in ("horizon.3.portfolio", "portfolio.max_drawdown", "portfolio.annualized_volatility", "scenario.small-value-pressure.portfolio"):
+                    self.assertIn(metric_id, result["metrics"])
+                    self.assertNotIn(metric_id, {item["metric_id"] for item in result["unavailable"]})
         for key in ("portfolio.monthly_return", "horizon.3.portfolio", "horizon.3.active", "scenario.small-value-pressure.portfolio", "portfolio.max_drawdown"):
             self.assertEqual(Decimal(decimal["metrics"][key]["value"]) * 100, Decimal(baseline["metrics"][key]["value"]))
         with localcontext() as context:
@@ -197,6 +206,8 @@ class AnalyticsTests(unittest.TestCase):
     def test_source_units_and_short_history_report_unavailable_metrics(self) -> None:
         request = {**self.request, "units": "source", "scenarios": []}
         result = self.run_analysis(request)
+        self.assertIn("Source units are undeclared", " ".join(result["limitations"]))
+        self.assertNotIn("units permit compounding", " ".join(result["limitations"]))
         self.assertEqual(result["metrics"]["portfolio.monthly_return"]["value"], "1.9")
         self.assertEqual(result["metrics"]["horizon.1.portfolio"]["value"], "1.9")
         self.assertTrue(all("wealth" not in key and "drawdown" not in key for row in result["observations"] for key in row))

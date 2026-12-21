@@ -290,7 +290,11 @@ def analyze(request: dict[str, object], source: Path) -> dict[str, object]:
                 f"At most 12 consecutive monthly observations enter calculations: {periods[0]} through {month}. Future observations never enter metrics.",
                 "The digest binds every raw source byte, including rows outside the observation window; the source is read without modification.",
                 "Observation dates and retrieval metadata do not establish publication timing or point-in-time availability; publication timing is unknown.",
-                "Percent/decimal calculations follow the requested unit declaration; the normalized CSV does not independently verify units. Source units block compounding, wealth risk and scenarios.",
+                (
+                    "Source units are undeclared: compounded horizons, wealth risk and scenarios are unavailable. See unavailable for metric-specific reasons."
+                    if units == "source" else
+                    f"Requested {units} units permit compounding, wealth risk and scenarios, subject to observation coverage; the normalized CSV does not independently verify this unit declaration. Calculated values use that assumption; unavailable lists missing metrics and their reasons."
+                ),
                 "Percent returns, drawdowns and volatility use %; percent-unit spreads and portfolio-minus-benchmark differences use percentage points. Decimal amounts and all sleeve weights are fractions.",
                 "Drawdown is a nonnegative loss magnitude measured from unit wealth 1 immediately before the selected window, including any first-month loss.",
                 "Annualized volatility is historical realized sample volatility with ddof=1 times sqrt(12), using only the selected observations; it is not a forecast.",

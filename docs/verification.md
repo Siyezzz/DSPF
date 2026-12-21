@@ -8,23 +8,22 @@ The predecessor calculator's actual recorded checks are preserved in the [dated 
 
 | Check | Status | Evidence required before completion |
 | --- | --- | --- |
-| Documentation consistency, relative links, and whitespace | Checked 2026-12-21 | Eight Markdown files checked; relative links resolve and PowerShell samples parse; no whitespace, fence or editor findings; scoped `git diff --check` clean |
-| Integrated regression suite | 29 tests passed in 7.075 seconds, reported 2026-12-21 | Latest complete-suite result supersedes the earlier 28-test report; documentation task did not rerun it |
-| Legacy calculator regression | Included in reported integrated run | Preserve the existing legacy cases; the 29-test result is separate from the earlier historical 14-test record |
-| Tiltwise CLI and request schema | Intake/dispatch, actual analyst rejection/acceptance, manual recovery and preliminary packaging reported | Writer completion, reviews, release/export and remaining invalid-request checks still required |
-| Multi-horizon style analytics | Exact October evidence reproduction reported; broader acceptance pending | Independent numeric checks, insufficient history, missing months, rejection of provider tokens `-99.99`/`-999`, verified unit conversion, and unknown-unit compounding rejection |
-| Portfolio and benchmark diagnostics | Pending | Weight validation, visible unclassified weight, mapping and benchmark reconciliation, compatible periods/units |
-| Declared scenarios | Pending | Hand-checkable conditional calculations with assumptions and hypothetical labels |
-| Controller gates | Genuine September rejection and October acceptance/idempotent repeat reported; seven workflow tests passed | September pending job preserved; October writer job persisted; remaining operating rejection/review paths still required |
-| Independent reviews and bounded repair | Pending | Both critics pass two rounds in distinct contexts on the same frozen candidate; rejection/repair and exhausted-budget outcomes |
+| Documentation consistency, relative links, and whitespace | Checked 2026-12-21 | Eight Markdown files, 50 relative links and 19 PowerShell samples checked; no whitespace, fence, stale-status or editor findings; scoped `git diff --check` clean |
+| Integrated regression suite | 30 tests passed in 8.667 seconds, reported 2026-12-21 | Supersedes the earlier 29-test result; three focused tests reproduced four failures before the fix; documentation task did not rerun the suite |
+| Legacy calculator regression | Included in reported integrated run | Preserve the existing legacy cases; the 30-test result is separate from the historical 14-test record |
+| Tiltwise CLI and request schema | Four real invalid-input rejections, original workflows through ready, and analyst dispatch/acceptance boundaries reported | Exact analyst-only `minItems=1`/`maxItems=30` adopted; fresh correction, release/export and broader boundary coverage remain distinct |
+| Multi-horizon, portfolio and benchmark analytics | Independent real-source numeric checks and frozen-run reproduction reported for both original months | 32 exact rational metrics per month plus independently computed drawdown/sample-standard-deviation risk matching within `1e-13`; does not establish arbitrary-source correctness |
+| Declared units and scenarios | Percent/decimal/source regression included; mode-specific limitations corrected | Declared percent/decimal permits supplied calculations under that assumption and adequate history; source mode blocks unit-dependent metrics; preserve coverage/scenario caveats |
+| Controller gates | Historical September rejection, October acceptance/idempotency and both originals reaching ready reported | Exact pending job preservation retained; clean returns do not establish semantic correctness; remaining operating rejection/budget paths not all demonstrated |
+| Independent reviews and bounded repair | Genuine writers and four clean reviews each on the original candidates; owner rejected their substantive usefulness | Preserve passes and failure: both briefs falsely blocked available metrics; fresh correction and four fresh reviews pending; exhausted-budget outcome remains separate |
 | Native host adapter | Launch blocked; model execution unverified | Syntax and bounded bootstrap/import checks reported successful; current host launch provider rejects the extension before Node starts |
-| Manual host execution and reusable skills | Two genuine peer analysts executed and responses fully retrieved | September 31-ID return rejected; October 27-ID return accepted; traces show saved-job reads; tools available, limits instructional |
+| Manual host execution and reusable skills | Genuine original analyst/writer/critic flows completed through ready | Saved-job reads observed; peer tools available and limits instructional, not a sandbox; fresh corrected completion pending |
 | Recovery | October controller resumed: revision 3 paused to revision 4 working | Original pending analyst job and evidence digest verified unchanged; full workflow recovery remains pending; no native pause claimed |
 | Recurring update | Pending | New period or changed source creates a separately reviewed case; prior delivery remains identifiable |
-| Owner-authorized research release | Pending | Exact reviewed candidate, both critics' passes in both rounds, owner record, and complete delivery manifest |
+| Owner-authorized research release | Withheld on both originals | Ready revisions 13/15 and four passes each did not justify release; no release/export or final rendered delivery claimed |
 | Standalone export verifier | Focused regression and seven workflow tests passed, reported 2026-12-21 | Checks source/request/evidence reproduction and release/manifest/candidate/four-review/receipt/job bindings; actual service delivery verification remains pending |
 | Package portability and privacy | Preliminary company archive and filename-only privacy checks passed; final acceptance pending | Scoped extraction/history/offline/path checks below do not verify final delivery or attest arbitrary secret absence |
-| Reusable improvement | Pending | Observed weakness, fixed criteria, baseline/candidate evidence on separate cases, independent evaluation, adoption or retention decision |
+| Reusable improvement | `focus-range-v1` completed, independently evaluated and exact analyst-only schema alignment adopted | Four held-out outputs all passed; rollback and 55 hashes checked; no demonstrated reliability/performance gain or semantic writer fix |
 | Other Python versions and operating systems | Unverified | Named environments and actual results |
 
 Pending means no passing result is asserted here. Replace a row only after execution, with date, command, environment, artifact identity, result, and remaining limits. Record failures as well as successes. Distinguish deterministic checks, a replay with prepared returns, and a fresh host-backed workflow.
@@ -35,28 +34,43 @@ The native adapter and five reusable skills are included. The integration specia
 
 Both earlier lightweight `explore` research attempts ended before any model turn with `total_turns: 0` and HTTP 400, `The requested model is not supported.` No analyst output exists from them; they are failed launch attempts, not executed research or running work. Native launch and lightweight explore launch are unavailable in this environment.
 
-The integration owner reports two genuine analyst executions through host `create_session` peers using the current supported provider without a model override. Both responses are fully retrieved, and actual traces show the peers reading the saved full jobs. Tools are available; limits are instructions, not enforced read-only access, `tools: []`, native journaling or native memoization. Only the native adapter declares `tools: []`. The [manual recipe](workflow.md#manual-host-io-recipe) records this route separately from failed native/lightweight launches.
+The coordinator reports genuine analyst, writer and critic execution through host `create_session` peers using the current supported provider without a model override, completing both original cases through ready. Actual traces show saved full-job reads. Tools are available; limits are instructions, not a sandbox, enforced read-only access, `tools: []`, native journaling or native memoization. Only the native adapter declares `tools: []`. The [manual recipe](workflow.md#manual-host-io-recipe) records this route separately from failed native/lightweight launches.
 
-| Review month | Run ID | Analyst job ID | Latest reported observation |
+| Review month | Original run ID | Ready revision | Frozen candidate SHA-256 |
 | --- | --- | --- | --- |
-| 2026-09 | `8369e8b330f27f2c16f61e60` | `22d3e36eade3fbe6619d9445` | Genuine peer returned 31 focus IDs; unchanged controller rejected the return and verified exact pending job preserved |
-| 2026-10 | `fc95099f00b96b1dab79aeff` | `9ce8633050c58b49f4828148` | Genuine peer returned 27 focus IDs; accepted, identical repeat idempotent; writer job `76ce259fb9bd0f5fc67456c3` persisted |
+| 2026-09 | `8369e8b330f27f2c16f61e60` | 13 | `1414fb4621be24512999345e376b421bce111929e7ee3478505c4b49e4ce45f4` |
+| 2026-10 | `fc95099f00b96b1dab79aeff` | 15 | `f6b9f76bcb544cbf3bf716b6abc7a9ec40f3d8b11735cdeffa5c55101ff256e4` |
 
-September's actual rejection was `focus_metrics must be a list with 1 to 30 entries`; the response was not edited or the gate relaxed to force acceptance. October's identical accepted receipt was submitted again without duplicate acceptance. These are two genuine analyst executions with different acceptance outcomes. One host integration worker is continuing both flows through `ready`; no completed writer, reviews or releases are established.
+Each original completed a genuine writer and four clean reviews. The owner then withheld release: both writers falsely described computed horizons, wealth risk and scenarios as blocked pending source-unit confirmation despite `evidence.units=percent` and `unavailable=[]`. The reviews passed this semantic error. All original runs, outputs and passes remain preserved; they are not released deliverables, and the private hold record is not published.
 
-Both cases use the normalized source SHA-256 below. Earlier unreleased intakes superseded by operating-version changes remain historical attempts. Bound operating files are frozen through release; the standalone verifier is outside that identity. Before acceptance, October resumed from paused revision 3 to working revision 4 with its original pending job and evidence digest unchanged. This controller recovery is distinct from peer execution and native checkpointing. Rendered delivery, final archive acceptance, full workflow recovery and evaluated improvement remain pending.
+Historical handoffs remain valid observations: September's initial 31-ID response failed `focus_metrics must be a list with 1 to 30 entries`, preserving analyst job `22d3e36eade3fbe6619d9445` without editing the return or relaxing the gate. October's 27-ID return for analyst job `9ce8633050c58b49f4828148` was accepted, identical reacceptance was idempotent, and writer job `76ce259fb9bd0f5fc67456c3` was persisted. Before acceptance, October resumed from paused revision 3 to working revision 4 with its pending job and evidence digest unchanged; this verifies controller recovery separately from native checkpointing.
+
+The owner selected a new operating version and fresh intakes from the same original requests/source. No state rewind, migration, reused passes or new owner-revision command is authorized. This deliberate supersession replaces the earlier instruction to freeze operating files until release: unsafe originals remain unreleased. The corrected version emits mode-specific unit limitations and instructs writers and critics to reconcile `units`, `metrics`, `unavailable` and requested coverage. The separately evaluated analyst schema alignment is also adopted. A single worker is executing fresh analysts/writers/critics and will stop before release. Replacement IDs and completion are not asserted without worker/coordinator verification. Corrected execution, owner release/export, browser inspection and final archive acceptance remain pending.
 
 ## Reported integration checks
 
-The integration owner reports the latest complete integrated standard-library suite passed **all 29 tests in 7.075 seconds**, superseding the earlier 28-test result. This is an attributed execution result, not a rerun by the documentation task or evidence that model-backed delivery succeeded. Earlier reported Node syntax, Git whitespace and repository integrity checks cover different boundaries from native launch or specialist output quality.
+The coordinator reports the latest complete integrated standard-library suite passed **all 30 tests in 8.667 seconds**, superseding the earlier 29-test result. Before the correction, three focused tests reproduced four failures. Percent/decimal/source regressions now cover mode-specific limitations, and dispatched analyst-schema boundaries match acceptance at 1–30 entries. The editor Problems check found no errors in the four changed Python files. This is attributed execution evidence, not a suite rerun by this documentation task or proof of corrected delivery quality. Earlier Node syntax, Git whitespace and repository integrity checks cover different boundaries from native launch or specialist output quality.
+
+Independent acceptance records report four real invalid-input rejections and real-source arithmetic for both original months: 32 exact rational metrics each, plus independently computed drawdown and sample-standard-deviation risk matching within `1e-13`, with frozen-run reproduction. Raw records remain private. These bounded numerical/input checks do not establish correctness for every input or that the writers interpreted available metrics correctly.
 
 The standalone `src/verify_delivery.py` was reported committed and pushed in `65dccf66a28cda31c4cfbf1f75177beb857989cf`. Its focused export-integrity regression and all seven workflow tests passed, and October's full deterministic evidence recomputes exactly. These checks do not establish a released operating case; genuine peer analyst outcomes are recorded separately above.
 
 The verifier reproduces the source/request/evidence result, checks the release manifest and candidate, and reconciles four clean reviews with accepted receipts and saved jobs. It explicitly cannot attest host execution independently: recorded host identifiers must be compared with the actual host transcript. Its regression result is separate from verification of an actual service export, which remains pending alongside final archive verification.
 
-The native adapter/skills milestone `4cedd76` was reported pushed with local and remote revisions matching. The recovery-skill clarification is recorded in the cases' operating identities. The controller resume above is verified as reported; full workflow recovery remains pending. A pushed milestone alone does not certify the later working tree or active runs.
+The native adapter/skills milestone `4cedd76` was reported pushed with local and remote revisions matching. Original operating identities remain historical; fresh intakes bind the corrected version. The controller resume above is verified as reported; full workflow recovery remains pending. A pushed milestone alone does not certify later active runs.
 
-The documentation check used local PowerShell path resolution, the PowerShell syntax parser, file inspection, a scoped Git whitespace check, and the editor Problems tool. It covered the README, company, workflow, build contract, verification register, engineering applicability, Git conventions, and dated legacy record. All checked relative links resolved and PowerShell samples parsed. The retained audit link path preserves compatibility with earlier references. Parsing a command is not executing it. Mermaid rendering, the delivered CLI, and financial/model behavior were not exercised by these documentation checks.
+The current documentation check used local PowerShell path resolution, the PowerShell syntax parser, file inspection, a scoped Git whitespace check, and the editor Problems tool. It covered eight Markdown files: the README, company, workflow, build contract, verification register, engineering applicability, Git conventions, and dated legacy record. All 50 checked relative links resolved and all 19 PowerShell samples parsed, with no whitespace, fence or stale-status findings. The retained audit link path preserves compatibility with earlier references. Parsing a command is not executing it. Mermaid rendering, the delivered CLI, and financial/model behavior were not exercised by these documentation checks.
+
+## Evaluated analyst schema alignment
+
+The preregistered `focus-range-v1` experiment compared baseline and proposed analyst schemas using four genuine fresh peer outputs on two held-out cases:
+
+| Case | Units | Baseline focus count | Proposed focus count | Acceptance |
+| --- | --- | --- | --- | --- |
+| February 2024 | Declared percent | 25 | 29 | Both passed |
+| November 2022 | Source | 9 | 15 | Both passed |
+
+The independent evaluator recommended exact analyst-only schema alignment with the existing 1–30-entry gate and found no criterion regression. Neither baseline failed; no reliability or performance gain was shown. The owner adopted the exact one-line `minItems=1`/`maxItems=30` schema change during held-run supersession. Isolated byte-exact rollback passed, eight live inputs were unchanged, and the coordinator independently recomputed all 55 artifact hashes successfully. Raw experiment records remain private. This change does not fix the semantic writer failure; the unit-limitation and writer/critic corrections require fresh delivery validation separately.
 
 ## Preliminary company archive
 
@@ -71,12 +85,12 @@ The integration owner reported successful acquisition on 2026-12-21 through `src
 | Snapshot property | Reported value |
 | --- | --- |
 | Observation coverage | 1926-07 through 2026-10 |
-| Return units | Percent, value-weighted monthly portfolio returns |
+| Return units | Declared percent, value-weighted monthly portfolio returns; normalized bytes alone do not independently verify units |
 | Raw archive SHA-256 | `9b2df595953a45509158ce7f3d5efbf0a652024f55bf0c3e7e0974e24cf1d088` |
 | Normalized CSV SHA-256 | `b28024ee9fd2f815afd223986f0e1e5d0cce1fadb035305f7f9f17691923b686` |
 | Allocation/benchmark/scenarios | Approved house assumptions in `examples/mandate.json`; not observed client holdings |
 
-This acquisition report is attributed to the integration owner and was not independently rerun by the documentation task. Retrieval and normalization do not establish analytics correctness, historical publication timing, or review completion. A later download may contain revised observations and a different digest; preserve snapshots and create a newly identified case.
+This acquisition report is attributed to the coordinator and was not independently rerun by the documentation task. Retrieval and normalization do not establish units independently, provider accuracy, historical publication timing or a redistribution licence. A later download may contain revised observations and a different digest; preserve snapshots and create a newly identified case. Deliberately selected factual numeric research extracts and derived briefs may be published with owner approval, provenance, visible declared assumptions and exact scope. Raw provider archives, unrelated private source and full private operating records remain excluded; no such records are published by this milestone.
 
 ## Reproduction commands
 
@@ -101,6 +115,7 @@ Replace `YYYY-MM-DD` with the export directory. This command requires the releas
 
 - The historical external input did not declare units, publication times, revision history, or redistribution permission. It is not bundled and is not a portable source for current claims.
 - Source integrity identifies bytes; it does not establish the provider's accuracy, licence, or point-in-time availability.
+- Declared percent/decimal units permit supplied horizons, wealth risk and scenarios under that assumption and adequate history. Normalized bytes do not independently verify units; source mode instead blocks those calculations. Preserve assumption/coverage caveats without falsely blocking computed metrics.
 - Synthetic fixtures establish behavior on constructed inputs, not investment returns or customer adoption.
 - Human names recorded at release establish the supplied approval record. Authentication and authority depend on the operating environment; a CLI field alone is not identity verification.
 - A clean review is scoped to one candidate and its evidence. It does not confer trading authority, future-performance assurance, or approval of later system changes.

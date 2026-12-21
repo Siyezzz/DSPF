@@ -171,7 +171,7 @@ def output_schema(role: str) -> dict[str, object]:
     text = {"type": "string"}
     strings = {"type": "array", "items": text}
     if role == "analyst":
-        return object_schema({"summary": text, "focus_metrics": strings, "limitations": strings})
+        return object_schema({"summary": text, "focus_metrics": {**strings, "minItems": 1, "maxItems": 30}, "limitations": strings})
     if role == "writer":
         claim = object_schema({"metric_id": text, "value": text, "interpretation": text})
         return object_schema({

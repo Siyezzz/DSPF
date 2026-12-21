@@ -65,6 +65,20 @@ class WorkflowTests(unittest.TestCase):
         tiltwise.accept(self.path, self.receipt(self.analysis()))
         tiltwise.accept(self.path, self.receipt(self.candidate()))
 
+    def test_dispatched_analyst_focus_bounds_match_acceptance(self):
+        job = tiltwise.next_job(self.path)["job"]
+        bounds = job["schema"]["properties"]["focus_metrics"]
+        self.assertEqual((bounds.get("minItems"), bounds.get("maxItems")), (1, 30))
+        for count in (0, 1, 30, 31):
+            output = self.analysis()
+            output["focus_metrics"] *= count
+            with self.subTest(count=count):
+                if 1 <= count <= 30:
+                    self.assertEqual(tiltwise.validate_output("analyst", output, self.evidence), output)
+                else:
+                    with self.assertRaisesRegex(ValueError, "focus_metrics"):
+                        tiltwise.validate_output("analyst", output, self.evidence)
+
     def test_resume_idempotency_and_exact_review_release(self):
         receipt = self.receipt(self.analysis())
         job_id = receipt["job_id"]
