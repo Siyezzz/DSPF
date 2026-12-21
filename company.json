@@ -1,0 +1,14 @@
+{
+  "company": "Tiltwise",
+  "product": "Portfolio exposure and style research",
+  "customer": "Independent investment teams and portfolio advisers",
+  "cadence": "Monthly and on approved source updates",
+  "mandate": "Produce reviewed research and declared scenario analysis; never place trades",
+  "release_policy": {
+    "independent_reviewers": ["evidence-critic", "controls-critic"],
+    "clean_rounds": 2,
+    "maximum_candidate_versions": 3,
+    "owner_approval": "Required for the exact candidate digest; may be explicitly delegated for a run"
+  },
+  "privacy": "Customer inputs and working state remain local unless deliberately exported"
+}

@@ -15,4 +15,8 @@ mcp.json
 *.pem
 *.key
 student*-aic.zip
+.tiltwise/
+deliveries/private/
+dist/
+submission-identity.json
 

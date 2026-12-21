@@ -6,6 +6,7 @@
 - Document source, observation period, units, and limitations. Do not describe synthetic data or historical replays as live investment results.
 - Verify the requested behavior, record actual results, and distinguish proposed features from implemented ones.
 - Keep credentials, machine configuration, and private session notes out of Git and submission packages.
-- StyleScope is the selected direction. Transfer lecture engineering methods without copying a classroom demo product. Standard financial formulas may overlap notebook exercises; attribute reused data and methods, and do not claim they are novel.
+- Tiltwise is the company name. Build repeatable portfolio research with traceable evidence, independent review, and recoverable workflows. Attribute standard financial methods without claiming their invention.
+- Public content describes the company and its operating evidence. Keep personal identity, private planning, and assessment administration outside the public repository.
 - Follow docs/git-workflow.md: stage only task files, commit verified work with meaningful messages, push to final-project without force, and verify the remote commit. Preserve existing upstream branches.
 
