@@ -8,6 +8,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import tiltwise
+import verify_delivery
 
 
 class WorkflowTests(unittest.TestCase):
@@ -134,6 +135,27 @@ class WorkflowTests(unittest.TestCase):
         with patch.object(tiltwise, "operating_version", return_value={"unit-test": "updated"}):
             with self.assertRaisesRegex(ValueError, "operating code"):
                 tiltwise.status(self.path)
+
+    def test_export_reproduces_evidence_and_binds_actual_return_history(self):
+        self.prepare_candidate()
+        for _ in range(4):
+            tiltwise.accept(self.path, self.receipt({"verdict": "pass", "findings": []}))
+        tiltwise.release(self.path, "Test owner")
+        destination = self.root / "export"
+        tiltwise.export(self.path, destination)
+        with patch.object(verify_delivery, "analyze", return_value=self.evidence):
+            result = verify_delivery.verify(destination)
+            self.assertEqual(result["accepted_agent_returns"], 6)
+            with self.assertRaisesRegex(ValueError, "already exists"):
+                tiltwise.export(self.path, destination)
+            trace = tiltwise.load(destination / "agent-trace.json")
+            trace["returns"][0]["host"]["workflow_run_id"] = "changed-after-export"
+            tiltwise.atomic(destination / "agent-trace.json", trace)
+            with self.assertRaisesRegex(ValueError, "receipt digest"):
+                verify_delivery.verify(destination)
+        with patch.object(verify_delivery, "analyze", return_value=self.evidence | {"month": "changed"}):
+            with self.assertRaisesRegex(ValueError, "recomputed financial evidence"):
+                verify_delivery.verify(destination)
 
 
 class VersionPortabilityTests(unittest.TestCase):

@@ -1,0 +1,35 @@
+{
+  "title": "Tiltwise house portfolio review",
+  "customer": "Tiltwise research desk",
+  "source": "../.tiltwise/sources/current/returns.csv",
+  "source_label": "Kenneth R. French Data Library: six size and book-to-market portfolios, value weighted",
+  "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+  "retrieved_at": "2026-12-21",
+  "month": "2026-09",
+  "units": "percent",
+  "horizons": [1, 3, 12],
+  "portfolio": {
+    "SMALL LoBM": "0.10", "ME1 BM2": "0.10", "SMALL HiBM": "0.20",
+    "BIG LoBM": "0.30", "ME2 BM2": "0.15", "BIG HiBM": "0.15"
+  },
+  "benchmark": {
+    "SMALL LoBM": "0.10", "ME1 BM2": "0.10", "SMALL HiBM": "0.10",
+    "BIG LoBM": "0.30", "ME2 BM2": "0.20", "BIG HiBM": "0.20"
+  },
+  "scenarios": [
+    {
+      "name": "small-value-pressure",
+      "shocks": {
+        "SMALL LoBM": "-5", "ME1 BM2": "-6", "SMALL HiBM": "-10",
+        "BIG LoBM": "-3", "ME2 BM2": "-4", "BIG HiBM": "-6"
+      }
+    },
+    {
+      "name": "growth-reversal",
+      "shocks": {
+        "SMALL LoBM": "-8", "ME1 BM2": "-4", "SMALL HiBM": "-2",
+        "BIG LoBM": "-10", "ME2 BM2": "-4", "BIG HiBM": "-1"
+      }
+    }
+  ]
+}
