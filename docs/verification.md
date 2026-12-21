@@ -27,8 +27,9 @@ VS Code's test controller did not discover this test file, so execution used the
 | Python syntax and editor diagnostics | PASS | Pylance reported no syntax errors and no diagnostics in the implementation or test file |
 | No-code-comments rule | PASS | Python token and syntax-tree inspection found no comments or docstrings in implementation or tests |
 | Local course-data replay | PASS | CLI output matched separate CSV parsing and decimal recomputation of the selected source rows |
+| Fresh local Git checkout | PASS: 14 tests | A separate, non-shallow clone of the committed project passed the documented suite; fixture bytes and the saved packet matched, with a clean working tree |
 
-The [synthetic packet](../examples/synthetic-2020-02.json) records the fixture's exact-byte SHA-256. The synthetic fixture uses LF line endings, enforced by [Git attributes](../.gitattributes), to preserve its digest across checkouts. A staged-file check exposed a CRLF/LF mismatch during development; the newly constructed fixture was formatted to LF and its packet regenerated. The course input was not changed. The fixture is constructed test data, not observed market performance.
+The synthetic fixture's exact-byte SHA-256 is `eb071e883a22e8b39e4ea083c0737b508a68a7a3ecb04390af5b466a623e36b5`, also recorded in the [synthetic packet](../examples/synthetic-2020-02.json). The synthetic fixture uses LF line endings, enforced by [Git attributes](../.gitattributes), to preserve its digest across checkouts. A staged-file check exposed a CRLF/LF mismatch during development; the newly constructed fixture was formatted to LF and its packet regenerated. The course input was not changed. The fixture is constructed test data, not observed market performance.
 
 ## Independent course-data check
 
