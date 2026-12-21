@@ -13,16 +13,18 @@ The product includes deterministic evidence, an interpretable report, two indepe
 | Milestone | Deliverable | Exit evidence | Current status |
 | --- | --- | --- | --- |
 | Foundation | Existing six-series monthly calculator, synthetic fixture and packet | Historical 14-test record and independent source-row calculations | Preserved; see [legacy record](../legacy-foundation-2026-12-21.md) |
-| Company and service contract | Customer, scope, annotated architecture, role and permission contracts | Consistent [company](../company.md), [workflow](../workflow.md), and README | Documentation being updated; consistency check pending |
-| Portfolio analytics | Source manifest, multi-horizon style evidence, exposure, benchmark and scenarios | Independent arithmetic and failure cases; unknown-unit and missingness gates | Implementation and verification pending |
-| Durable controller | Intake, dispatch, acceptance, review, recovery, release and packaging commands | Valid lifecycle plus stale/duplicate rejection and bounded failure | Implementation and verification pending |
-| Host integration | Native tools, reusable skills and isolated specialist contexts | Actual loaded extension and model-backed dispatch/return record | Implementation and verification pending |
+| Company and service contract | Customer, scope, annotated architecture, role and permission contracts | Consistent [company](../company.md), [workflow](../workflow.md), and README | Updated; documentation link, syntax and whitespace checks recorded |
+| Portfolio analytics | Source manifest, multi-horizon style evidence, exposure, benchmark and scenarios | Independent arithmetic and failure cases; unknown-unit and missingness gates | Implementation included; final acceptance evidence pending |
+| Durable controller | Intake, dispatch, acceptance, review, recovery, release and packaging commands | Valid lifecycle, idempotent receipt repeats, conflicting/stale rejection and bounded failure | Implementation included; final operating evidence pending |
+| Host integration | Native adapter, five reusable skills and isolated specialist contexts | Actual model-backed dispatch/return record through the selected route | Two genuine peer analysts executed; September rejected, October accepted; native/lightweight launches unavailable |
 | Reviewed delivery | Useful report linked to immutable evidence | Two independent accepted critics, owner-authorized release and manifest | Pending |
-| Recurring operations | New observation, revised input, interrupted run and recovery | Prior case preserved, fresh review, no duplicate delivery | Pending |
+| Recurring operations | New observation, revised input, interrupted run and recovery | Prior case preserved, fresh review, no duplicate delivery | October resumed at revision 4, original pending job/evidence unchanged; full workflow recovery pending |
 | Evaluated improvement | Scoped change based on an observed weakness | Fixed comparison criteria, baseline/candidate cases, independent decision and rollback | Pending |
-| Portable handover | Public-safe source and research evidence archive | Inspected extraction and offline rerun | Pending |
+| Portable handover | Public-safe source and research evidence archive | Inspected extraction and offline verifier run | Verifier regression and preliminary archive/offline/filename checks passed; arbitrary secret absence not attested; rendered delivery and final archive acceptance pending |
 
 The [verification register](../verification.md) is the authority for executed checks. Review milestones independently: calculator correctness, host execution, research usefulness, release, and packaging establish different facts.
+
+The integration owner reports all 29 integrated tests passing in 7.075 seconds, a passing focused export-integrity regression, seven workflow tests passing and exact October evidence reproduction. The verifier was committed and pushed in `65dccf66a28cda31c4cfbf1f75177beb857989cf`. A preliminary company archive from a clean full-history clone passed all 29 tests offline in 5.916 seconds; final delivery/archive acceptance remains pending in the [verification register](../verification.md). The two cases retain their post-clarification operating identities; earlier unreleased intakes remain superseded. Preserve the bound operating files through release.
 
 ## Data and analytical contracts
 
@@ -43,13 +45,19 @@ For the Tiltwise service, an approved request must specify the research period, 
 
 ## Workflow and release contract
 
-The intended sequence is intake, analyst, writer, two independent critics, ready, then owner-authorized release. Python computes metrics and enforces hard gates. The host coordinates model contexts. The analyst and writer do not approve their own work. Critics review the same frozen report and evidence in separate contexts with read-only permissions.
+The sequence is intake, analyst, writer, evidence critic and controls critic in two clean rounds, ready, then owner-authorized release. At most three candidate versions are allowed. Python computes metrics and enforces gates; the host coordinates separate contexts. Analysts and writers do not approve their own work. Critics review the same frozen report and evidence. The manual route uses `create_session` peers on the supported provider without a model override. Traces show saved full-job reads; tools remain available and limits are instructions. It provides no enforced read-only access, `tools: []`, native journaling or native memoization. Only the native adapter declares `tools: []`.
 
 Every accepted return must bind to its run, task, role, evidence and candidate as applicable. Missing or unsupported claims, stale returns and failed checks block progression. Revisions have a persisted finite budget. A revision changes candidate identity and invalidates prior review; budget exhaustion is an explicit non-release outcome. No hidden retry loop or automatic clean review substitutes for independent judgment.
 
-Run state belongs under the private, untracked `.tiltwise\runs\` root. `export RUN DEST` explicitly creates delivery artifacts for inspection. Customer inputs and live customer run artifacts remain outside publicly staged files. A public sample must identify whether it is synthetic, a prepared replay, or an actual host execution. Optional package identity metadata remains private.
+Intake also binds the analytics/controller, company policy, native adapter and all five skill versions. Active runs require a new intake when any operating version changes. Released runs retain their original evidence and remain inspectable after upgrades. The [manual host recipe](../workflow.md#manual-host-io-recipe) preserves the exact prompt/schema and records actual agent IDs and tool availability before controller acceptance.
 
-Release records the owner, the exact reviewed candidate, both accepted reviews, implementation/evidence identities, and deliverable manifest. The approval covers research delivery only. A name supplied to a command does not authenticate a person; access control belongs to the operating environment. Reusable changes require a separate evaluation and adoption decision.
+Run state belongs under the private, untracked `.tiltwise\runs\` root. `export RUN DEST` explicitly creates delivery artifacts for inspection. Customer inputs and live customer run artifacts remain outside publicly staged files. A public sample must identify whether it is synthetic, a prepared replay, or an actual host execution.
+
+Release records the owner, the exact reviewed candidate, both critics' passes in both rounds, implementation/evidence identities, and deliverable manifest. The approval covers research delivery only. A name supplied to a command does not authenticate a person; access control belongs to the operating environment. Reusable changes require a separate evaluation and adoption decision.
+
+October run `fc95099f00b96b1dab79aeff` resumed from paused revision 3 to working revision 4 with analyst job `9ce8633050c58b49f4828148` and evidence unchanged. Its genuine peer response contained 27 focus IDs, was accepted, and identical reacceptance was idempotent; writer job `76ce259fb9bd0f5fc67456c3` was persisted. September run `8369e8b330f27f2c16f61e60` returned 31 IDs and failed `focus_metrics must be a list with 1 to 30 entries`; pending job `22d3e36eade3fbe6619d9445` was preserved. Two analyst executions are established; no writer completion, reviews or releases are claimed. A single host integration worker continues both cases through `ready`.
+
+For an existing released export, run `python .\src\verify_delivery.py .\deliveries\YYYY-MM-DD` from the repository root with its directory substituted. The standalone verifier is outside `operating_version`. It reproduces the full source/request/evidence result and checks manifest, release, candidate, four clean reviews, receipt and job bindings; it cannot attest host execution independently of the actual transcript. The preliminary privacy scan found no excluded private filenames among 165 reachable-history paths and 221 archive paths; sanitized Git config had no remote URL. It does not attest arbitrary secret absence. Rendered delivery, final archive acceptance and evaluated improvement remain pending.
 
 ## Acceptance demonstrations
 
@@ -57,10 +65,10 @@ Release records the owner, the exact reviewed candidate, both accepted reviews, 
 2. Independently verify wider metrics on hand-checkable synthetic values; reject unknown-unit compounding, inadequate history, invalid weights and incompatible comparisons.
 3. Complete a genuine host-backed analyst/writer/two-critic case, retaining request and return identities. Label any prepared replay separately.
 4. Reject an unsupported material claim, obtain a revised candidate, and rerun both independent reviews. Exercise the finite revision cap and record a non-release outcome.
-5. Reject duplicate, stale, wrong-role and evidence-mismatched returns. Changed evidence must not inherit earlier acceptance.
+5. Accept exact receipt repeats idempotently; reject conflicting, stale, wrong-role and evidence-mismatched returns. Changed evidence must not inherit earlier acceptance.
 6. Interrupt after dispatch and after a return is saved; recover from persisted state without repeating accepted work or releasing twice.
 7. Run a new period and revised-source case, preserving the earlier delivery and showing which evidence and reviews changed.
-8. Release only the exact reviewed candidate under owner authority. Inspect the output manifest and extracted package; verify privacy and offline reproducibility separately.
+8. Release only the exact reviewed candidate under owner authority. Inspect the output manifest and extracted package; run the standalone verifier against the released export and extracted copy, compare host identifiers with the actual transcript, and verify privacy separately.
 9. Evaluate one observed reusable weakness with fixed criteria and separate comparison cases. Retain the baseline if evidence does not justify adoption.
 
 ## Completion record

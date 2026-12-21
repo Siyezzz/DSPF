@@ -13,48 +13,55 @@ flowchart TD
     G -->|Eligible evidence| A[Analyst: interpret deterministic evidence]
     A --> W[Writer: claims cite evidence; limitations visible]
     W --> F[Freeze candidate and evidence identities]
-    F --> E[Evidence critic: fresh read-only context]
-    F --> M[Mandate critic: separate fresh read-only context]
-    E --> R{Controller: both independent returns valid?}
-    M --> R
-    R -->|Findings; revision budget remains| V[Record findings; invalidate prior candidate reviews]
-    V --> W
-    R -->|Budget exhausted or identity mismatch| B
-    R -->|Both accept the same frozen candidate| Y[Ready: awaiting owner release]
+    F --> E1[Round 1 evidence critic: fresh context]
+    E1 -->|Pass| M1[Round 1 controls critic: fresh context]
+    M1 -->|Pass| E2[Round 2 evidence critic: fresh context]
+    E2 -->|Pass| M2[Round 2 controls critic: fresh context]
+    M2 -->|Pass| R{Controller: exact candidate has four clean returns?}
+    E1 -->|Revise| V
+    M1 -->|Revise| V
+    E2 -->|Revise| V
+    M2 -->|Revise| V
+    V[Record findings; invalidate prior candidate reviews] --> K{Candidate cap reached?}
+    K -->|No| W
+    K -->|Yes| B
+    R -->|Identity mismatch| B
+    R -->|Both pass two clean rounds on the same candidate| Y[Ready: awaiting owner release]
     Y --> H{Owner authorizes exact research delivery}
     H -->|Authorized| D[Release: report, evidence, reviews, manifest]
     H -->|Withheld| Y
     I -. Persist every accepted transition .-> S[(Durable run state)]
     R -. Persist accepted returns and remaining budget .-> S
-    S --> N[Resume: reconcile identities and accepted work]
-    N -. Continue only the eligible stage .-> C
+    S --> N[Recovery: reconcile identities and accepted work]
+    N -. Resume only if paused .-> T[Read next saved eligible job; do not restart intake]
     D --> U[New period or revised source: separate intake]
     U --> I
     D --> Q[Evaluate observed weakness; separate adoption decision]
 ```
 
-Solid arrows show dependencies. The critics may execute independently because both receive the same frozen candidate. Dashed arrows describe persistence and recovery, not permission to rerun completed work. Resume reconciles the saved stage and continues there; it must not blindly restart analytics or delivery. A candidate or evidence change invalidates earlier review. An exhausted budget ends without release.
+Solid arrows show dependencies. The critics receive the same frozen candidate in separate contexts. The current controller dispatches them in order: evidence critic, controls critic, then a second clean round of both. A revised candidate restarts review at round one. At most three candidate versions are allowed; a revision request at the cap blocks the run. Dashed arrows describe persistence and recovery, not permission to rerun completed work. Resume reconciles the saved stage and continues there; it must not blindly restart analytics or delivery.
 
 ## Role contracts
 
-Skill descriptions below identify responsibilities; five reusable `SKILL.md` resources are being integrated with the native host workflow. The delivered package must expose their actual registered names, supporting resources, and supported tools. All roles use only approved sources. A role request must state the run/task identity, allowed actions, evidence identity, expected output, and applicable budget.
+Five reusable resources are included: [evidence-integrity](../.github/skills/evidence-integrity/SKILL.md), [portfolio-brief](../.github/skills/portfolio-brief/SKILL.md), [independent-review](../.github/skills/independent-review/SKILL.md), [workflow-recovery](../.github/skills/workflow-recovery/SKILL.md), and [improvement-evaluation](../.github/skills/improvement-evaluation/SKILL.md). The controller embeds the first three in delivery jobs: analyst, writer, and both critics respectively. Recovery and improvement instructions support operations/evaluation work; they are not automatically run on every delivery. All roles use only approved sources. A role request states the run/task identity, evidence identity, expected output, and applicable budget.
 
 | Role | Inputs | Outputs | Tools | Skills | Sources and knowledge | Permissions and limits |
 | --- | --- | --- | --- | --- | --- | --- |
 | Owner | Research need, source permissions, candidate, reviews and limitations | Scope, budgets, exact-artifact release decision, separate change-adoption decision | Human review; controller release interface | Research framing and acceptance | Customer mandate, approved definitions, final evidence | Authorizes research delivery only; no trading authority delegated |
 | Orchestrator | Request, persisted status, eligible next task, specialist returns | Scoped dispatches and reconciled progress | Host delegation; CLI intake/status/next/accept/resume | Coordination and recovery | Current workflow, role instructions, run manifest | State changes through controller; cannot waive gates or author critic acceptance |
 | Deterministic engine/controller | Validated raw input, units, portfolio/benchmark/scenario definitions, typed role returns | Numerical packet, identities, task eligibility, budgets, state and release manifest | Standard-library Python and local approved files | Validation, calculation and durable transitions | Source schema, metric definitions, current implementation version | No model judgment; reject unsupported operations; never place trades |
-| Evidence analyst | Approved request, computed packet, source manifest and limits | Findings linked to exact evidence, missingness and interpretation limits | Read packet/source; approved deterministic checks | Evidence preparation and financial interpretation | Six-style definitions, observation periods, verified units | Cannot replace calculations with estimates, change raw inputs or approve own work |
-| Brief writer | Accepted analysis, frozen evidence, customer question and report contract | Candidate research brief with traceable material claims | Read approved evidence; return candidate content | Evidence-linked composition | Analyst findings, manifest, permitted report structure | No fabricated numbers, causal narratives or external facts; no release permission |
-| Evidence critic | Frozen candidate and evidence, material-claim list and numeric rubric | Structured findings and acceptance/rejection for exact identities | Read-only inspection; deterministic recomputation | Independent evidence review | Raw rows, formulas, units, periods and source limitations | Separate context from builders; cannot edit candidate, change gates or release |
-| Mandate critic | Same frozen candidate, owner mandate, limitations and prior findings | Structured usefulness, unsupported-claim and scope findings | Read-only inspection of approved artifacts | Independent product and mandate review | Company contract, research-only authority, disclosure rules | Separate context from writer and evidence critic; cannot edit or approve another version |
-| Improvement evaluator, when needed | Observed weakness, fixed criteria, baseline/candidate outputs and versions | Independent comparison, adopt/retain recommendation and rollback evidence | Focused checks and read-only evaluation | Controlled comparison and regression review | Reserved cases, current acceptance policy | Cannot silently change live rules or adopt its own work; owner decides adoption |
+| Analyst (`analyst`) | Approved request, computed packet, source manifest and limits | Findings linked to exact evidence, missingness and interpretation limits | Peer reads saved full job; tools remain available | `evidence-integrity` | Six-style definitions, observation periods, verified units | Cannot replace calculations with estimates, change raw inputs or approve own work |
+| Brief writer (`writer`) | Accepted analysis, frozen evidence, customer question and report contract | Candidate research brief with traceable material claims | Peer reads saved full job; tools remain available | `portfolio-brief` | Analyst findings, manifest, permitted report structure | No fabricated numbers, causal narratives or external facts; no release permission |
+| Evidence critic (`evidence-critic`) | Frozen candidate and evidence, material-claim list and numeric rubric | Structured findings and acceptance/rejection for exact identities | Independent peer reads saved full job; tools remain available | `independent-review` | Numerical registry, formulas, units, periods and source limitations | Separate context from builders; cannot edit candidate, change gates or release |
+| Controls critic (`controls-critic`) | Same frozen candidate, owner mandate, limitations and prior findings | Structured usefulness, unsupported-claim and scope findings | Independent peer reads saved full job; tools remain available | `independent-review` | Company contract, research-only authority, disclosure rules | Separate context from writer and evidence critic; cannot edit or approve another version |
+| Operations, when needed | Saved status, dispatches, returns, lock/process observations and failure | Reconciled next action or explicit non-release reason | Supplied observations; controller operations performed by orchestrator | `workflow-recovery` | Persisted case and operating-version identities | Cannot invent missing results, bypass gates or clear a live writer's lock |
+| Improvement evaluator, when needed | Observed weakness, fixed criteria, baseline/candidate outputs and versions | Independent comparison, adopt/retain recommendation and rollback evidence | Supplied comparison observations; separate context with actual tools recorded | `improvement-evaluation` | Reserved cases, current acceptance policy | Cannot silently change live rules or adopt its own work; owner decides adoption |
 
-The evaluator is an occasional evaluation responsibility, not an extra mandatory agent on every customer run. Skills guide behavior. Tools carry out approved operations. Python supplies arithmetic and hard gates. The owner supplies consequential authorization.
+Operations and evaluation are occasional responsibilities, not extra mandatory agents on every customer run. Skills guide behavior. Python supplies arithmetic and hard gates. The owner supplies consequential authorization. Peers read the saved full job and follow instructions limiting work to its supplied evidence; tools remain available. Record actual tool availability and use. This route has no enforced read-only access, `tools: []`, native journaling or native memoization. Only the native adapter declares `tools: []`; controller persistence belongs to Python.
 
 ## Commands and handoffs
 
-The CLI contract is `python .\src\tiltwise.py` with `intake REQUEST.json`, `status RUN`, `next RUN`, `accept RUN RECEIPT.json`, `resume RUN`, `release RUN --owner NAME`, `export RUN DEST`, and `package --output ZIP`. Invocation tests remain pending until recorded.
+The CLI contract is `python .\src\tiltwise.py` with `intake REQUEST.json`, `status RUN`, `next RUN`, `accept RUN RECEIPT.json`, `pause RUN`, `resume RUN`, `release RUN --owner NAME`, `export RUN DEST`, and `package --output ZIP`. Actual check results belong in the verification register.
 
 | Request field | Contract |
 | --- | --- |
@@ -77,13 +84,91 @@ The current operating example is `examples/mandate.json`. It points to the priva
 4. **Review:** freeze the writer's candidate. Dispatch both critics independently against it. Findings produce a new candidate only within the persisted revision budget; all required reviews must then apply to the new candidate.
 5. **Release:** when ready, record owner authorization for the exact accepted candidate and create its delivery manifest. A supplied owner name is an approval record, not authentication by itself. No command is authorized to execute trades.
 
-Receipt schemas and the service's public-safe sample paths must ship with the implementation. Do not invent successful receipts to satisfy a gate. The host integration must demonstrate actual registration, tools, role instructions, skills and dispatch behavior on the installed host version. Use the reusable skills for their stated responsibilities and retain task-scoped evidence of their use; merely including five files is not execution evidence.
+Each saved job contains its exact prompt, output schema and binding identities. Do not invent successful receipts to satisfy a gate. Use the reusable skills for their stated responsibilities and retain task-scoped evidence of their use; merely including five files is not execution evidence.
+
+## Manual host I/O recipe
+
+The operating fallback uses host `create_session` peer contexts on the current supported provider without a model override, preserving the controller's exact saved jobs. Two genuine analyst responses were fully retrieved; traces show the saved full jobs being read. September's 31 focus IDs were rejected by the unchanged gate, preserving its pending job; October's 27 were accepted, identical reacceptance was idempotent, and its writer job was persisted. Writer completion, reviews and release remain pending in the [verification register](verification.md). Native launch is unavailable; both earlier explore attempts failed at zero turns with HTTP 400, `The requested model is not supported.`, producing no output. The orchestrator executes controller commands and writes receipts.
+
+1. **Read and dispatch.** Set the run path returned by intake, check status, and request the eligible job:
+
+```powershell
+$run = (Resolve-Path '.\.tiltwise\runs\RUN_ID_FROM_INTAKE').Path
+python .\src\tiltwise.py status $run
+if ($LASTEXITCODE -ne 0) { throw 'Run status verification failed' }
+$dispatch = python .\src\tiltwise.py next $run | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Controller dispatch failed' }
+if ($null -eq $dispatch.job) { throw ('No eligible job: ' + $dispatch.state) }
+$job = $dispatch.job
+$jobPath = Join-Path $run ('jobs\' + $job.job_id + '.json')
+```
+
+`next` persists the job at `$jobPath`. Dispatch through `create_session` to a new peer context using the current provider without a model override. Have the peer read the saved full job, follow its `prompt` unchanged and use its `schema` unchanged as the output contract. Label the dispatch with `job_id`. If the host has no schema parameter, retain the schema as the job's required output contract without claiming host-side enforcement. The controller validates the returned object. Each critic call, including each clean round, uses a separate context. Do not reuse the analyst or writer as a critic.
+
+2. **Retain actual host observations.** Record the coordinating session/run reference, actual peer context ID, exposed tool names, raw output and actual tool use, including the saved full-job read. The role limits are instructions; tools remain available. Do not claim enforced read-only access, an empty tool set, native journaling or native memoization. Missing, failed or partial output is not an accepted return.
+
+3. **Build the receipt.** Save only the actual returned structured output, without editing its judgments or values, as `agent-output-JOB_ID.json` inside the private run directory. Set `$hostRunReference`, `$agentId`, and `$actualToolNames` from the observed coordinating reference, peer context ID and tool availability. `workflow_run_id` carries the coordinating reference for this route; it must not be described as a native SDK workflow ID. Assemble the controller envelope from the saved job:
+
+```powershell
+$outputPath = Join-Path $run ('agent-output-' + $job.job_id + '.json')
+$receipt = [ordered]@{
+    run_id = $job.run_id
+    job_id = $job.job_id
+    role = $job.role
+    evidence_sha256 = $job.evidence_sha256
+    candidate_sha256 = $job.candidate_sha256
+    host = [ordered]@{
+        workflow_run_id = $hostRunReference
+        agent_label = $job.job_id
+        route = 'create-session-peer'
+        agent_id = $agentId
+        tool_availability = @($actualToolNames)
+        tool_use_requested = $true
+    }
+    output = Get-Content -LiteralPath $outputPath -Raw | ConvertFrom-Json
+}
+$receiptPath = Join-Path $run ('receipt-' + $job.job_id + '.json')
+[System.IO.File]::WriteAllText(
+    $receiptPath,
+    ($receipt | ConvertTo-Json -Depth 100),
+    [System.Text.UTF8Encoding]::new($false)
+)
+python .\src\tiltwise.py accept $run $receiptPath
+if ($LASTEXITCODE -ne 0) { throw 'Receipt rejected; inspect the error and saved dispatch' }
+```
+
+UTF-8 without a byte-order mark is used for the receipt. Here `tool_use_requested` records the requested saved-job read; retain the actual tool trace separately. The controller checks provenance fields and job/evidence/candidate binding; corroboration of real distinct agents comes from retained host observations. An agent ID in JSON alone does not establish independent execution. A rejected output remains a failed handoff: preserve it and request a genuine corrected response against the same eligible job rather than editing it to force acceptance.
+
+4. **Continue or recover.** Read status after acceptance and call `next` again for the next eligible role. `ready` means both critics passed two full rounds on the same candidate, awaiting owner release; it does not mean released. `blocked` means no delivery. To pause deliberately and resume later:
+
+```powershell
+python .\src\tiltwise.py pause $run
+python .\src\tiltwise.py status $run
+python .\src\tiltwise.py resume $run
+python .\src\tiltwise.py next $run
+```
+
+Use `resume` only when status is `paused`. After an ordinary host interruption with controller status still `working`, request `next` directly: it returns the existing pending dispatch. Reconcile any actual saved return before launching another context. Reaccepting the exact previously accepted receipt is idempotent; a conflicting receipt for that job is rejected. A dead-process lock requires the explicit `unlock RUN --confirmed-dead-pid PID` recovery command after checking its recorded owner; never remove a live process's lock.
+
+October run `fc95099f00b96b1dab79aeff` resumed from paused revision 3 to working revision 4 with analyst job `9ce8633050c58b49f4828148` and evidence unchanged. Its genuine 27-ID return was then accepted, identical reacceptance was idempotent, and writer job `76ce259fb9bd0f5fc67456c3` was persisted. September run `8369e8b330f27f2c16f61e60` returned 31 IDs and was rejected with `focus_metrics must be a list with 1 to 30 entries`; pending analyst job `22d3e36eade3fbe6619d9445` was verified unchanged. A single orchestrator continues both flows through `ready`; no writer completion, reviews or release are claimed.
+
+5. **Release separately.** Once ready and authorized, use `release RUN --owner NAME`, then `export RUN DEST` to a new destination. The manual host agent has no release authority. Export and packaging are distinct operations with their own verification checks.
+
+## Native host adapter and current limitation
+
+The submitted adapter defines workflow `tiltwise-deliver` and tools `tiltwise_run({run_dir, pause_after_evidence?})`, `tiltwise_resume({workflow_run_id})`, and `tiltwise_status({run_dir, workflow_run_id?})`. Its workflow-owned roles use `infer: false` and `tools: []`; it invokes the saved role prompt and output schema, and sends actual results through the same controller `accept` gate. It provides no release or export tool. A host checkpoint after the analyst is distinct from controller `pause`.
+
+Syntax checks and a bounded import/bootstrap probe succeeded. The current VS Code host launch provider rejects the session extension path before a Node process starts, preventing native workflow/model execution; standalone import does not prove it. Lightweight explore also failed before any model turn. The two genuine peer analyst executions above use a different route with tools available and instruction limits. They do not verify the native adapter's declared `tools: []`, native journaling or native memoization, and they do not waive controller gates.
 
 ## Durable operation and recovery
 
 The controller is the authority for state transitions. It must persist run identity, implementation/schema version, input and evidence identities, candidate identity, accepted/pending tasks, remaining revision budget, review findings, and release state. Atomic persistence and concurrent-writer behavior require validation, not a documentation claim.
 
-Before resuming, read `status` and reconcile the durable state with saved dispatches and returned files. Reuse accepted work only when identities still match. Reject or quarantine stale, duplicate, wrong-role and mismatched returns. Missing output is pending work, not success. If state cannot be reconciled, stop with an explicit non-release reason rather than reconstructing approval from narrative memory.
+Intake binds `operating_version` to content hashes of the analytics, controller, `company.json`, native adapter, and all five skills. An active run rejects an operating-version change with an explicit new-intake error; start a new case instead of altering state or reusing its reviews. Released runs remain inspectable after upgrades, with their saved operating version and artifact-integrity checks retained.
+
+Freeze those operating files while an active case proceeds to release. Documentation outside that identity may record observations without changing the case. Earlier unreleased intakes superseded by an operating-version change remain historical attempts; their status or reviews must not be presented as completion of a replacement intake, even if the source digest is unchanged.
+
+Before resuming, read `status` and reconcile the durable state with saved dispatches and returned files. Reuse accepted work only when identities still match. Exact accepted receipt repeats are idempotent; conflicting, stale, wrong-role and mismatched returns are rejected. Missing output is pending work, not success. If state cannot be reconciled, stop with an explicit non-release reason rather than reconstructing approval from narrative memory.
 
 A retry must not consume the same accepted return twice or create another release. Recovery tests must cover interruption before return acceptance and after accepted work is persisted. Resume is continuation of a known case; a revised source, changed request, new period, changed metric definition or implementation change that affects evidence needs explicit invalidation and fresh eligible review.
 
@@ -93,9 +178,19 @@ Treat a new observation period or changed input as a separately identifiable res
 
 A reproducible delivery identifies the request, source bytes, observation coverage, units, mapping and benchmark assumptions, declared scenarios, calculation version, evidence packet, final report, both critic returns, release authorization and manifest. Material claims must point to inspectable evidence, not merely a filename. Document missing publication timing and revisions separately from the observation cutoff.
 
-The exact offline check should reproduce deterministic numbers from the included authorized input. Model output need not be identical across fresh generations: provenance and review must identify which output was actually accepted. Keep checks for historical replay, prepared synthetic responses and actual host execution distinct.
+An export includes the normalized `source.csv`, `request.json`, `reproduction.json`, and complete saved agent trace alongside the released brief, evidence, reviews and manifest. `evidence.source.file` is `source.csv` so the evidence refers to its standalone normalized input. Reproduce deterministic metrics using the exported request/source and matching operating version. Model output need not be identical across fresh generations: provenance and review identify which output was actually accepted. Keep checks for historical replay, prepared synthetic responses and actual host execution distinct.
 
-The private runtime root is `.tiltwise\runs\` and is not tracked. Use `export RUN DEST` to explicitly materialize delivery artifacts, then inspect them before public staging or handover. Any public `runs/` examples contain only synthetic or approved redistributable information. Customer holdings, raw customer files, private state, prompts containing customer information, credentials and personal notes are excluded from public staging and packages. Configuring a private path does not by itself prove exclusion; inspect staged files and extracted archives. Optional identity metadata is for a private package only and must not be published in the company README.
+Verify an existing released export from the repository root, replacing `YYYY-MM-DD` with its directory:
+
+```powershell
+python .\src\verify_delivery.py .\deliveries\YYYY-MM-DD
+```
+
+The standard-library verifier recomputes the full evidence object from the exported request and source, checks manifest file digests, and reconciles the released state, candidate, exactly four clean reviews, accepted receipts and saved job bindings. A failure exits nonzero; retain the error and resolve the mismatch before treating the export as verified. Its receipt checks establish internal consistency. Independently confirming genuine host execution requires comparison with the actual host transcript.
+
+The integration owner reports exact October evidence reproduction, 29 integrated tests passing in 7.075 seconds, and a preliminary company archive passing 29 tests offline in 5.916 seconds. Actual service delivery and final archive verification remain pending; the [verification register](verification.md) scopes the preliminary checks. The standalone verifier is outside `operating_version` and reads exported copies; it does not advance or release an active case. An unreleased live run is not a released export suitable for this command.
+
+The private runtime root is `.tiltwise\runs\` and is not tracked. Use `export RUN DEST` to explicitly materialize delivery artifacts, then inspect them before public staging or handover. Any public `runs/` examples contain only synthetic or approved redistributable information. Customer holdings, raw customer files, private state, prompts containing customer information, credentials and personal notes must stay out of public staging and packages. A preliminary filename-only scan checked 165 reachable-history object paths and 221 archive paths without finding excluded private filenames; sanitized Git configuration had no remote URL. These checks do not attest arbitrary secret absence or replace final archive inspection.
 
 ## Improving the service
 

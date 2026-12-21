@@ -11,9 +11,9 @@ The ambition is a repeatable research service, combining deterministic analytics
 | Capability | Delivery contract | Evidence status |
 | --- | --- | --- |
 | Monthly style comparison | Six size/book-to-market series; high-minus-low spreads and their monthly changes | Existing standard-library calculator; historical verification is retained |
-| Broader portfolio diagnostics | Multiple return horizons, supplied portfolio exposure, an explicit benchmark, and declared scenarios | Tiltwise implementation in progress; acceptance checks pending |
-| Reviewed research | Analyst, writer, independent evidence critic, and independent mandate critic | Controller and host integration in progress; fresh model execution pending |
-| Recurring operations | Durable runs, bounded revisions, recovery, exact-artifact release, and portable delivery | Integration and recovery checks pending |
+| Broader portfolio diagnostics | Multiple return horizons, supplied portfolio exposure, an explicit benchmark, and declared scenarios | Implementation included; 29 integrated tests reported passing; final acceptance evidence pending |
+| Reviewed research | Analyst, writer, independent evidence critic, and independent controls critic | Two genuine peer analysts executed; September rejected by schema gate, October accepted; writer, reviews and release pending |
+| Recurring operations | Durable runs, bounded revisions, recovery, exact-artifact release, and portable delivery | Controller resume and preliminary archive checks reported successful; actual service delivery and final archive verification pending |
 
 These statuses distinguish the established foundation from the current build. Source files, saved examples, and a passing calculator alone do not establish an operating agent service. The [verification register](docs/verification.md) records what has actually been checked.
 
@@ -39,7 +39,19 @@ python .\src\tiltwise.py export RUN DEST
 python .\src\tiltwise.py package --output ZIP
 ```
 
-`REQUEST.json`, `RECEIPT.json`, `RUN`, `NAME`, `DEST`, and `ZIP` are placeholders. Interface execution checks remain pending while implementation is integrated. A request declares the source path relative to the request file, month, units (`percent`, `decimal`, or `source`), provenance, six-sleeve portfolio and benchmark weights, horizons, scenarios, and customer/title. See the [workflow guide](docs/workflow.md) for the request fields, reusable skills, handoffs, reviews, and recovery rules. Model-backed work uses the host's configured access; credentials do not belong in request or run files.
+`REQUEST.json`, `RECEIPT.json`, `RUN`, `NAME`, `DEST`, and `ZIP` are placeholders. A request declares the source path relative to the request file, month, units (`percent`, `decimal`, or `source`), provenance, six-sleeve portfolio and benchmark weights, horizons, scenarios, and customer/title. See the [workflow guide](docs/workflow.md) for the request fields, reusable skills, handoffs, reviews, and recovery rules. Model-backed work uses the host's configured access; credentials do not belong in request or run files.
+
+Host `create_session` peers on the supported provider executed both analysts from exact saved jobs. September's 31 focus IDs failed the unchanged 1–30-entry gate; October's 27 were accepted, identical reacceptance was idempotent, and its writer job was persisted. No writer, reviews or releases are complete. Traces show the peers reading saved full jobs; tools remain available and limits are instructions. This route provides neither enforced read-only access nor `tools: []`, native journaling or native memoization. Only the native adapter declares `tools: []`; its launch remains blocked. Earlier `explore` attempts failed at zero turns. Follow the [manual host recipe](docs/workflow.md#manual-host-io-recipe).
+
+Before analyst acceptance, the October controller resumed from paused revision 3 to working revision 4 with its original pending job and evidence digest unchanged. This verifies controller recovery separately from peer execution.
+
+After release and export, verify an existing delivery offline from the repository root:
+
+```powershell
+python .\src\verify_delivery.py .\deliveries\YYYY-MM-DD
+```
+
+`YYYY-MM-DD` is a placeholder for the export directory. The standard-library verifier reproduces the full source/request/evidence result and checks the manifest and release, candidate, four clean reviews, receipts and jobs. Receipt identifiers still require comparison with the actual host transcript; the verifier cannot independently attest host execution. Exact October evidence reproduction, 29 integrated tests and preliminary company archive checks are reported successful. The filename-only privacy scan does not establish arbitrary secret absence. Rendered delivery, final archive acceptance and evaluated improvement remain pending in the [verification register](docs/verification.md).
 
 The original calculator remains available, with its existing regression suite:
 
@@ -62,7 +74,7 @@ Each material claim must identify its evidence, observation period, units, and a
 
 Unknown units remain in source units and prevent return compounding. Multi-horizon returns require verified return conventions and sufficient observations. Portfolio exposure requires supplied weights and a documented mapping; unclassified weight must stay visible. Benchmark comparisons require compatible periods and units. Scenarios are conditional calculations, not forecasts. Observation dates alone do not establish when data became available.
 
-Runtime state belongs in the private `.tiltwise\runs\` directory and is not tracked. `export RUN DEST` explicitly selects delivery artifacts for review; public examples contain only synthetic or authorized redistributable information and must identify whether they are prepared replays or actual host executions. Customer information, raw private files, credentials, and personal notes stay private. Optional package identity details belong only in a private handover, never public company documentation.
+Runtime state belongs in the private `.tiltwise\runs\` directory and is not tracked. `export RUN DEST` explicitly selects delivery artifacts for review; public examples contain only synthetic or authorized redistributable information and must identify whether they are prepared replays or actual host executions. Customer information, raw private files, credentials, and personal notes stay private.
 
 ## Repository guide
 
