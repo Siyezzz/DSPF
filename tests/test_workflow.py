@@ -136,5 +136,29 @@ class WorkflowTests(unittest.TestCase):
                 tiltwise.status(self.path)
 
 
+class VersionPortabilityTests(unittest.TestCase):
+    def test_operating_version_survives_checkout_line_endings(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            files = ["src/analytics.py", "src/tiltwise.py", ".github/extensions/tiltwise/extension.mjs"]
+            files += [f".github/skills/{name}/SKILL.md" for name in tiltwise.SKILLS]
+            for name in files:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"versioned text\n")
+            tiltwise.atomic(root / "company.json", {"release_policy": {
+                "clean_rounds": 2, "maximum_candidate_versions": 3,
+                "independent_reviewers": ["evidence-critic", "controls-critic"],
+            }})
+            with patch.object(tiltwise, "ROOT", root):
+                expected = tiltwise.operating_version()
+                for path in root.rglob("*"):
+                    if path.is_file():
+                        path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
+                self.assertEqual(tiltwise.operating_version(), expected)
+                (root / "src" / "analytics.py").write_bytes(b"changed version\n")
+                self.assertNotEqual(tiltwise.operating_version(), expected)
+
+
 if __name__ == "__main__":
     unittest.main()

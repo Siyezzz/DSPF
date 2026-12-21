@@ -57,7 +57,7 @@ def operating_version() -> dict[str, str]:
     policy = load(ROOT / "company.json")["release_policy"]
     if policy["clean_rounds"] != 2 or policy["maximum_candidate_versions"] != MAX_CANDIDATES or policy["independent_reviewers"] != list(ROLES[2:]):
         raise ValueError("company release policy does not match controller gates")
-    return {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in files}
+    return {name: hashlib.sha256((ROOT / name).read_text(encoding="utf-8").encode("utf-8")).hexdigest() for name in files}
 
 
 def run_path(value: str | Path) -> Path:
