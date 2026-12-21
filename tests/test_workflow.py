@@ -1,0 +1,140 @@
+import hashlib
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+import tiltwise
+
+
+class WorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        version = patch.object(tiltwise, "operating_version", return_value={"unit-test": "fixed"})
+        version.start()
+        self.addCleanup(version.stop)
+        self.path = self.root / ("a" * 24)
+        self.path.mkdir()
+        source = b"unchanged input\n"
+        (self.path / "source.csv").write_bytes(source)
+        self.evidence = {
+            "month": "2026-10", "units": "percent",
+            "source": {"sha256": hashlib.sha256(source).hexdigest(), "label": "Unit-test input", "url": "https://example.invalid"},
+            "metrics": {
+                "portfolio.monthly_return": {"value": "2.5", "unit": "%", "label": "Portfolio return"},
+                "benchmark.monthly_return": {"value": "1.0", "unit": "%", "label": "Benchmark return"},
+                "active.monthly_return": {"value": "1.5", "unit": "pp", "label": "Active return"},
+            }, "limitations": ["Unit-test evidence only"],
+        }
+        self.request = {"month": "2026-10"}
+        tiltwise.atomic(self.path / "request.json", self.request)
+        tiltwise.atomic(self.path / "evidence.json", self.evidence)
+        self.state = {
+            "schema_version": "1.0", "run_id": self.path.name, "status": "working", "revision": 0,
+            "created_at": tiltwise.stamp(), "updated_at": tiltwise.stamp(), "stage": "analyst",
+            "candidate_version": 0, "candidate_sha256": "", "candidate_file": "", "review_round": 1,
+            "evidence_sha256": tiltwise.digest(self.evidence), "request_sha256": tiltwise.digest(self.request),
+            "operating_version": tiltwise.operating_version(),
+            "pending": None, "receipts": {}, "reviews": [], "events": [], "feedback": [],
+        }
+        tiltwise.atomic(self.path / "state.json", self.state)
+
+    def receipt(self, output):
+        job = tiltwise.next_job(self.path)["job"]
+        return {key: job[key] for key in ("run_id", "job_id", "role", "evidence_sha256", "candidate_sha256")} | {
+            "host": {"workflow_run_id": "unit-test-not-an-agent-run", "agent_label": job["job_id"]}, "output": output,
+        }
+
+    def analysis(self):
+        return {"summary": "Review the portfolio against its reference.", "focus_metrics": ["portfolio.monthly_return"], "limitations": ["Historical evidence only."]}
+
+    def candidate(self):
+        return {
+            "title": "Portfolio review", "summary": "Portfolio performance exceeded the reference.",
+            "claims": [{"metric_id": key, "value": value["value"], "interpretation": "Observed monthly comparison."} for key, value in self.evidence["metrics"].items()],
+            "risks": ["Historical returns do not predict future performance."], "meeting_questions": ["Does the allocation still fit the mandate?"],
+        }
+
+    def prepare_candidate(self):
+        tiltwise.accept(self.path, self.receipt(self.analysis()))
+        tiltwise.accept(self.path, self.receipt(self.candidate()))
+
+    def test_resume_idempotency_and_exact_review_release(self):
+        receipt = self.receipt(self.analysis())
+        job_id = receipt["job_id"]
+        tiltwise.pause_resume(self.path, True)
+        self.assertIsNone(tiltwise.next_job(self.path)["job"])
+        tiltwise.pause_resume(self.path, False)
+        self.assertEqual(tiltwise.next_job(self.path)["job"]["job_id"], job_id)
+        tiltwise.accept(self.path, receipt)
+        self.assertTrue(tiltwise.accept(self.path, receipt)["idempotent"])
+        tiltwise.accept(self.path, self.receipt(self.candidate()))
+        with self.assertRaisesRegex(ValueError, "review"):
+            tiltwise.release(self.path, "Test owner")
+        for _ in range(4):
+            tiltwise.accept(self.path, self.receipt({"verdict": "pass", "findings": []}))
+        self.assertEqual(tiltwise.status(self.path)["status"], "ready")
+        tiltwise.release(self.path, "Test owner")
+        self.assertTrue(tiltwise.release(self.path, "Test owner")["idempotent"])
+        self.assertTrue((self.path / "delivery" / "brief.html").is_file())
+        with patch.object(tiltwise, "operating_version", return_value={"unit-test": "updated"}):
+            self.assertEqual(tiltwise.status(self.path)["status"], "released")
+        (self.path / "delivery" / "brief.html").write_text("tampered", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "delivery changed"):
+            tiltwise.release(self.path, "Test owner")
+
+    def test_wrong_value_stale_return_and_evidence_change_block(self):
+        tiltwise.accept(self.path, self.receipt(self.analysis()))
+        candidate = self.candidate()
+        candidate["claims"][0]["value"] = "999"
+        with self.assertRaisesRegex(ValueError, "does not reproduce"):
+            tiltwise.accept(self.path, self.receipt(candidate))
+        receipt = self.receipt(self.candidate())
+        receipt["evidence_sha256"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "mismatched"):
+            tiltwise.accept(self.path, receipt)
+        changed = dict(self.evidence)
+        changed["month"] = "2026-09"
+        tiltwise.atomic(self.path / "evidence.json", changed)
+        with self.assertRaisesRegex(ValueError, "evidence changed"):
+            tiltwise.status(self.path)
+
+    def test_repairs_invalidate_reviews_and_stop_at_budget(self):
+        self.prepare_candidate()
+        for version in range(1, 4):
+            tiltwise.accept(self.path, self.receipt({"verdict": "pass", "findings": []}))
+            tiltwise.accept(self.path, self.receipt({"verdict": "revise", "findings": ["Clarify the limits."]}))
+            if version < 3:
+                tiltwise.accept(self.path, self.receipt(self.candidate()))
+                self.assertEqual(tiltwise.status(self.path)["reviews"], [])
+        self.assertEqual(tiltwise.status(self.path)["status"], "blocked")
+        self.assertIsNone(tiltwise.next_job(self.path)["job"])
+
+    def test_lock_conflict_and_no_unchecked_numeric_prose(self):
+        with tiltwise.locked(self.path):
+            with self.assertRaisesRegex(ValueError, "locked"):
+                tiltwise.next_job(self.path)
+        candidate = self.candidate()
+        candidate["summary"] = "The portfolio returned 999 percent."
+        with self.assertRaisesRegex(ValueError, "numbers belong"):
+            tiltwise.validate_output("writer", candidate, self.evidence)
+        with self.assertRaisesRegex(ValueError, "requires concrete"):
+            tiltwise.validate_output("controls-critic", {"verdict": "revise", "findings": []}, self.evidence)
+
+    def test_changed_accepted_analysis_cannot_feed_the_writer(self):
+        tiltwise.accept(self.path, self.receipt(self.analysis()))
+        tiltwise.atomic(self.path / "analysis.json", self.analysis() | {"summary": "Altered after acceptance."})
+        with self.assertRaisesRegex(ValueError, "accepted analysis changed"):
+            tiltwise.next_job(self.path)
+        with patch.object(tiltwise, "operating_version", return_value={"unit-test": "updated"}):
+            with self.assertRaisesRegex(ValueError, "operating code"):
+                tiltwise.status(self.path)
+
+
+if __name__ == "__main__":
+    unittest.main()
