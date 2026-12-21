@@ -1,114 +1,78 @@
-# StyleScope
+# Tiltwise
 
-**A verifiable monthly equity-style monitoring service.**
+**Portfolio research with numbers that can be traced, challenged, and reproduced.**
 
-**Status: StyleScope is the selected project direction; the implemented component is currently a financial calculator.** StyleScope does not appear in Lectures 1-3. Its high-minus-low calculation overlaps an exercise in the separate pandas notebook, but that does not establish that the StyleScope product was taught in the lectures. The owner has clarified that this overlap is acceptable and wants a more ambitious research product. See the [complete 154-page lecture application audit](docs/lecture-application-audit.md) for the corrected provenance, applied methods, and remaining gaps.
+Tiltwise helps independent investment teams and advisers explain equity-style performance, portfolio tilts, benchmark differences, and the effect of declared scenarios. Its customer is the analyst preparing a recurring portfolio review: the useful output is a clear research brief with inspectable calculations and explicit limits.
 
-StyleScope combines **investment style** with **scope**, a tool for examining something closely. Here, investment style means grouping stocks by characteristics such as company size and book-to-market. High book-to-market is used as a value-style proxy; low book-to-market is used as a growth-style proxy. These classifications are not claims about whether a stock is fairly valued.
+The ambition is a repeatable research service, combining deterministic analytics with specialist interpretation and two independent reviews. Tiltwise delivers research only. It has no mandate to place trades, rebalance accounts, or guarantee investment outcomes.
 
-## Company, customer, and product
+## Product and implementation status
 
-The customer is an analyst at a student-managed investment fund. Before each monthly investment meeting, the analyst needs to explain what changed in value-versus-growth performance without repeatedly rebuilding spreadsheets or trusting unsupported model commentary.
+| Capability | Delivery contract | Evidence status |
+| --- | --- | --- |
+| Monthly style comparison | Six size/book-to-market series; high-minus-low spreads and their monthly changes | Existing standard-library calculator; historical verification is retained |
+| Broader portfolio diagnostics | Multiple return horizons, supplied portfolio exposure, an explicit benchmark, and declared scenarios | Tiltwise implementation in progress; acceptance checks pending |
+| Reviewed research | Analyst, writer, independent evidence critic, and independent mandate critic | Controller and host integration in progress; fresh model execution pending |
+| Recurring operations | Durable runs, bounded revisions, recovery, exact-artifact release, and portable delivery | Integration and recovery checks pending |
 
-The proposed product is a recurring research brief and interactive dashboard containing:
+These statuses distinguish the established foundation from the current build. Source files, saved examples, and a passing calculator alone do not establish an operating agent service. The [verification register](docs/verification.md) records what has actually been checked.
 
-1. A table of the source portfolios and their observation months.
-2. Value-minus-growth spreads within small and big companies, with changes from the previous month.
-3. Evidence-linked observations that distinguish the winning style from a narrowing performance gap.
-4. Data limitations, an investment-meeting question, and a review record.
-5. Multi-month style trends and risk comparisons, once source return units and the applicable calculation conventions are verified.
-6. Portfolio style exposure and transparent what-if comparisons using supplied weights and documented portfolio mappings; missing classifications remain visible.
+## Start here
 
-The customer uses it as a meeting-preparation aid, not as a trade instruction. The owner retains source selection, metric definitions, release approval, and all investment decisions. A useful delivery can conclude that the evidence is inconclusive.
+The financial core and controller use Python's standard library. Historical foundation checks used Python 3.14.3 on Windows; other versions and systems are unverified. The Tiltwise interface is:
 
-The company ambition is to help analysts understand style changes, portfolio concentration, and sensitivity to declared scenarios across recurring review dates. These wider analytical features are proposed, not implemented. The current two-month calculation is the foundation rather than the complete product scope.
+```powershell
+python .\src\acquire.py .\.tiltwise\sources\current
+python .\src\tiltwise.py intake .\examples\mandate.json
+```
 
-## Current implementation
+Acquisition needs network access and a destination that does not already exist. Preserve existing snapshots; for a later acquisition use a new private destination and update the request's source path and month. The supplied mandate uses observed provider returns with an explicitly assumed house allocation, benchmark and scenarios. It does not represent client holdings. Intake returns the run reference used for the remaining steps:
 
-The implementation was written in a separate repository following lecture engineering methods. The elementary spread formula and course input overlap the pandas notebook and are attributed accordingly. The StyleScope name and customer-facing service are not lecture examples; standard financial calculations are not claimed as novel. The earlier course exercises remain unchanged in their own repositories.
+```powershell
+python .\src\tiltwise.py intake REQUEST.json
+python .\src\tiltwise.py status RUN
+python .\src\tiltwise.py next RUN
+python .\src\tiltwise.py accept RUN RECEIPT.json
+python .\src\tiltwise.py resume RUN
+python .\src\tiltwise.py release RUN --owner NAME
+python .\src\tiltwise.py export RUN DEST
+python .\src\tiltwise.py package --output ZIP
+```
 
-| Milestone | Status |
-| --- | --- |
-| Company, customer, question, and quality contract | StyleScope selected; broader analytical scope proposed above |
-| Deterministic monthly evidence calculation | Implemented; run and check commands below |
-| GPT research and independent Critic team | Proposed; verify actual roles and handoffs before claiming implementation |
-| Controller gates, persistent state, and recovery | Proposed, not implemented |
-| Reviewed report delivery and evaluated improvement | Proposed, not implemented |
+`REQUEST.json`, `RECEIPT.json`, `RUN`, `NAME`, `DEST`, and `ZIP` are placeholders. Interface execution checks remain pending while implementation is integrated. A request declares the source path relative to the request file, month, units (`percent`, `decimal`, or `source`), provenance, six-sleeve portfolio and benchmark weights, horizons, scenarios, and customer/title. See the [workflow guide](docs/workflow.md) for the request fields, reusable skills, handoffs, reviews, and recovery rules. Model-backed work uses the host's configured access; credentials do not belong in request or run files.
 
-The current program produces JSON evidence, not an AI-written brief. It does not call a model, run an agent team, connect to a broker, or predict future returns. This foundation alone is not the completed final project.
-
-## Financial question and calculation
-
-For a requested month, compare the high and low book-to-market portfolios within each size group. Repeat for the immediately preceding calendar month, then calculate the spread changes.
-
-For size group $s$ and observation month $t$:
-
-$$
-V_{s,t} = R_{s,\mathrm{HiBM},t} - R_{s,\mathrm{LoBM},t}
-$$
-
-$$
-\Delta V_{s,t} = V_{s,t} - V_{s,t-1}
-$$
-
-A positive spread means the high book-to-market portfolio outperformed its low book-to-market counterpart. A positive change means the spread increased; it does **not** necessarily mean the high book-to-market portfolio outperformed that month. No size-group averaging or factor replication is claimed.
-
-Calculations use decimal arithmetic without intermediate rounding. Values and spread differences remain in **original source units**. The course CSV does not declare units or publication timestamps, so the prototype must not label its values as percentages, infer real-time availability, or compound returns without resolving those limitations.
-
-## Setup and run
-
-The financial core uses only the standard library and has been tested on Python 3.14.3. No package installation, model credentials, or network access is needed for its tests. Compatibility with other Python versions has not been verified.
-
-From this project folder in PowerShell:
+The original calculator remains available, with its existing regression suite:
 
 ```powershell
 python .\src\style_snapshot.py .\tests\fixtures\portfolios.csv 2020-02
 python -m unittest discover -s tests -v
 ```
 
-The included fixture is **synthetic**, hand-constructed test data. It is not a financial source or an investment-performance result. Its expected small-company spread changes from `-3` to `-1`, an increase of `2`; the big-company spread changes from `1` to `-2`, a decrease of `3`.
+The included fixture and [saved evidence packet](examples/synthetic-2020-02.json) are synthetic reproducibility examples. They are not observed investment performance.
 
-The [saved synthetic packet](examples/synthetic-2020-02.json) was generated by the CLI and is checked against fresh calculations by the test suite. The synthetic fixture uses LF line endings, enforced by Git attributes, so checkout preserves its source digest.
+## Operating data and assumptions
 
-The existing course input can be examined locally without copying it into this repository:
+Tiltwise uses the Kenneth R. French Data Library's [six size/book-to-market portfolios](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), specifically value-weighted monthly returns in percent. The acquired 2026-12-21 snapshot covers July 1926 through October 2026. The acquisition tool retains the raw archive, normalized CSV, and provenance manifest privately under `.tiltwise\sources\current\`; raw provider files are not republished.
 
-```powershell
-python .\src\style_snapshot.py ..\six_Portfolios.csv 2018-09
-```
+[The house mandate](examples/mandate.json) supplies six-sleeve allocation weights and declared stress shocks. Those are approved analytical assumptions, distinct from observed market returns. Provider missing-value tokens `-99.99` and `-999` must be rejected. The [verification register](docs/verification.md) records snapshot identities and keeps analytics and operating checks pending until executed.
 
-This second command depends on a file outside the repository and is not a self-contained final-submission workflow. A documented, redistributable input snapshot or approved replacement must be included before packaging. An invalid input exits nonzero, writes an explanation to stderr, and emits no JSON packet.
+## Read the results responsibly
 
-## Evidence and quality contract
+Each material claim must identify its evidence, observation period, units, and assumptions. For the original monthly comparison, a positive high-minus-low spread means high book-to-market outperformed low book-to-market within that size group. An improving spread can still be negative. Book-to-market groups are style proxies, not estimates of fair value; these spreads do not replicate a published factor portfolio.
 
-Every successful packet contains the requested and prior observation months, the six selected portfolio values for each month, raw source line numbers, the source filename and SHA-256 integrity digest, the calculated spreads and changes, and explicit limitations. Decimal values are JSON strings to preserve their representation.
+Unknown units remain in source units and prevent return compounding. Multi-horizon returns require verified return conventions and sufficient observations. Portfolio exposure requires supplied weights and a documented mapping; unclassified weight must stay visible. Benchmark comparisons require compatible periods and units. Scenarios are conditional calculations, not forecasts. Observation dates alone do not establish when data became available.
 
-The core rejects malformed dates, ambiguous headers, duplicate observations, malformed rows, missing required months, and invalid selected financial values. It selects no observation after the requested month. This observation cutoff is not proof of point-in-time availability: the input lacks publication dates and revision history.
+Runtime state belongs in the private `.tiltwise\runs\` directory and is not tracked. `export RUN DEST` explicitly selects delivery artifacts for review; public examples contain only synthetic or authorized redistributable information and must identify whether they are prepared replays or actual host executions. Customer information, raw private files, credentials, and personal notes stay private. Optional package identity details belong only in a private handover, never public company documentation.
 
-The upcoming report is acceptable only when its numbers reproduce from the packet, its claims cite supporting evidence, periods and units agree, independent review is complete, and the owner approves the exact reviewed artifact. A fluent report is not sufficient evidence of correctness.
+## Repository guide
 
-## Agent host and lecture alignment
+- [Company and customer](docs/company.md): usefulness, analytical ambition, delivery and mandate.
+- [Workflow and role contracts](docs/workflow.md): annotated architecture, tools, skills, evidence and permissions.
+- [Build contract](docs/plans/task.md): implementation boundaries and acceptance milestones.
+- [Verification register](docs/verification.md): current checks and unverified claims.
+- [Engineering applicability and evidence](docs/lecture-application-audit.md): design decisions and required proof.
+- [Legacy foundation record](docs/legacy-foundation-2026-12-21.md): dated predecessor evidence, retained without claiming fresh execution.
+- [Git conventions](docs/git-workflow.md): focused review and publication on the existing `final-project` branch.
+- [Original calculation](src/style_snapshot.py), [tests](tests/test_style_snapshot.py), and [synthetic input](tests/fixtures/portfolios.csv).
 
-The agent stage will use GPT in the current VS Code/Copilot environment rather than Kimi Code. The lecture's separation of roles, deterministic gates, durable state, fresh Critic review, recovery, and evaluated improvement remains unchanged. A host-native package may expose those capabilities; a Kimi-specific plugin is not mandated by the final-project brief.
-
-The local and online QT specifications differ in packaging and some review details. This project uses their workflow principles for a monitoring company; it does not claim to implement the full QT trading-research specification or its commands.
-
-See [the task brief and staged implementation contract](docs/plans/task.md) for the preserved prototype contract and proposals, and [the page-by-page audit](docs/lecture-application-audit.md) for every lecture page's actual application or reasoned disposition. An introductory page, host alternative, or optional output format need not become a product feature.
-
-## File guide
-
-- [Task brief](docs/plans/task.md): the customer question, allowed data, checks, and build sequence.
-- [Financial core](src/style_snapshot.py): validated CSV-to-evidence calculation and CLI.
-- [Focused tests](tests/test_style_snapshot.py): arithmetic, cutoff, input rejection, and CLI behavior.
-- [Synthetic fixture](tests/fixtures/portfolios.csv): deliberately simple values for independent verification.
-- [Saved synthetic packet](examples/synthetic-2020-02.json): actual CLI output, not an agent run or historical investment evidence.
-- [Verification record](docs/verification.md): executed checks, limitations, and remaining work.
-- [Engineering instructions](AGENTS.md): shareable coding and evidence rules.
-- [Lecture application audit](docs/lecture-application-audit.md): all 154 pages, corrected provenance, evidence gaps, and previously considered alternatives.
-- [Git workflow](docs/git-workflow.md): explicit staging, focused checks, meaningful commits, safe push, and remote verification.
-
-## Submission and repository status
-
-Repository: <https://github.com/Siyezzz/DSPF>. The project uses the dedicated `final-project` branch and the existing SSH authentication. Local development history and the unrelated upstream scaffold history are preserved separately; publishing this branch does not replace remote `main` or rewrite either history. Follow the [Git workflow](docs/git-workflow.md); successful publication requires a verified remote commit, not merely a configured remote.
-
-Before final submission, identify the student by their confirmed name and student ID, finish the agent workflow, preserve meaningful development commits, and create `studentID-aic.zip` from the actual local project including the complete hidden `.git` directory. Do not use GitHub Download ZIP or `git archive`. Exclude credentials and private notes from both files and history. The current foundation is not ready to package as the final submission.
-
+Repository: <https://github.com/Siyezzz/DSPF>, branch `final-project`. Existing history is preserved. Packaging, publication, and a successful remote push are separate checks.
