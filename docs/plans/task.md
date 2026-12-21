@@ -1,6 +1,6 @@
 # StyleScope: Task Brief and Build Contract
 
-**Scope correction:** This is the preserved contract for an exercise-derived prototype. The supplied pandas notebook already asks for the small high-minus-low spread, so extending it to both size groups and months does not satisfy the owner's independent final-project requirement. See the [154-page lecture application audit](../lecture-application-audit.md). The tested calculator and history are retained; further product implementation is paused for an independent customer problem. Sections below record the old proposal and are not approval to build it unchanged. The replacement must receive a new mandate, source model, and minimal justified team contract.
+**Scope clarification:** The owner has selected StyleScope and clarified that overlap with an elementary notebook calculation is acceptable. StyleScope does not appear in Lectures 1-3; the separate pandas notebook contains the small high-minus-low calculation, not the proposed research service. The earlier conclusion that this required abandoning StyleScope was too strong. See the [154-page lecture application audit](../lecture-application-audit.md). The calculator remains implemented; broader analytics, the agent team, and controller remain proposed.
 
 ## 1. Mandate
 
@@ -8,7 +8,16 @@ Build a recurring monthly equity-style monitoring service for student investment
 
 > How did high book-to-market portfolios perform against low book-to-market portfolios within the small and big size groups this month, and how did those gaps change from the immediately preceding month?
 
-The deliverable is ultimately a reviewed monthly brief and its reproducible evidence package, not an isolated chatbot answer. Broader portfolio coverage is the company ambition; the first prototype covers one six-portfolio input format well.
+The deliverable is ultimately a reviewed monthly brief, an interactive dashboard, and their reproducible evidence package. The current calculator covers one six-portfolio input format; it is the foundation, not the intended ceiling.
+
+The proposed broader scope is:
+
+- Compare style performance across multiple monthly horizons and show whether a recent change is persistent or a single-month movement. Return compounding and risk metrics require verified units, conventions, and sufficient observations first.
+- Map supplied portfolio weights to documented size/style groups, expose concentration and missing classifications, and compare the portfolio with an explicit benchmark.
+- Show transparent sensitivity to declared scenario assumptions, keeping hypothetical results separate from observed returns and forecasts.
+- Deliver recurring evidence-linked research with genuine independent agent review, changed-input updates, interruption recovery, and an evaluated reusable improvement.
+
+These capabilities are design goals, not implemented results. Their detailed input contracts and acceptance checks must be specified before changing the tested calculator.
 
 Do not add strategy optimization, live execution, accounts, billing, a database server, or a custom chat application to establish this workflow. They do not address the current customer question.
 
@@ -48,7 +57,7 @@ Return one JSON object with `schema_version`, `source`, `requested_month`, `prev
 
 The source digest binds the entire file, including later observations. A future row changing that digest does not mean the selected month's numerical values changed. Releasing a report still requires exact version binding.
 
-The first fixture uses synthetic values. Its identity must remain visible in documentation and run evidence. The recorded course replay is preserved historical verification of this prototype, not an input proposal or originality claim for the independent final product. Do not extend the lecture dataset or question as the new product; its source model and any redistribution permissions must be specified separately.
+The first fixture uses synthetic values. Its identity must remain visible in documentation and run evidence. The recorded course replay demonstrates the existing calculation and its notebook provenance; it does not prove that the full StyleScope service exists. Reusing the standard spread formula is acceptable under the clarified scope. The final product still needs a self-contained authorized source with documented units and coverage; the current course CSV does not establish publication timing or units.
 
 ### Planned customer delivery
 
@@ -96,7 +105,7 @@ flowchart TD
     E --> V[Independent evaluation and owner adoption]
 ```
 
-The distinct Critic roles may run in parallel because they receive the same frozen candidate. Drafting depends on verified evidence; delivery depends on all reviews and owner approval. A changed draft or evidence version invalidates earlier acceptance. This team is an unimplemented proposal: Lecture 3 page 10 favors the smallest team with a real benefit. Reconsider the number of roles for the replacement rather than building this diagram merely to match the reference example.
+The distinct Critic roles may run in parallel because they receive the same frozen candidate. Drafting depends on verified evidence; delivery depends on all reviews and owner approval. A changed draft or evidence version invalidates earlier acceptance. This team is an unimplemented proposal: Lecture 3 page 10 favors the smallest team with a real benefit. Justify the roles against StyleScope's research and review needs rather than building this diagram merely to match the reference example.
 
 ## 5. Proposed controller rules for review
 
@@ -105,7 +114,7 @@ The distinct Critic roles may run in parallel because they receive the same froz
 - Findings route to `changes_requested`, then a new candidate. `blocked`, `cancelled`, and `exhausted` are explicit non-success outcomes.
 - Pausing preserves `resume_from`. After interruption, reconcile pending dispatches and returned artifacts before resuming. Quarantine duplicate, stale, or identity-mismatched returns.
 - Freeze input identity, run ID, candidate ID, role request IDs, engine version, and artifact identities. A report cannot inherit approval from another version.
-- Consider QT's reference idea of two clean full review rounds on the same candidate. Each round includes both Critic roles in fresh contexts. A candidate edit resets the clean-review count. This is a reference policy choice, not a final-brief requirement; the replacement contract must justify its own review depth and cost.
+- Consider QT's reference idea of two clean full review rounds on the same candidate. Each round includes both Critic roles in fresh contexts. A candidate edit resets the clean-review count. This is a reference policy choice, not a final-brief requirement; StyleScope's contract must justify its own review depth and cost.
 - Proposed bounds: at most two repair cycles and six full review rounds per run. An initial failed review, a repair, and two clean reviews need at least three rounds. Budget exhaustion never becomes approval.
 - New month or changed evidence is an explicit update case, not silent mutation of an accepted delivery. Duplicate triggers must not cause duplicate customer deliveries.
 - Release requires a human approval naming the frozen candidate. Evo adoption requires a separate human approval; a good monthly brief does not authorize changing the system.
@@ -123,7 +132,7 @@ These rules are a proposed implementation contract, not a claim that the control
 4. Add extreme future observations and confirm selected numerical results do not change.
 5. Reject missing months, duplicate dates, duplicate/missing columns, malformed rows, invalid dates, and invalid selected numbers.
 6. Check repeated successful CLI invocations produce identical JSON and invalid CLI input produces nonzero exit, stderr, and empty stdout.
-7. Preserve the already executed course-data replay and independent source-row check with their unknown-unit/publication-time caveat. This historical check does not establish an independent final-product question.
+7. Preserve the already executed course-data replay and independent source-row check with their unknown-unit/publication-time caveat. This historical check verifies the calculation, not the broader proposed research service or the novelty of its formula.
 
 ### Agent and long-running workflow
 

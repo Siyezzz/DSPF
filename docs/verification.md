@@ -4,7 +4,7 @@
 
 Executed on 2026-12-21 using Python 3.14.3 on Windows, with no third-party Python packages or model calls. This record covers stages 0-2 of the [build contract](plans/task.md). It is not evidence of an implemented agent team or a completed final project.
 
-Subsequent originality review found that this prototype extends the supplied pandas exercise. These checks remain valid for the preserved calculator; they do not establish an independent final-product idea. See the [lecture application audit](lecture-application-audit.md) for the finding and the outstanding product decision. Documentation-only audit changes do not represent a fresh execution of the financial tests.
+Provenance review found that the spread formula overlaps the separate pandas notebook. StyleScope itself does not appear in Lectures 1-3. The owner clarified that reusing this elementary calculation is acceptable and selected StyleScope with a more ambitious research scope; the earlier rejection of the product was too strong. These checks verify the calculator, not the broader proposed service. See the [lecture application audit](lecture-application-audit.md) for the corrected distinction. Documentation-only changes do not represent a fresh execution of the financial tests.
 
 Run from the project root in PowerShell:
 
@@ -68,6 +68,15 @@ The documentation-only audit was checked separately from the financial program:
 - PASS: existing SSH authentication identified Siyezzz, and a full fetch retrieved the two existing remote branches. Local prototype history and upstream scaffold history have no common ancestor; a separate `final-project` publication branch preserves both.
 
 This audit does not rerun the unchanged financial suite or prove any proposed agent behavior. A push is complete only after the remote branch's object ID matches the local commit, as required by the [Git workflow](git-workflow.md).
+
+### Subsequent provenance clarification
+
+The owner clarified that a shared elementary calculation does not disqualify StyleScope if the service itself is not a lecture example. The overview, task brief, engineering rules, audit, and opening caveat above were corrected accordingly; the wider analytics remain proposed.
+
+- PASS: the previously reviewed 154 lecture pages identify no StyleScope product example; the saved page extracts contain no StyleScope name match. This is not a market-novelty assessment.
+- PASS: direct notebook inspection locates the overlapping small high-minus-low exercise in cell 64, exercises 6-7, rather than a lecture PDF page.
+- PASS: the corrected audit retains all 154 unique page identifiers. All 35 relative Markdown links across the five corrected project documents resolve in the local course layout; the same two external provenance links remain nonportable.
+- PASS: diff whitespace checks and VS Code diagnostics for the five corrected project documents reported no errors. No financial code changed and the financial tests were not rerun for this clarification.
 
 ## Not checked or not implemented
 

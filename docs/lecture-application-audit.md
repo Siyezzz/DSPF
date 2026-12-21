@@ -2,11 +2,11 @@
 
 ## Finding and scope
 
-**The current StyleScope financial concept is exercise-derived and does not meet the owner's requirement for an independent final-project idea.** Its source code is newly written, but that does not make its customer question original. The supplied pandas notebook loads the six-portfolio CSV in cell 43 and, in cell 64, asks for `SMALL HiBM - SMALL LoBM` and the name `small HML`. StyleScope extends that same calculation to both size groups and adjacent months. The earlier StyleScope README also acknowledges the exercise origin.
+**StyleScope does not appear on any page of Lectures 1-3.** The complete PDF page ranges checked are Lecture 1 pages 1-40, Lecture 2 pages 1-57, and Lecture 3 pages 1-57. The StyleScope name and proposed research service were introduced in this project discussion, not taken from a lecture slide.
 
-Those local provenance sources are [the supplied notebook](../../intro_to_pandas.ipynb) and [the earlier exercise README](../../style-scope/README.md). They are outside this repository and are not copied into its published contents. The independently reproducible synthetic tests remain useful engineering evidence; neither new tests nor an agent wrapper would cure the product's lack of independence.
+The narrower overlap is in the separate [supplied notebook](../../intro_to_pandas.ipynb): cell 43 loads the six-portfolio CSV; cell 64, exercises 6-7, asks for `SMALL HiBM - SMALL LoBM` and the name `small HML`. This is a notebook cell, not a lecture PDF page. The [earlier exercise README](../../style-scope/README.md) acknowledges that calculation's origin. These local provenance sources are outside this repository and are not copied into its published contents.
 
-The prototype and its real development history are preserved. Further StyleScope product development is paused while an independent customer problem is selected. No claim of market-first innovation is supported by this audit. A replacement should differ in customer need, input model, financial question, and delivered decision aid, rather than rename a lecture example.
+The earlier conclusion that this overlap required abandoning StyleScope was too strong. The owner clarified that a standard notebook calculation may be reused if the StyleScope product itself is not a lecture example, and selected StyleScope with a more ambitious scope. Its proposed distinction is recurring style research and portfolio diagnostics with verifiable evidence, genuine agent review, updates, recovery, and evaluated improvement. Standard formulas are not claimed as novel, and no market-first innovation claim is supported. The current two-month calculator remains only an implemented foundation.
 
 This audit covers **all 154 PDF pages**: Lecture 1 has 40, Lecture 2 has 57, and Lecture 3 has 57. Page numbers are PDF page positions, not printed slide numbers. Concepts below are paraphrases. The separate final brief governs submission; the QT specification is a reference design, not an extra set of mandatory features.
 
@@ -27,7 +27,7 @@ Evidence identifiers keep the page tables readable:
 | Identifier | Inspectable evidence |
 | --- | --- |
 | RULES | [Engineering instructions](../AGENTS.md): no code comments/docstrings, preserved inputs/history, honest evidence, independent product scope |
-| BRIEF | [Task brief](plans/task.md): the preserved prototype contract and explicitly proposed agent/controller design |
+| BRIEF | [Task brief](plans/task.md): the selected direction, current calculator contract, and proposed broader analytics and agent/controller design |
 | CORE | [Financial prototype](../src/style_snapshot.py): validated CSV input, exact calculation, source identity, explicit errors |
 | TEST | [Focused tests](../tests/test_style_snapshot.py) and [synthetic fixture](../tests/fixtures/portfolios.csv) |
 | PACKET | [Saved synthetic packet](../examples/synthetic-2020-02.json): actual CLI output, not model execution |
@@ -43,15 +43,15 @@ An artifact's existence is not proof that an agent executed it. All current runt
 | --- | --- | --- | --- |
 | L1-01 | Course introduction | Establishes the course context; does not require a product screen or feature. | Background |
 | L1-02 | Instructor and contact information | Retain as a route for course clarifications; personal contact details do not belong in the product. | Background |
-| L1-03 | Assessment and an own-work/study project | The final project is 60% and participation 40%. SCOPE now rejects an exercise-derived financial question; the replacement must address a distinct need. | Partial |
+| L1-03 | Assessment and an own-work/study project | The final project is 60% and participation 40%. StyleScope is selected under the clarified scope; the full research service and required workflow evidence remain to be built. | Partial |
 | L1-04 | AI use and responsibility | RECORD separates observed results from plans; the owner remains responsible for the submission and financial interpretation. A final disclosure must describe actual AI use. | Partial |
-| L1-05 | Engineering roadmap | BRIEF sequences definition, calculation, reusable work, team, recovery, and improvement. The sequence is transferable; its old financial mandate is provisional. | Applied |
+| L1-05 | Engineering roadmap | BRIEF sequences definition, calculation, reusable work, team, recovery, and improvement. Its broader StyleScope analytics are proposed, not executed. | Applied |
 | L1-06 | Coding agents, Git, Python, and output tools | Python and Git are used and GPT/VS Code is selected. Actual specialist integration and customer output remain missing. | Partial |
 | L1-07 | Audience experience poll | A classroom calibration activity; it does not justify collecting user-survey data in the prototype. | Background |
 | L1-08 | Roadmap/navigation | Use the course order to orient the build; no separate implementation follows from a navigation page. | Background |
 | L1-09 | Sourced agent output versus memory-based error | CORE binds numbers to source rows and bytes. Future model claims must cite verified evidence; this has not been tested on a model-written report. | Partial |
 | L1-10 | Conversation versus durable agent artifacts | CORE, TEST, PACKET, and RECORD are saved artifacts. A durable customer report and actual agent returns are still needed. | Partial |
-| L1-11 | Choosing suitable agent tasks | Delegate evidence interpretation and independent critique, while code performs arithmetic. The new customer problem must justify those tasks before implementation. | Planned |
+| L1-11 | Choosing suitable agent tasks | Delegate evidence interpretation and independent critique, while code performs arithmetic. StyleScope's research and review needs must justify the actual role boundaries. | Planned |
 | L1-12 | Finance value chain and human judgment | BRIEF reserves source selection, definitions, release, and investment decisions for the owner. Operational enforcement has not been demonstrated. | Partial |
 | L1-13 | Rerunnable source-to-script-to-output-to-commit chain | CORE through PACKET and meaningful commits is reproducible; RECORD includes a fresh-checkout check. The chain has not reached a reviewed customer memo. | Partial |
 | L1-14 | Roadmap/navigation | Maintains course sequence; no additional product feature is required. | Background |
@@ -76,7 +76,7 @@ An artifact's existence is not proof that an agent executed it. All current runt
 | L1-33 | First LaTeX build | Apply compile-and-inspect if PDF is selected. Do not create an irrelevant hello-world PDF for lecture coverage. | Considered |
 | L1-34 | Roadmap/navigation | Transition from setup to evidence work; no runtime feature. | Background |
 | L1-35 | Peer-company lab and checked publication | Keep inspect/check-before-push in GIT. Reject the Apple/Microsoft peer-report topic as the final product; its company set and page limit are lab-specific. | Applied |
-| L1-36 | Precise source, period, unit, and missing-data contract | BRIEF and CORE define required columns, months, missingness, and errors; unknown source units remain explicit. The replacement needs its own input contract. | Applied |
+| L1-36 | Precise source, period, unit, and missing-data contract | BRIEF and CORE define required columns, months, missingness, and errors; unknown source units remain explicit. Broader analytics need additional explicit input contracts. | Applied |
 | L1-37 | Filing taxonomy drift and appropriate source selection | Reuse schema/source-version checks if a new product reads filings. Do not add an XBRL subsystem without that need or claim this CSV validates filing selection. | Considered |
 | L1-38 | Comparable financial periods | CORE requires the immediately preceding calendar month. TEST covers January and missing-month cases. A new product must define its own comparable periods. | Applied |
 | L1-39 | Unit-scaling mistakes | CORE preserves source units and avoids invented percentages; TEST checks exact arithmetic. Real-source unit verification remains unresolved, so the complete outcome is not proved. | Partial |
@@ -94,16 +94,16 @@ An artifact's existence is not proof that an agent executed it. All current runt
 | L2-06 | Scope and explicit missingness | CORE rejects missing immediate months and invalid selected values rather than silently substituting zero or another period. TEST exercises those failures. | Applied |
 | L2-07 | Roles do not create factual knowledge | BRIEF gives specialists evidence and limits; named roles alone are not execution or expertise. Actual grounded specialist returns remain missing. | Partial |
 | L2-08 | Output format | CORE emits deterministic versioned JSON with decimal strings; PACKET and TEST establish the actual shape. | Applied |
-| L2-09 | A better structured prompt | BRIEF is a task/output contract. Reusable, tested GPT request templates for the replacement product are still required. | Partial |
+| L2-09 | A better structured prompt | BRIEF is a task/output contract. Reusable, tested GPT request templates for StyleScope are still required. | Partial |
 | L2-10 | Roadmap/navigation | Moves to examples; no runtime feature. | Background |
 | L2-11 | One-shot and few-shot examples | Add only examples that clarify a real ambiguity in the chosen role. The current synthetic packet tests code and is not evidence of few-shot model performance. | Planned |
 | L2-12 | Typical and boundary examples | TEST covers a normal packet, negative-but-improving spreads, year rollover, missing inputs, and precision beyond the default Decimal context. | Applied |
 | L2-13 | Structured labels and evidence references | CORE supplies structured evidence and limitations. Model claim labels and structured Critic findings remain proposed; do not reuse the lesson's financial example as the product. | Partial |
 | L2-14 | Syntax, schema, evidence, and meaning checks | TEST validates parsing/output behavior and RECORD includes independent arithmetic. Report-schema and claim-to-evidence semantic gates do not exist yet. | Partial |
-| L2-15 | Prompting exercise | Transfer explicit acceptance and adversarial cases to the new product; the exercise question itself is not a final-project idea. | Considered |
+| L2-15 | Prompting exercise | Transfer explicit acceptance and adversarial cases to StyleScope; do not present the classroom example itself as the new service. | Considered |
 | L2-16 | Roadmap/navigation | Moves to calculations and assumptions; no implementation on its own. | Background |
 | L2-17 | Explain reasoning and calculation | CORE exposes inputs, periods, formulas, and outputs. Future prose should provide concise checkable reasons, without claiming access to a model's private reasoning. | Partial |
-| L2-18 | Assumptions and clarification | SCOPE records unknown units and unresolved product choice rather than inventing answers. Confirm material customer and input assumptions before building the next contract. | Partial |
+| L2-18 | Assumptions and clarification | SCOPE records unknown units and the owner's clarification selecting StyleScope. Broader customer/input assumptions still need explicit definitions before implementation. | Partial |
 | L2-19 | Python performs arithmetic | CORE uses deterministic Decimal calculations; no language-model estimate or binary-float intermediate supplies its financial numbers. | Applied |
 | L2-20 | Reproducible wrong formulas and independent checks | TEST uses hand-constructed expected results; RECORD records a separate CSV/Decimal replay without the calculator's helpers. Do not adopt the lesson's return example as a new product. | Applied |
 | L2-21 | Roadmap/navigation | Introduces repair; no feature is needed. | Background |
@@ -111,7 +111,7 @@ An artifact's existence is not proof that an agent executed it. All current runt
 | L2-23 | Prompting checklist | BRIEF covers scope, evidence, output, and failure criteria. Actual GPT request/return evaluation against the checklist is outstanding. | Partial |
 | L2-24 | Roadmap/navigation | Introduces context and skills; no runtime feature. | Background |
 | L2-25 | Minimal working context | RULES remains concise and detailed private memory stays outside Git. Per-role context bundles and their size/usefulness are not verified. | Partial |
-| L2-26 | Reusable skills | Implement small evidence preparation, composition, and review procedures only after the independent product contract is fixed. No project skill has been executed. | Planned |
+| L2-26 | Reusable skills | Implement evidence preparation, composition, and review procedures against explicit StyleScope contracts. No project skill has been executed. | Planned |
 | L2-27 | User-level skill and plugin locations | Use the chosen host's supported locations, but include required skill source in the submission. Kimi home-directory paths are not portable deliverables. | Considered |
 | L2-28 | Skill metadata, instructions, resources | Define triggers, inputs, steps, and bounded references in each submitted skill; inspect the actual package before claiming it works. | Planned |
 | L2-29 | Verify real skill loading from traces | Capture actual host loading/dispatch evidence; a skill file or a report saying it was used is insufficient. No project trace exists yet. | Planned |
@@ -120,8 +120,8 @@ An artifact's existence is not proof that an agent executed it. All current runt
 | L2-32 | Inspect before installing | Installation/reload must follow inspected source and the chosen host's constraints. No final-project plugin has been installed or verified. | Planned |
 | L2-33 | Fewer, nonoverlapping, tested skills | Prefer a small task-aligned set with explicit tests. No requirement demands every available skill or a separate skill for trivial arithmetic. | Planned |
 | L2-34 | Scaffolding and preservation | The final-project repository is separate; earlier exercises and raw course inputs are preserved. GIT preserves unrelated upstream history. | Applied |
-| L2-35 | Conventions, task brief, sources, raw files | RULES, BRIEF, fixture, and RECORD exist. The independent product still needs its own authorized source notes and input model. | Partial |
-| L2-36 | Brainstorm only analysis-changing choices | Replace StyleScope's exercise-derived question with a distinct customer need. Avoid spending effort on branding or UI choices that do not improve evidence or decisions. | Applied |
+| L2-35 | Conventions, task brief, sources, raw files | RULES, BRIEF, fixture, and RECORD exist. The wider StyleScope product still needs authorized source notes and extended input contracts. | Partial |
+| L2-36 | Brainstorm only analysis-changing choices | Keep the owner's chosen StyleScope direction and propose broader style research, portfolio exposure, and declared scenario comparisons. Those analytical capabilities are not implemented yet. | Applied |
 | L2-37 | Kimi datasource plugin | The deterministic local prototype does not need that plugin. If external retrieval becomes necessary, choose a verified GPT-compatible route with provenance. | Considered |
 | L2-38 | Skills instruct, tools fetch, Python computes | CORE demonstrates the calculation boundary. Reusable instructions, actual retrieval, and coordinated specialist use remain unimplemented. | Partial |
 | L2-39 | Labelled static charts from verified data | A chart is optional and must answer the chosen customer question with explicit units/periods. Do not chart the unverified course units for cosmetic completeness. | Considered |
@@ -136,7 +136,7 @@ An artifact's existence is not proof that an agent executed it. All current runt
 | L2-48 | Retrieve, read, verify, cite | CORE and RECORD link numbers to selected raw rows. External-document retrieval and customer claim citations are not yet a demonstrated chain. | Partial |
 | L2-49 | Roadmap/navigation | Transition to the lab; no runtime feature. | Background |
 | L2-50 | Technology-peer lab and acceptance | Reuse measurable acceptance, not the companies, peer-comparison question, or lab output. The final product must solve another problem. | Considered |
-| L2-51 | Brief, source cutoff, deliverables | BRIEF specifies observation cutoff, outputs, and limitations. Replace its old financial scope when the independent problem is selected. | Partial |
+| L2-51 | Brief, source cutoff, deliverables | BRIEF specifies current observation cutoff, outputs, and limitations. Wider research features need equally explicit source cutoffs and acceptance criteria. | Partial |
 | L2-52 | Periods, sources, hand checks, missingness | CORE, TEST, and RECORD demonstrate these checks. The unknown source units remain explicitly unverified rather than a passing claim. | Partial |
 | L2-53 | Verified data before presentation and inspection | PACKET is computed before any proposed brief. No report/table/chart cross-check or visual inspection has yet been performed. | Partial |
 | L2-54 | Cross-artifact agreement and fix-the-producer | TEST checks saved packet equality and RECORD explains a producer-level portability repair. Prose, table, and HTML agreement still need end-to-end checks. | Partial |
@@ -163,7 +163,7 @@ An artifact's existence is not proof that an agent executed it. All current runt
 | L3-13 | Independent parallel checks | Parallel reviews are useful only when they inspect the same frozen candidate and contribute distinct checks. Start sequentially if a second reviewer adds no measured benefit. | Considered |
 | L3-14 | Routing with ambiguity/fallback | Add routing only for genuinely different input/work types. A single-format prototype can reject unsupported requests explicitly without a model router. | Considered |
 | L3-15 | Bounded evaluator-optimizer | Use critique, a limited repair budget, and explicit exhausted/non-release outcomes; this is a proposed product loop, not a passing demonstration. | Planned |
-| L3-16 | Plans, prerequisites, replanning | BRIEF records dependencies and exit conditions. The originality finding triggers a real scope replan; no persistent runtime planner is implemented. | Partial |
+| L3-16 | Plans, prerequisites, replanning | BRIEF records dependencies and exit conditions. The owner's scope clarification corrects the earlier rejection and expands the proposed ambition; no persistent runtime planner is implemented. | Partial |
 | L3-17 | Supervisor/workers and context bottlenecks | Use a thin coordinator only if required by the host/team; keep evidence on disk and role context bounded. Avoid adding a supervisor tier by habit. | Considered |
 | L3-18 | Delegation versus transfer of ownership | Give bounded tasks and return schemas; the owner retains scope and release authority. Verify actual dispatch/return and who may change durable state. | Planned |
 | L3-19 | Evidence-based bounded debate | Independent critique plus explicit evidence is enough for the initial prototype. Add debate only for a demonstrated unresolved judgment conflict. | Considered |
@@ -191,11 +191,11 @@ An artifact's existence is not proof that an agent executed it. All current runt
 | L3-41 | Plugin commands, skills, roles, resources, tests | Submit whatever package source the chosen host actually needs. A plugin is optional as packaging, but executable role/skill integration and supporting files are necessary. | Planned |
 | L3-42 | Kimi plugin registration and reload | Kimi registration is not selected. If a GPT-host extension is used, verify its actual supported registration/reload/version behavior instead. | Considered |
 | L3-43 | Scaffold, build, test, reload, run, version | Verify each applicable step on the chosen integration; do not claim installation from a source file alone. No project extension has passed these checks. | Planned |
-| L3-44 | Full architecture including Evo | BRIEF diagrams the intended flow and improvement boundary. The diagram must be revised for the independent product and backed by actual runs. | Partial |
+| L3-44 | Full architecture including Evo | BRIEF diagrams the intended flow and improvement boundary. Actual StyleScope role contracts, implementation, and run evidence remain outstanding. | Partial |
 | L3-45 | Git-safe source versus secrets/runtime data | Ignore rules exclude environment/configuration, keys, logs, state, and archives. RULES and GIT keep private session memory out; selected sanitized evidence is retained deliberately. | Applied |
-| L3-46 | Plan and owner review before build | BRIEF exists and foundation work was authorized. The final independent customer problem and minimal team contract still need an explicit decision before a long-running build. | Partial |
+| L3-46 | Plan and owner review before build | BRIEF exists and the owner selected StyleScope. Wider analytics and a justified team/controller contract remain proposed before the long-running build. | Partial |
 | L3-47 | Build, tests, diff, reload, version check | RECORD proves focused calculator tests and fresh-checkout reproduction. Host reload/version and agent integration checks remain unperformed. | Partial |
-| L3-48 | Actual delegated momentum-demo run and disk evidence | Reject the momentum idea; transfer the requirement for real model-backed dispatch and inspectable artifacts to the independent product. No such final-product run exists. | Planned |
+| L3-48 | Actual delegated momentum-demo run and disk evidence | Transfer real model-backed dispatch and inspectable artifacts to StyleScope without copying the momentum demo product. No such final-product run exists. | Planned |
 | L3-49 | Fresh-session reconciliation and recovery demo | Interrupt a real run, resume in fresh context from durable state, and verify no duplicate delivery. A fresh calculator checkout is not this demonstration. | Planned |
 | L3-50 | Evidence-backed Evo adopt-or-retain | Record an observed weakness, actual candidate comparison, independent evaluation, and an adoption/retention decision with version evidence. | Planned |
 | L3-51 | Roadmap/navigation | Introduces broader implications; no additional feature. | Background |
@@ -210,7 +210,7 @@ An artifact's existence is not proof that an agent executed it. All current runt
 
 | Required outcome | Current evidence and remaining work |
 | --- | --- |
-| Own AI-native company, named customer, useful product, ambitious scope | Old StyleScope brief exists but fails the independent-idea requirement. Select and validate a different customer problem. |
+| Own AI-native company, named customer, useful product, ambitious scope | StyleScope is selected; its customer and broader analytical goals are documented. The complete research product remains to be implemented and evaluated. |
 | Annotated team/workflow diagram and design explanation | Proposed diagram and contracts exist in BRIEF; revise for the selected minimal team and implement them. |
 | Role inputs, outputs, tools, skills, knowledge, permissions | Proposed contracts exist; submitted configurations and real isolated model runs are missing. |
 | Judgment versus deterministic calculations, controller rules, owner decisions | Documented; calculation is implemented, controller/agent/owner gates are not. |
@@ -222,9 +222,9 @@ An artifact's existence is not proof that an agent executed it. All current runt
 
 The brief does not prescribe a particular agent count, investment return, plugin, report page length, or detailed scoring rubric. A clean calculator test suite does not satisfy the remaining workflow requirements.
 
-## Independent product candidates
+## Previously considered alternatives
 
-These are proposed alternatives, not implemented products or claims of market novelty. Their customer problem and input model differ from the peer-comparison, guidance-label, six-portfolio, and momentum exercises.
+These alternatives were considered before the owner clarified the originality boundary and selected StyleScope. They are not the active direction, implemented products, or claims of market novelty.
 
 | Candidate | Customer and recurring decision | Inputs and deterministic core | Useful agent work and evidence | Effort |
 | --- | --- | --- | --- | --- |
@@ -232,4 +232,4 @@ These are proposed alternatives, not implemented products or claims of market no
 | FeeLens | A small investor checking whether broker charges match their fee schedule | Stated fee rules and transaction/statement CSV; expected versus charged fees with explicit rounding and exceptions | Classify unmatched charges, request missing evidence, independently review a discrepancy packet | Medium: fee tiers, currencies, and exceptions need tighter scope |
 | InvoicePulse | A student club treasurer deciding which overdue invoices to follow up | Invoice/due/payment dates; outstanding amounts, aging, and projected receipts without invented collection probabilities | Draft evidence-linked follow-up priorities and review disputed/partial payments; no automatic messages | Low to medium: more reconciliation cases than CashGuard |
 
-CashGuard is the recommended low-effort choice because it gives a new financial problem with small inputs, clear acceptance checks, and meaningful recurring updates. Selecting it would require a new task contract and actual workflow implementation; this audit does not relabel the existing StyleScope calculator as that product.
+The owner prefers StyleScope and asks for meaningful analytical ambition rather than minimizing effort at the expense of scope. Keep the existing tested foundation and build toward the broader research goals in BRIEF; do not switch products solely because an elementary formula also appears in a notebook.

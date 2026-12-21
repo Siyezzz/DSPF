@@ -2,7 +2,7 @@
 
 **A verifiable monthly equity-style monitoring service.**
 
-**Status: preserved provisional prototype, not the selected final-product idea.** The core high-minus-low question is derived from the supplied pandas exercise, so it does not meet the owner's requirement for a financial product independent of lecture exercises. New implementation files and tests do not establish independent product originality. Further StyleScope product development is paused for a different customer problem; see the [complete 154-page lecture application audit](docs/lecture-application-audit.md) for provenance, applied methods, remaining gaps, and alternatives.
+**Status: StyleScope is the selected project direction; the implemented component is currently a financial calculator.** StyleScope does not appear in Lectures 1-3. Its high-minus-low calculation overlaps an exercise in the separate pandas notebook, but that does not establish that the StyleScope product was taught in the lectures. The owner has clarified that this overlap is acceptable and wants a more ambitious research product. See the [complete 154-page lecture application audit](docs/lecture-application-audit.md) for the corrected provenance, applied methods, and remaining gaps.
 
 StyleScope combines **investment style** with **scope**, a tool for examining something closely. Here, investment style means grouping stocks by characteristics such as company size and book-to-market. High book-to-market is used as a value-style proxy; low book-to-market is used as a growth-style proxy. These classifications are not claims about whether a stock is fairly valued.
 
@@ -10,26 +10,28 @@ StyleScope combines **investment style** with **scope**, a tool for examining so
 
 The customer is an analyst at a student-managed investment fund. Before each monthly investment meeting, the analyst needs to explain what changed in value-versus-growth performance without repeatedly rebuilding spreadsheets or trusting unsupported model commentary.
 
-The intended product is a short monthly research brief containing:
+The proposed product is a recurring research brief and interactive dashboard containing:
 
 1. A table of the source portfolios and their observation months.
 2. Value-minus-growth spreads within small and big companies, with changes from the previous month.
 3. Evidence-linked observations that distinguish the winning style from a narrowing performance gap.
 4. Data limitations, an investment-meeting question, and a review record.
+5. Multi-month style trends and risk comparisons, once source return units and the applicable calculation conventions are verified.
+6. Portfolio style exposure and transparent what-if comparisons using supplied weights and documented portfolio mappings; missing classifications remain visible.
 
 The customer uses it as a meeting-preparation aid, not as a trade instruction. The owner retains source selection, metric definitions, release approval, and all investment decisions. A useful delivery can conclude that the evidence is inconclusive.
 
-The longer-term company ambition is recurring coverage across multiple portfolios and mandates with exception-based human review. The prototype deliberately proves one complete, checkable monthly workflow before widening coverage.
+The company ambition is to help analysts understand style changes, portfolio concentration, and sensitivity to declared scenarios across recurring review dates. These wider analytical features are proposed, not implemented. The current two-month calculation is the foundation rather than the complete product scope.
 
 ## Current implementation
 
-The implementation was written in a separate repository following lecture methods. Its financial question reuses an exercise concept; it must not be described as an independent final-project idea. The earlier course exercises remain unchanged in their own repositories. The company and product sections above preserve the prototype's original proposal, rather than an approved replacement direction.
+The implementation was written in a separate repository following lecture engineering methods. The elementary spread formula and course input overlap the pandas notebook and are attributed accordingly. The StyleScope name and customer-facing service are not lecture examples; standard financial calculations are not claimed as novel. The earlier course exercises remain unchanged in their own repositories.
 
 | Milestone | Status |
 | --- | --- |
-| Company, customer, question, and quality contract | Prototype defined; independent final-product decision pending |
+| Company, customer, question, and quality contract | StyleScope selected; broader analytical scope proposed above |
 | Deterministic monthly evidence calculation | Implemented; run and check commands below |
-| GPT research and independent Critic team | Proposed; redesign for the independent product before implementation |
+| GPT research and independent Critic team | Proposed; verify actual roles and handoffs before claiming implementation |
 | Controller gates, persistent state, and recovery | Proposed, not implemented |
 | Reviewed report delivery and evaluated improvement | Proposed, not implemented |
 
@@ -101,7 +103,7 @@ See [the task brief and staged implementation contract](docs/plans/task.md) for 
 - [Saved synthetic packet](examples/synthetic-2020-02.json): actual CLI output, not an agent run or historical investment evidence.
 - [Verification record](docs/verification.md): executed checks, limitations, and remaining work.
 - [Engineering instructions](AGENTS.md): shareable coding and evidence rules.
-- [Lecture application audit](docs/lecture-application-audit.md): all 154 pages, originality finding, evidence gaps, and independent alternatives.
+- [Lecture application audit](docs/lecture-application-audit.md): all 154 pages, corrected provenance, evidence gaps, and previously considered alternatives.
 - [Git workflow](docs/git-workflow.md): explicit staging, focused checks, meaningful commits, safe push, and remote verification.
 
 ## Submission and repository status
