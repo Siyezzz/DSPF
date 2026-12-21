@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "file": "portfolios.csv",
+    "sha256": "eb071e883a22e8b39e4ea083c0737b508a68a7a3ecb04390af5b466a623e36b5"
+  },
+  "requested_month": "2020-02",
+  "previous_month": "2020-01",
+  "observations": [
+    {
+      "month": "2020-01",
+      "csv_line": 2,
+      "values": {
+        "SMALL LoBM": "5",
+        "ME1 BM2": "4",
+        "SMALL HiBM": "2",
+        "BIG LoBM": "1",
+        "ME2 BM2": "2",
+        "BIG HiBM": "2"
+      },
+      "spreads": {
+        "small": "-3",
+        "big": "1"
+      }
+    },
+    {
+      "month": "2020-02",
+      "csv_line": 3,
+      "values": {
+        "SMALL LoBM": "4",
+        "ME1 BM2": "3",
+        "SMALL HiBM": "3",
+        "BIG LoBM": "5",
+        "ME2 BM2": "4",
+        "BIG HiBM": "3"
+      },
+      "spreads": {
+        "small": "-1",
+        "big": "-2"
+      }
+    }
+  ],
+  "spread_changes": {
+    "small": "2",
+    "big": "-3"
+  },
+  "limitations": [
+    "Values and spread differences remain in original source units; units are undeclared.",
+    "Observation months do not establish publication time or point-in-time availability.",
+    "High/low book-to-market are style proxies, not valuations or a replicated factor.",
+    "Only the requested and previous months enter calculations; the digest binds the full file.",
+    "Historical or synthetic evidence is not a forecast or a trade instruction."
+  ]
+}

@@ -1,0 +1,67 @@
+# Financial Foundation Verification
+
+## Scope and execution
+
+Executed on 2026-12-21 using Python 3.14.3 on Windows, with no third-party Python packages or model calls. This record covers stages 0-2 of the [build contract](plans/task.md). It is not evidence of an implemented agent team or a completed final project.
+
+Run from the project root in PowerShell:
+
+```powershell
+python -m unittest discover -s tests -v
+python .\src\style_snapshot.py .\tests\fixtures\portfolios.csv 2020-02
+```
+
+VS Code's test controller did not discover this test file, so execution used the documented standard-library unittest command instead. Editor discovery was not treated as a passing test result.
+
+## Executed checks
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Focused unittest suite | PASS: 14 tests | Both months and size groups; exact decimal arithmetic beyond default precision; negative-but-improving spread; January rollover; immediate-prior-month requirement |
+| Input validation | PASS | Missing, duplicate, or blank headers; duplicate dates including outside the selected period; malformed rows; invalid dates and selected values; invalid encoding |
+| CSV provenance | PASS | BOM, reordered and extra columns, multiline extra field, blank records, physical starting line numbers, raw input unchanged |
+| Observation cutoff | PASS | Extreme future values do not enter the calculation; future values are not financially validated; structural/date errors anywhere are still rejected |
+| CLI contract | PASS | Two successful executions produce identical JSON; invalid invocations exit nonzero with explanatory stderr and empty stdout |
+| Saved synthetic output | PASS | The CLI generated [the saved packet](../examples/synthetic-2020-02.json); the suite compares it with a fresh calculation |
+| Source identity | PASS | Packet digest equals SHA-256 of the exact input bytes; changing later rows changes the digest without changing selected metrics |
+| Python syntax and editor diagnostics | PASS | Pylance reported no syntax errors and no diagnostics in the implementation or test file |
+| No-code-comments rule | PASS | Python token and syntax-tree inspection found no comments or docstrings in implementation or tests |
+| Local course-data replay | PASS | CLI output matched separate CSV parsing and decimal recomputation of the selected source rows |
+
+The [synthetic packet](../examples/synthetic-2020-02.json) records the fixture's exact-byte SHA-256. The synthetic fixture uses LF line endings, enforced by [Git attributes](../.gitattributes), to preserve its digest across checkouts. A staged-file check exposed a CRLF/LF mismatch during development; the newly constructed fixture was formatted to LF and its packet regenerated. The course input was not changed. The fixture is constructed test data, not observed market performance.
+
+## Independent course-data check
+
+Executed locally:
+
+```powershell
+python .\src\style_snapshot.py ..\six_Portfolios.csv 2018-09
+```
+
+Source: the unchanged course file `six_Portfolios.csv`, SHA-256 `f5369a1cda2ea6311db214f7320d121bb3d4404be518a0aae7a1cdd818a6618e`.
+
+A separate check read the input with `csv.DictReader`, selected August and September 2018, and computed high-minus-low spreads with `Decimal` directly, without using the calculator's parsing or subtraction helpers. It compared both months, both size groups, line numbers, and spread changes with the produced packet. It also verified the input bytes were unchanged.
+
+| Month | Physical CSV line | Small low BM | Small high BM | Small spread | Big low BM | Big high BM | Big spread |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2018-08 | 663 | 5.7191 | 2.2799 | -3.4392 | 5.3229 | 0.8061 | -4.5168 |
+| 2018-09 | 664 | -1.7772 | -2.8277 | -1.0505 | 0.6155 | -1.7224 | -2.3379 |
+
+Small spread change: `-1.0505 - (-3.4392) = 2.3887`.
+
+Big spread change: `-2.3379 - (-4.5168) = 2.1789`.
+
+Both spreads increased but remained negative: high book-to-market portfolios still underperformed their low book-to-market counterparts in September. This is a historical two-month comparison in original source units, not a forecast, percentage-labelled result, or proof of point-in-time data availability.
+
+The course input remains outside this repository. A reviewer can reproduce the synthetic checks offline, but cannot reproduce this course-data check from this repository alone until an appropriately documented, redistributable input is supplied.
+
+## Not checked or not implemented
+
+- Other Python versions and operating systems.
+- Source units, publication times, revision history, and redistribution permission for the course data.
+- Actual GPT delegation, agent permissions, independent model review, report quality, and human-approved delivery.
+- Persistent controller state, pause/recovery, stale-review invalidation, recurring updates, and evaluated Evo changes.
+- Remote synchronization and reconciliation with the existing GitHub repository history.
+- Final identity details, submission archive, archive extraction, and a full offline final-project review.
+
+These are outstanding work, not passing checks. The proposed agent/controller design requires owner review before the long-running implementation begins.
