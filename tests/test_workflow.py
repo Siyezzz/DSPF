@@ -165,6 +165,27 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(tiltwise.status(self.path)["status"], "blocked")
         self.assertIsNone(tiltwise.next_job(self.path)["job"])
 
+    def test_interrupted_state_replace_preserves_the_resumable_dispatch(self):
+        receipt = self.receipt(self.analysis())
+        before = (self.path / "state.json").read_bytes()
+        with patch.object(tiltwise.os, "replace", side_effect=OSError("interrupted state replacement")):
+            with self.assertRaisesRegex(OSError, "interrupted"):
+                tiltwise.pause_resume(self.path, True)
+        self.assertEqual((self.path / "state.json").read_bytes(), before)
+        self.assertFalse((self.path / "write.lock").exists())
+        self.assertEqual(tiltwise.next_job(self.path)["job"]["job_id"], receipt["job_id"])
+        tiltwise.pause_resume(self.path, True)
+        paused = (self.path / "state.json").read_bytes()
+        with self.assertRaisesRegex(ValueError, "no active dispatch"):
+            tiltwise.accept(self.path, receipt)
+        self.assertEqual((self.path / "state.json").read_bytes(), paused)
+        tiltwise.pause_resume(self.path, False)
+        self.assertEqual(tiltwise.next_job(self.path)["job"]["job_id"], receipt["job_id"])
+        tiltwise.accept(self.path, receipt)
+        accepted = (self.path / "state.json").read_bytes()
+        self.assertTrue(tiltwise.accept(self.path, receipt)["idempotent"])
+        self.assertEqual((self.path / "state.json").read_bytes(), accepted)
+
     def test_lock_conflict_and_no_unchecked_numeric_prose(self):
         with tiltwise.locked(self.path):
             with self.assertRaisesRegex(ValueError, "locked"):
