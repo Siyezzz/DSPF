@@ -2,33 +2,36 @@
 
 Updated 2026-12-24. A result applies only to the files, inputs, versions, and environment that were checked. A specification, source file, mock return, or historical report is not a fresh model-backed execution.
 
-Current acceptance: both corrected September/October candidates were substantively inspected and released by the delegated manager on 24 December. Each complete private export reproduced 144 metrics, six accepted returns and four clean reviews. [Selected accepted reports](evidence/released/README.md) and [actual execution provenance](evidence/corrected-research.md) describe their scope and exclusions. Both defective original drafts remain held. Earlier dated preparation statements below describe historical checkpoints; browser and final portable-archive verification remain pending.
+Current acceptance: both corrected September/October candidates were substantively inspected and released by the delegated manager on 24 December. Each complete private export reproduced 144 metrics, six accepted returns and four clean reviews. Both responsive reports passed bounded desktop/mobile layout checks. An actual full-history extraction passed all 38 tests and the repository checks. [Selected reports](evidence/released/README.md) and [execution provenance](evidence/corrected-research.md) describe scope and exclusions; both defective originals remain held.
 
-The predecessor calculator's actual recorded checks are preserved in the [dated legacy record](legacy-foundation-2026-12-21.md). They are historical evidence and do not certify the new Tiltwise service. This documentation revision does not rerun them.
+The predecessor calculator's dated acceptance record is preserved in the [legacy record](legacy-foundation-2026-12-21.md). Its current regression tests are included in the fresh integrated run; the earlier independent historical arithmetic has not been rerun.
 
 ## Current build
 
-| Check | Status | Evidence required before completion |
+| Check | Actual result | Scope or remaining limitation |
 | --- | --- | --- |
-| Documentation consistency, relative links, and whitespace | Checked 2026-12-21 | Eight Markdown files, 50 relative links and 19 PowerShell samples checked; no whitespace, fence, stale-status or editor findings; scoped `git diff --check` clean |
-| Integrated regression suite | 30 tests passed in 8.667 seconds, reported 2026-12-21 | Supersedes the earlier 29-test result; three focused tests reproduced four failures before the fix; documentation task did not rerun the suite |
-| Legacy calculator regression | Included in reported integrated run | Preserve the existing legacy cases; the 30-test result is separate from the historical 14-test record |
-| Tiltwise CLI and request schema | Four real invalid-input rejections, original workflows through ready, and analyst dispatch/acceptance boundaries reported | Exact analyst-only `minItems=1`/`maxItems=30` adopted; fresh correction, release/export and broader boundary coverage remain distinct |
+| Integrated regression suite | 38 tests passed in 28.602 seconds from the actual extracted checkout | Python 3.14.3 on Windows; includes legacy, acquisition, analytics, workflow and packaging checks |
+| Final local acceptance | All 38 tests passed in 27.492 seconds; README offline calculator/help commands and repository verifier passed | Python 3.14.3, Node 24.15.0, Git 2.54.0.windows.1 on Windows; deterministic checks do not rerun model judgments |
+| Final documentation and selected evidence | 25 Markdown files, 102 relative links, 20 language-labelled fences and 19 PowerShell samples checked; no failures | Nine experiment manifest entries and both report/candidate/review/rendition bindings verified; command parsing is separate from execution |
+| Editor diagnostics | Changed controller and workflow test pass syntax checks; controller has no Pylance error/warning | Test imports retain two `reportMissingImports` editor warnings because runtime `sys.path` injection is not resolved statically; the actual complete test run imports and passes |
+| Repository checks | Ten Python files and three checks, no failures | Python comments/docstrings, Git whitespace/integrity and Node extension syntax; not native launch verification |
+| Tiltwise CLI and contracts | Four real invalid-input rejections; analyst dispatch/acceptance boundaries and rejected-handoff regressions | Analyst `minItems=1`/`maxItems=30` matches acceptance; documented request fields are not a closed top-level schema |
 | Multi-horizon, portfolio and benchmark analytics | Independent real-source numeric checks and frozen-run reproduction reported for both original months | 32 exact rational metrics per month plus independently computed drawdown/sample-standard-deviation risk matching within `1e-13`; does not establish arbitrary-source correctness |
 | Declared units and scenarios | Percent/decimal/source regression included; mode-specific limitations corrected | Declared percent/decimal permits supplied calculations under that assumption and adequate history; source mode blocks unit-dependent metrics; preserve coverage/scenario caveats |
-| Controller gates | Historical September rejection, October acceptance/idempotency and both originals reaching ready reported | Exact pending job preservation retained; clean returns do not establish semantic correctness; remaining operating rejection/budget paths not all demonstrated |
-| Independent reviews and bounded repair | Genuine writers and four clean reviews each on the original candidates; owner rejected their substantive usefulness | Preserve passes and failure: both briefs falsely blocked available metrics; fresh correction and four fresh reviews pending; exhausted-budget outcome remains separate |
-| Native host adapter | Launch blocked; model execution unverified | Syntax and bounded bootstrap/import checks reported successful; current host launch provider rejects the extension before Node starts |
-| Manual host execution and reusable skills | Genuine original analyst/writer/critic flows completed through ready | Saved-job reads observed; peer tools available and limits instructional, not a sandbox; fresh corrected completion pending |
-| Recovery | October controller resumed: revision 3 paused to revision 4 working | Original pending analyst job and evidence digest verified unchanged; full workflow recovery remains pending; no native pause claimed |
-| Recurring update | Pending | New period or changed source creates a separately reviewed case; prior delivery remains identifiable |
-| Owner-authorized research release | Withheld on both originals | Ready revisions 13/15 and four passes each did not justify release; no release/export or final rendered delivery claimed |
-| Standalone export verifier | Focused regression and seven workflow tests passed, reported 2026-12-21 | Checks source/request/evidence reproduction and release/manifest/candidate/four-review/receipt/job bindings; actual service delivery verification remains pending |
-| Package portability and privacy | Preliminary company archive and filename-only privacy checks passed; final acceptance pending | Scoped extraction/history/offline/path checks below do not verify final delivery or attest arbitrary secret absence |
+| Controller gates and bounded repair | Rejection, exact-repeat idempotence, stale/conflicting returns, review invalidation and revision-cap regressions passed | Unit-test role returns are constructed fixtures, not genuine specialist execution |
+| Independent research review | Twelve corrected-role contexts reconciled; four clean fresh reviews per replacement | Eight original critic passes missed a substantive error; owner inspection remained necessary |
+| Native host adapter | Launch blocked before Node starts | Syntax and historical bounded bootstrap/import checks do not establish native model execution |
+| Manual host execution and skills | Two actual corrected analyst/writer/critic flows completed and were released | Saved-job reads observed; tools available and limits instructional, not a sandbox |
+| Recovery | Actual October pause/resume preserved pending work; interrupted writer/framed critic responses repaired by original peers | Atomic-replace fault and replay regressions passed; no native pause or general crash guarantee claimed |
+| Recurring update | September and October have separate released identities; unsafe originals are retained | New period and operating-version supersession demonstrated; no real provider-revision event or scheduler demonstrated |
+| Owner-authorized release | Both corrected candidates substantively inspected and released on 24 December | Exact candidate approval; original ready revisions 13/15 remain held; owner field records authority rather than authenticating it |
+| Standalone export verifier | Both complete actual private exports passed, including from extracted verifier code | Required files, complete financial reproduction and run/candidate/reproduction/review/receipt/job consistency; no independent host attestation |
+| Report presentation | Both reading renditions passed widths 1440, 390 and 320; zero document/card overflow | Exact decimals preserved; original release bytes unchanged; bounded structural check, not a comprehensive accessibility audit |
+| Package portability and privacy | Actual non-shallow extraction, complete development ancestry and file-byte checks passed | Full private exports are excluded; bounded all-object screen does not prove absence of arbitrary secrets |
 | Reusable improvement | `focus-range-v1` completed, independently evaluated and exact analyst-only schema alignment adopted | Four held-out outputs all passed; rollback and 55 hashes checked; no demonstrated reliability/performance gain or semantic writer fix |
 | Other Python versions and operating systems | Unverified | Named environments and actual results |
 
-Pending means no passing result is asserted here. Replace a row only after execution, with date, command, environment, artifact identity, result, and remaining limits. Record failures as well as successes. Distinguish deterministic checks, a replay with prepared returns, and a fresh host-backed workflow.
+Record actual commands, versions, artifact identities and failures. Deterministic regressions, prepared returns, saved historical execution and fresh model work establish different facts.
 
 ## Host route status
 
@@ -47,21 +50,13 @@ Each original completed a genuine writer and four clean reviews. The owner then 
 
 Historical handoffs remain valid observations: September's initial 31-ID response failed `focus_metrics must be a list with 1 to 30 entries`, preserving analyst job `22d3e36eade3fbe6619d9445` without editing the return or relaxing the gate. October's 27-ID return for analyst job `9ce8633050c58b49f4828148` was accepted, identical reacceptance was idempotent, and writer job `76ce259fb9bd0f5fc67456c3` was persisted. Before acceptance, October resumed from paused revision 3 to working revision 4 with its pending job and evidence digest unchanged; this verifies controller recovery separately from native checkpointing.
 
-The owner selected a new operating version and fresh intakes from the same original requests/source. No state rewind, migration, reused passes or new owner-revision command is authorized. This deliberate supersession replaces the earlier instruction to freeze operating files until release: unsafe originals remain unreleased. The corrected version emits mode-specific unit limitations and instructs writers and critics to reconcile `units`, `metrics`, `unavailable` and requested coverage. The separately evaluated analyst schema alignment is also adopted. A single worker is executing fresh analysts/writers/critics and will stop before release. Replacement IDs and completion are not asserted without worker/coordinator verification. Corrected execution, owner release/export, browser inspection and final archive acceptance remain pending.
+The owner selected a new operating version and fresh intakes from the same original requests/source, preserving the originals without rewind, migration or reused passes. Mode-specific limitations and writer/critic instructions reconcile `units`, `metrics`, `unavailable` and requested coverage. Both replacements completed fresh roles and reviews, were independently reconciled against actual conversations, then substantively inspected and released. The [corrected execution record](evidence/corrected-research.md) contains exact run/candidate/job/peer identities and observed repair history.
 
-## Reported integration checks
+## Earlier numerical acceptance
 
-The coordinator reports the latest complete integrated standard-library suite passed **all 30 tests in 8.667 seconds**, superseding the earlier 29-test result. Before the correction, three focused tests reproduced four failures. Percent/decimal/source regressions now cover mode-specific limitations, and dispatched analyst-schema boundaries match acceptance at 1–30 entries. The editor Problems check found no errors in the four changed Python files. This is attributed execution evidence, not a suite rerun by this documentation task or proof of corrected delivery quality. Earlier Node syntax, Git whitespace and repository integrity checks cover different boundaries from native launch or specialist output quality.
+Before the ten-round review, three focused tests reproduced four failures in unit limitations and analyst-schema dispatch; the then-current suite passed 30 tests in 8.667 seconds. That historical count is superseded by the fresh 38-test extracted run above.
 
-Independent acceptance records report four real invalid-input rejections and real-source arithmetic for both original months: 32 exact rational metrics each, plus independently computed drawdown and sample-standard-deviation risk matching within `1e-13`, with frozen-run reproduction. Raw records remain private. These bounded numerical/input checks do not establish correctness for every input or that the writers interpreted available metrics correctly.
-
-The standalone `src/verify_delivery.py` was reported committed and pushed in `65dccf66a28cda31c4cfbf1f75177beb857989cf`. Its focused export-integrity regression and all seven workflow tests passed, and October's full deterministic evidence recomputes exactly. These checks do not establish a released operating case; genuine peer analyst outcomes are recorded separately above.
-
-The verifier reproduces the source/request/evidence result, checks the release manifest and candidate, and reconciles four clean reviews with accepted receipts and saved jobs. It explicitly cannot attest host execution independently: recorded host identifiers must be compared with the actual host transcript. Its regression result is separate from verification of an actual service export, which remains pending alongside final archive verification.
-
-The native adapter/skills milestone `4cedd76` was reported pushed with local and remote revisions matching. Original operating identities remain historical; fresh intakes bind the corrected version. The controller resume above is verified as reported; full workflow recovery remains pending. A pushed milestone alone does not certify later active runs.
-
-The current documentation check used local PowerShell path resolution, the PowerShell syntax parser, file inspection, a scoped Git whitespace check, and the editor Problems tool. It covered eight Markdown files: the README, company, workflow, build contract, verification register, engineering applicability, Git conventions, and dated legacy record. All 50 checked relative links resolved and all 19 PowerShell samples parsed, with no whitespace, fence or stale-status findings. The retained audit link path preserves compatibility with earlier references. Parsing a command is not executing it. Mermaid rendering, the delivered CLI, and financial/model behavior were not exercised by these documentation checks.
+Independent acceptance records reported four real invalid-input rejections and 32 exact rational metrics per original month, plus independently computed drawdown and sample-standard-deviation risk matching within `1e-13`, with frozen-run reproduction. Those private records are historical arithmetic evidence, not a fresh independent recalculation or proof of every input's correctness. Current export verification separately reproduces the complete deterministic evidence; actual host corroboration and owner judgment address different boundaries.
 
 ## Correctness review iterations
 
@@ -78,6 +73,7 @@ Each iteration is verified and published before the next begins. These checks ap
 | 7 | Browser inspection found long exact decimals overflowing desktop and mobile reports. Added wrapping and a width-constrained grid; preserved original released bytes and generated separate reading renditions for the same candidates. | Browser checks cover desktop and mobile widths, exact card text, registry access and heading structure; escaping regression preserves untrusted text safely. |
 | 8 | Four focused cases reproduced incomplete offline checks: omitted required files, conflicting state run identity, wrong reproduction source digest and wrong reproduction operating version. | The verifier now rejects each; complete actual September/October exports still reproduce all metrics and reviews. Integrity consistency is not host authentication. |
 | 9 | Actual archive inspection found host checkpoint refs and a machine-path-bearing checkpoint blob in the copied local object store. Packaging now constructs only complete HEAD/branch/tag/remote-tracking history, preserving the original repository and excluding checkpoint-only objects, local logs and configuration. | A failing regression reproduced checkpoint inclusion. All thirteen workflow tests then passed, including byte preservation, non-shallow extraction, refs, `fsck`, private identity isolation and checkpoint-object absence. Actual extraction and full offline results are recorded below. |
+| 10 | Reconciled stale completion claims across the company brief, workflow, build contract, applicability audit and README. Restricted exposure claims to the implemented six-sleeve allocation contract and described the actual peer-reference/permission boundary. | Fresh local 38-test suite, repository checks, documented offline commands, 102 relative links, 19 parsed PowerShell samples and selected-evidence hashes passed. Current and historical evidence, included artifacts and private external inputs are explicitly distinguished. |
 
 ## Evaluated analyst schema alignment
 
@@ -88,7 +84,7 @@ The preregistered `focus-range-v1` experiment compared baseline and proposed ana
 | February 2024 | Declared percent | 25 | 29 | Both passed |
 | November 2022 | Source | 9 | 15 | Both passed |
 
-The independent evaluator recommended exact analyst-only schema alignment with the existing 1–30-entry gate and found no criterion regression. Neither baseline failed; no reliability or performance gain was shown. The owner adopted the exact one-line `minItems=1`/`maxItems=30` schema change during held-run supersession. Isolated byte-exact rollback passed, eight live inputs were unchanged, and the coordinator independently recomputed all 55 artifact hashes successfully. A selected [offline evidence bundle](evidence/focus-range-v1/README.md) contains the four byte-exact analyst responses, frozen schemas, documented projections and original/public hashes. Complete private records, provider source files and machine paths remain excluded. Path-scoped Git attributes preserve the bundle's recorded bytes across checkout. This is saved evidence from 21 December 2026, not a new experimental run. The schema change does not fix the semantic writer failure; the unit-limitation and writer/critic corrections require fresh delivery validation separately.
+The independent evaluator recommended exact analyst-only schema alignment with the existing 1–30-entry gate and found no criterion regression. Neither baseline failed; no reliability or performance gain was shown. The owner adopted the exact one-line `minItems=1`/`maxItems=30` change during held-run supersession. Byte-exact rollback, eight unchanged live inputs and all 55 original artifact hashes were checked. The [offline bundle](evidence/focus-range-v1/README.md) contains four byte-exact responses, frozen schemas, documented projections and original/public hashes, with scoped Git attributes preserving bytes. This is saved execution from 21 December, not a new experiment or a test of the separate writer correction.
 
 ## Verified company archive, 24 December
 
@@ -102,7 +98,7 @@ All packaged objects, including any unreachable objects, were inspected by a bou
 
 The integration owner reports packaging from a clean, full-history local clone of `65dccf6`. Offline extraction retained hidden `.git`; `git rev-parse --is-shallow-repository` returned `false`, and HEAD retained 12 commits. Repository integrity checking exited successfully, with dangling-object notices. All 29 tests passed in 5.916 seconds; `verify_repository` reported 10 Python files, three checks and no failures. Generated `PACKAGE.json` was the only untracked file, as expected.
 
-A filename-only privacy check examined 165 reachable-history object paths and 221 preliminary archive paths without finding excluded private filenames. Sanitized Git configuration had no remote URL. This is path/configuration evidence, not an attestation of arbitrary secret absence. The archive is preliminary company material; rendered delivery and final archive acceptance remain pending.
+A filename-only privacy check examined 165 reachable-history object paths and 221 preliminary archive paths without finding excluded private filenames. Sanitized Git configuration had no remote URL. This historical path/configuration result did not establish report presentation or archive acceptance; later results above supersede those pending checks.
 
 ## Operating source acquisition
 
@@ -127,7 +123,7 @@ python -m unittest discover -s tests -v
 python .\src\style_snapshot.py .\tests\fixtures\portfolios.csv 2020-02
 ```
 
-Once delivered, use the Tiltwise CLI's documented help and a public-safe synthetic request for integration checks. Do not record an illustrative command as executed. Model work requires the reviewer's configured host access; deterministic calculations and saved evidence should remain inspectable offline.
+The README offline calculator, test, repository-check and CLI-help commands were executed successfully. Acquisition and new genuine model work need network/configured host access respectively. Deterministic regressions and selected saved evidence are available offline; illustrative placeholder commands are not claimed as additional executions.
 
 For an existing released export, or its extracted copy, run the offline standard-library verifier from the repository root:
 
@@ -135,7 +131,7 @@ For an existing released export, or its extracted copy, run the offline standard
 python .\src\verify_delivery.py .\deliveries\YYYY-MM-DD
 ```
 
-Replace `YYYY-MM-DD` with the export directory. This command requires the released manifest, request, source, evidence, reviews and complete agent trace; an unreleased live run is not a released export. A nonzero exit reports verification failure. A successful integrity result still requires comparison of receipt identifiers with the actual host transcript before asserting genuine host execution. Running it on the final extracted delivery remains required despite the preliminary company archive checks above.
+Replace `YYYY-MM-DD` with a complete export directory containing its manifest, request, source, evidence, reviews, reproduction record and agent trace. An unreleased live run or selected public report folder is not such an export. A nonzero exit reports failure. Actual host corroboration remains separate from successful internal integrity checks. The extracted-code checks above used complete private exports held outside the archive.
 
 ## Financial limits that remain material
 
