@@ -17,7 +17,7 @@ The ambition is a repeatable research service, combining deterministic analytics
 | Reviewed research | Analyst, writer, evidence critic and controls critic, with two clean review rounds | Two corrected monthly cases released after owner inspection; defective originals and their missed-review failure remain preserved |
 | Recurring operations | Durable cases, bounded revisions, recovery, exact-candidate release and portable history | Actual pause/resume and interrupted-output repairs; fault/rejection/budget regressions; extracted full-history archive verified |
 | QT controller and evolution | Persisted attempts, deadlines, cancellation, linked updates, preregistered comparisons and verified package rollback | Constructed controller tests cover adoption, retention, interrupted installation and old/new run version binding; current evolution supports skill/profile changes and makes no model-improvement claim |
-| Host integration | Six role definitions, five reusable skills and a Copilot SDK extension with `/qt:start`, `/qt:evo` and six tools | Fake-host adapter tests execute the real Python controller; genuine historical research uses separate peers; native extension launch remains blocked before Node starts |
+| Host integration | Six role definitions, five reusable skills and a Copilot SDK extension with `/qt:start`, `/qt:evo` and six tools | Project-root native extension loaded successfully and its status tool performed actual controller/host I/O; six fake-host tests pass; real native model workflows remain unverified |
 
 The [verification register](docs/verification.md) records commands, artifact identities and limits. These results establish a prototype research workflow, not live investment performance or general reliability.
 
@@ -25,7 +25,7 @@ The [verification register](docs/verification.md) records commands, artifact ide
 
 The financial core and controller use only Python's standard library; no pip packages are required. Verified environment: Python 3.14.3, Node 24.15.0 and Git on Windows. Other versions and systems are unverified. Git is required for history/packaging checks; Node is required by the repository verifier's extension syntax check. Fresh model work also needs a configured Copilot host. Provider acquisition needs network access.
 
-The [QT command guide](docs/workflow.md#copilot-commands-and-tools) documents the Copilot port, JSON command arguments, interpreter selection, restart/recovery, evaluation and rollback. Use `node --test tests\qt_extension.test.mjs` with `TILTWISE_PYTHON` set to a verified executable to run the constructed-host integration check. Real native launch remains a separate verification requirement.
+The [QT command guide](docs/workflow.md#copilot-commands-and-tools) documents the Copilot port, JSON command arguments, interpreter selection, restart/recovery, evaluation and rollback. Use `node --test tests\qt_extension.test.mjs` with `TILTWISE_PYTHON` set to a verified executable to run the constructed-host integration check. Open the actual repository root for normal project-extension discovery. Native registration and status I/O passed there; real native model workflows remain a separate verification requirement.
 
 Start offline from the extracted repository root. On Windows with multiple Python installations, use `py -3.14` in place of `python` to select the validated runtime:
 
@@ -59,7 +59,7 @@ python .\src\tiltwise.py package --output ZIP
 
 `REQUEST.json`, `RECEIPT.json`, `RUN`, `NAME`, `DEST`, and `ZIP` are placeholders. A request declares the source path relative to the request file, month, units (`percent`, `decimal`, or `source`), provenance, six-sleeve portfolio and benchmark weights, horizons, scenarios, and customer/title. See the [workflow guide](docs/workflow.md) for the request fields, reusable skills, handoffs, reviews, and recovery rules. Model-backed work uses the host's configured access; credentials do not belong in request or run files.
 
-`RUN` must be the complete run-directory path returned by intake. Follow the [manual host recipe](docs/workflow.md#manual-host-io-recipe) for genuine delegation and receipt capture. Separate peers read saved full jobs; their available tools are limited by instructions, not a sandbox. Native launch remains blocked, so native journaling, memoization and tool isolation are unverified. Controller persistence, recovery and acceptance are separate Python responsibilities.
+`RUN` must be the complete run-directory path returned by intake. The [manual host recipe](docs/workflow.md#manual-host-io-recipe) records the route used for historical genuine delegation and receipt capture. Separate peers read saved full jobs; their available tools are limited by instructions, not a sandbox. Native registration now passes in a repository-root session; native model execution, journaling, memoization and tool isolation remain unverified. Controller persistence, recovery and acceptance are separate Python responsibilities.
 
 After release and export, verify an existing delivery offline from the repository root:
 

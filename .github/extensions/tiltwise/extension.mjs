@@ -731,7 +731,6 @@ export async function load() {
             workflows: [deliveryWorkflow, evolutionWorkflow],
             tools: { definitions: toolDefinitions },
             commands: commandDefinitions,
-            skills: { directories: [path.join(PROJECT_ROOT, ".github", "skills")] },
         }).then((session) => {
             joinedSession = session;
             return session;

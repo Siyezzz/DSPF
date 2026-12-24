@@ -11,6 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const python = process.env.TILTWISE_PYTHON || "python";
 const sdk = `export const defineWorkflow = (value) => value;
 export const joinSession = async (options) => {
+    if (options.skills?.directories) throw new Error("Session option 'skills.directories' is not available to extension connections.");
     globalThis.qtContractHost.registration = options;
     return globalThis.qtContractHost.session;
 };`;
