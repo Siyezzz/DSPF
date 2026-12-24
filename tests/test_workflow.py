@@ -238,6 +238,37 @@ class WorkflowTests(unittest.TestCase):
             tiltwise.atomic(destination / "agent-trace.json", trace)
             with self.assertRaisesRegex(ValueError, "receipt digest"):
                 verify_delivery.verify(destination)
+
+    def test_offline_verification_requires_complete_manifest_and_reproduction_bindings(self):
+        self.prepare_candidate()
+        for _ in range(4):
+            tiltwise.accept(self.path, self.receipt({"verdict": "pass", "findings": []}))
+        tiltwise.release(self.path, "Test owner")
+        destination = self.root / "complete-export"
+        tiltwise.export(self.path, destination)
+        manifest = tiltwise.load(destination / "manifest.json")
+        trace = tiltwise.load(destination / "agent-trace.json")
+        reproduction = tiltwise.load(destination / "reproduction.json")
+        for alteration in ("missing-file", "run-id", "source-digest", "operating-version"):
+            with self.subTest(alteration=alteration):
+                changed_manifest = copy.deepcopy(manifest)
+                changed_trace = copy.deepcopy(trace)
+                changed_reproduction = copy.deepcopy(reproduction)
+                if alteration == "missing-file":
+                    changed_manifest["files"].pop("brief.html")
+                    changed_trace["state"]["release_manifest"] = changed_manifest
+                elif alteration == "run-id":
+                    changed_trace["state"]["run_id"] = "b" * 24
+                elif alteration == "source-digest":
+                    changed_reproduction["source_sha256"] = "different"
+                else:
+                    changed_reproduction["operating_version"] = {"unit-test": "different"}
+                tiltwise.atomic(destination / "manifest.json", changed_manifest)
+                tiltwise.atomic(destination / "agent-trace.json", changed_trace)
+                tiltwise.atomic(destination / "reproduction.json", changed_reproduction)
+                with patch.object(verify_delivery, "analyze", return_value=self.evidence):
+                    with self.assertRaises(ValueError):
+                        verify_delivery.verify(destination)
         with patch.object(verify_delivery, "analyze", return_value=self.evidence | {"month": "changed"}):
             with self.assertRaisesRegex(ValueError, "recomputed financial evidence"):
                 verify_delivery.verify(destination)

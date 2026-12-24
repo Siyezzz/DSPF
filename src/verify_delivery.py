@@ -10,6 +10,9 @@ from tiltwise import digest, load, validate_output
 
 def verify(directory: Path) -> dict[str, object]:
     manifest = load(directory / "manifest.json")
+    required_files = {"brief.html", "brief.md", "evidence.json", "reviews.json"}
+    if set(manifest["files"]) != required_files:
+        raise ValueError("release manifest must contain exactly the required delivery files")
     for name, expected in manifest["files"].items():
         if Path(name).name != name:
             raise ValueError("delivery manifest filenames must be direct children")
@@ -26,8 +29,13 @@ def verify(directory: Path) -> dict[str, object]:
     state = trace["state"]
     if state["status"] != "released" or state["release_manifest"] != manifest:
         raise ValueError("trace does not identify this released manifest")
+    if state["run_id"] != manifest["run_id"] or state["candidate_sha256"] != manifest["candidate_sha256"]:
+        raise ValueError("trace run or candidate identity differs from release")
     if state["evidence_sha256"] != digest(evidence) or state["request_sha256"] != digest(request):
         raise ValueError("trace request or evidence binding differs")
+    reproduction = load(directory / "reproduction.json")
+    if reproduction["source_sha256"] != evidence["source"]["sha256"] or reproduction["operating_version"] != state["operating_version"]:
+        raise ValueError("reproduction source or operating version differs from release")
     jobs = {job["job_id"]: job for job in trace["jobs"]}
     receipts = {receipt["job_id"]: receipt for receipt in trace["returns"]}
     if len(jobs) != len(trace["jobs"]) or len(receipts) != len(trace["returns"]):
