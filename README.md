@@ -6,6 +6,8 @@ Tiltwise helps independent investment teams and advisers explain equity-style pe
 
 The ambition is a repeatable research service, combining deterministic analytics with specialist interpretation and two independent reviews. Tiltwise delivers research only. It has no mandate to place trades, rebalance accounts, or guarantee investment outcomes.
 
+**Accepted research, 24 December 2026:** the corrected [September and October briefs](docs/evidence/released/README.md) passed substantive manager inspection and were released. Each complete private export reproduced 144 metrics, six accepted role returns and four clean reviews. [Actual execution and recovery provenance](docs/evidence/corrected-research.md) records the twelve distinct peer contexts. Original defective drafts remain held. The public selection excludes full provider source and private operating history; browser and final archive verification remain separate.
+
 ## Product and implementation status
 
 | Capability | Delivery contract | Evidence status |

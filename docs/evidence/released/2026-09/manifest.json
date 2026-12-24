@@ -1,0 +1,14 @@
+{
+  "approved_at": "2026-12-24T05:41:32.115717+00:00",
+  "approved_by": "Tiltwise delegated research manager",
+  "candidate_sha256": "0d8d6dee1b23b26919338a0203605c06bcedc555cab2e9769c8d7b2e7e8703d3",
+  "company": "Tiltwise",
+  "evidence_sha256": "5cb5d0d5424aa06ede1b091c022a77086131e594ff790dbbb0fe926c58dd50e2",
+  "files": {
+    "brief.html": "9f96bb676d1dd07ecd71388e87a93bc3205e40cb7fe480cb35ae8076f3776018",
+    "brief.md": "d5dff0d507f5eb5eb524310e599f2cd3abe126e69cde5345e9d547607ee9353b",
+    "evidence.json": "5cb5d0d5424aa06ede1b091c022a77086131e594ff790dbbb0fe926c58dd50e2",
+    "reviews.json": "e679cf2484f043dac91046bd21fcc985225c7fc4b602c060d366d86cf78d2435"
+  },
+  "run_id": "9799fe77174660715c3b739c"
+}

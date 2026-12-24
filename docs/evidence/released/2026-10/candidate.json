@@ -1,0 +1,114 @@
+{
+  "claims": [
+    {
+      "interpretation": "The assumed portfolio gained in October.",
+      "metric_id": "horizon.1.portfolio",
+      "value": "1.26429"
+    },
+    {
+      "interpretation": "The benchmark earned a larger October gain.",
+      "metric_id": "horizon.1.benchmark",
+      "value": "1.38165"
+    },
+    {
+      "interpretation": "The negative monthly difference records portfolio underperformance.",
+      "metric_id": "horizon.1.active",
+      "value": "-0.11736"
+    },
+    {
+      "interpretation": "The portfolio gained over the trailing three months.",
+      "metric_id": "horizon.3.portfolio",
+      "value": "0.497200886806818010625"
+    },
+    {
+      "interpretation": "The benchmark gained more over the same trailing period.",
+      "metric_id": "horizon.3.benchmark",
+      "value": "0.82920396188768096"
+    },
+    {
+      "interpretation": "The difference between cumulative returns records portfolio underperformance.",
+      "metric_id": "horizon.3.active",
+      "value": "-0.332003075080862949375"
+    },
+    {
+      "interpretation": "The portfolio gained over the trailing year ending in October.",
+      "metric_id": "horizon.12.portfolio",
+      "value": "20.111021946189178617995047559815595455684661439628985227807069390461286681204567847744140625"
+    },
+    {
+      "interpretation": "The benchmark earned a larger gain over that year.",
+      "metric_id": "horizon.12.benchmark",
+      "value": "20.919321137771255410142264015592271374330114452311107322527369550635539181338624"
+    },
+    {
+      "interpretation": "The negative cumulative return difference records a trailing annual shortfall.",
+      "metric_id": "horizon.12.active",
+      "value": "-0.808299191582076792147216455776675918645453012682122094720300160174252500134056152255859375"
+    },
+    {
+      "interpretation": "Historical realized volatility summarizes variability in modeled monthly portfolio returns.",
+      "metric_id": "portfolio.annualized_volatility",
+      "value": "12.570394306929711784891591884569026480580670953682"
+    },
+    {
+      "interpretation": "Benchmark realized volatility was slightly higher over the same window.",
+      "metric_id": "benchmark.annualized_volatility",
+      "value": "12.80437047886952756088078207179996015939671095424"
+    },
+    {
+      "interpretation": "This records the portfolio's largest historical wealth drawdown magnitude.",
+      "metric_id": "portfolio.max_drawdown",
+      "value": "3.80888083619025"
+    },
+    {
+      "interpretation": "The benchmark experienced a larger maximum drawdown within the window.",
+      "metric_id": "benchmark.max_drawdown",
+      "value": "4.030058772288"
+    },
+    {
+      "interpretation": "Hypothetical small-value pressure produces a portfolio loss.",
+      "metric_id": "scenario.small-value-pressure.portfolio",
+      "value": "-5.5"
+    },
+    {
+      "interpretation": "The same assumed shocks produce a smaller benchmark loss.",
+      "metric_id": "scenario.small-value-pressure.benchmark",
+      "value": "-5"
+    },
+    {
+      "interpretation": "The negative hypothetical impact difference indicates relative portfolio underperformance.",
+      "metric_id": "scenario.small-value-pressure.active",
+      "value": "-0.5"
+    },
+    {
+      "interpretation": "Hypothetical growth reversal also produces a portfolio loss.",
+      "metric_id": "scenario.growth-reversal.portfolio",
+      "value": "-5.35"
+    },
+    {
+      "interpretation": "The same assumed shocks produce a slightly larger benchmark loss.",
+      "metric_id": "scenario.growth-reversal.benchmark",
+      "value": "-5.4"
+    },
+    {
+      "interpretation": "The positive hypothetical difference indicates a slight relative advantage despite absolute losses.",
+      "metric_id": "scenario.growth-reversal.active",
+      "value": "0.05"
+    }
+  ],
+  "meeting_questions": [
+    "What documentation could corroborate the declared return units and establish publication timing for the supplied observations?",
+    "How sensitive are the relative horizon results and scenario losses to a longer historical window or alternative mandate assumptions?"
+  ],
+  "risks": [
+    "The supplied source attribution is the Kenneth R. French Data Library's value-weighted six size and book-to-market portfolios, retrieved on December twenty-first, two thousand twenty-six. Attribution and provenance have not been independently verified.",
+    "Historical calculations cover November two thousand twenty-five through October two thousand twenty-six. Publication timing and point-in-time availability are unknown; retrieval metadata does not establish either.",
+    "Declared percent units permit the reported horizon, risk and scenario calculations, but the normalized source does not independently verify that declaration. Returns, volatility and drawdowns use percent; active differences use percentage points; weights use decimal fractions. No requested finding is listed as unavailable.",
+    "These are historical modeled results using supplied mandate weights and monthly rebalancing. Holdings are unverified; fees, costs, taxes and implementation constraints are excluded. Horizon active values are differences between cumulative returns.",
+    "High and low book-to-market sleeves serve as value and growth proxies; middle exposure remains separate. Exposures do not establish market causes.",
+    "Volatility uses historical sample variation with the sample degrees-of-freedom correction and square-root-of-twelve annualization. Drawdowns are nonnegative losses from running wealth peaks, including initial unit wealth before the window. These window-dependent measures do not establish future risk.",
+    "Scenarios apply supplied shocks linearly at fixed weights, without compounding or probability estimates. They are hypothetical sensitivities rather than forecasts or observed returns."
+  ],
+  "summary": "How did the assumed house portfolio compare with the supplied benchmark across the six size and book-to-market sleeves through October two thousand twenty-six? Both gained over the requested horizons, while the portfolio lagged. Portfolio historical realized volatility and maximum drawdown were lower over the selected window. Both hypothetical scenarios imply losses, with differing relative sensitivities.",
+  "title": "Tiltwise October house portfolio review"
+}

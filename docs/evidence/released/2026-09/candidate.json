@@ -1,0 +1,134 @@
+{
+  "claims": [
+    {
+      "interpretation": "The reconstructed portfolio declined during September under the supplied monthly rebalancing assumption.",
+      "metric_id": "horizon.1.portfolio",
+      "value": "-2.990975"
+    },
+    {
+      "interpretation": "The supplied benchmark also declined during September under the same rebalancing convention.",
+      "metric_id": "horizon.1.benchmark",
+      "value": "-2.92576"
+    },
+    {
+      "interpretation": "The portfolio lagged the benchmark during September; this signed difference is measured in percentage points.",
+      "metric_id": "horizon.1.active",
+      "value": "-0.065215"
+    },
+    {
+      "interpretation": "The portfolio's compounded return over the trailing quarter was negative.",
+      "metric_id": "horizon.3.portfolio",
+      "value": "-0.8778087470401706996875"
+    },
+    {
+      "interpretation": "The benchmark's compounded return over the trailing quarter was also negative.",
+      "metric_id": "horizon.3.benchmark",
+      "value": "-0.483931332980760832"
+    },
+    {
+      "interpretation": "The portfolio lagged over the trailing quarter; this subtracts benchmark cumulative return from portfolio cumulative return.",
+      "metric_id": "horizon.3.active",
+      "value": "-0.3938774140594098676875"
+    },
+    {
+      "interpretation": "The portfolio's compounded return over the trailing year remained positive despite the September decline.",
+      "metric_id": "horizon.12.portfolio",
+      "value": "20.3063097342962232367205607155932722528438693013809188489565614269905755207908319303076171875"
+    },
+    {
+      "interpretation": "The benchmark's compounded return over the trailing year was positive and exceeded the portfolio's.",
+      "metric_id": "horizon.12.benchmark",
+      "value": "21.2341857270451549147934849838589764804327415738293072060573180204786742653353984"
+    },
+    {
+      "interpretation": "The portfolio lagged over the trailing year; the signed gap is between cumulative returns.",
+      "metric_id": "horizon.12.active",
+      "value": "-0.9278759927489316780729242682657042275888722724483883571007565934880987445445664696923828125"
+    },
+    {
+      "interpretation": "The assumed portfolio allocated a greater fraction to small sleeves than the supplied benchmark.",
+      "metric_id": "portfolio.small_exposure",
+      "value": "0.4"
+    },
+    {
+      "interpretation": "The assumed benchmark had a lower small sleeve weight than the portfolio.",
+      "metric_id": "benchmark.small_exposure",
+      "value": "0.3"
+    },
+    {
+      "interpretation": "The assumed portfolio had greater high book-to-market exposure than the benchmark; this is a value proxy.",
+      "metric_id": "portfolio.value_exposure",
+      "value": "0.35"
+    },
+    {
+      "interpretation": "The benchmark had less high book-to-market exposure than the portfolio under the supplied weights.",
+      "metric_id": "benchmark.value_exposure",
+      "value": "0.3"
+    },
+    {
+      "interpretation": "Portfolio historical annualized realized volatility was below the benchmark over the selected monthly observations.",
+      "metric_id": "portfolio.annualized_volatility",
+      "value": "12.566717047910451851616075286639938056315532441033"
+    },
+    {
+      "interpretation": "Benchmark historical annualized realized volatility was higher than the portfolio's over the same selected window.",
+      "metric_id": "benchmark.annualized_volatility",
+      "value": "12.80092039450679499459369729260167658894214656352"
+    },
+    {
+      "interpretation": "The portfolio's maximum observed wealth loss magnitude was smaller than the benchmark's within the selected window.",
+      "metric_id": "portfolio.max_drawdown",
+      "value": "3.80888083619025"
+    },
+    {
+      "interpretation": "The benchmark had a larger maximum observed wealth loss magnitude under the same initial wealth convention.",
+      "metric_id": "benchmark.max_drawdown",
+      "value": "4.030058772288"
+    },
+    {
+      "interpretation": "Under the supplied small value pressure shocks, the portfolio incurs a hypothetical linear loss at fixed weights.",
+      "metric_id": "scenario.small-value-pressure.portfolio",
+      "value": "-5.5"
+    },
+    {
+      "interpretation": "The same hypothetical small value pressure shocks also produce a benchmark loss.",
+      "metric_id": "scenario.small-value-pressure.benchmark",
+      "value": "-5"
+    },
+    {
+      "interpretation": "The negative hypothetical impact difference indicates a greater portfolio loss than the benchmark under small value pressure.",
+      "metric_id": "scenario.small-value-pressure.active",
+      "value": "-0.5"
+    },
+    {
+      "interpretation": "Under the supplied growth reversal shocks, the portfolio also incurs a hypothetical linear loss at fixed weights.",
+      "metric_id": "scenario.growth-reversal.portfolio",
+      "value": "-5.35"
+    },
+    {
+      "interpretation": "The growth reversal assumptions produce a larger hypothetical benchmark loss than portfolio loss.",
+      "metric_id": "scenario.growth-reversal.benchmark",
+      "value": "-5.4"
+    },
+    {
+      "interpretation": "The positive hypothetical impact difference means the portfolio loses less than the benchmark under growth reversal; both still lose.",
+      "metric_id": "scenario.growth-reversal.active",
+      "value": "0.05"
+    }
+  ],
+  "meeting_questions": [
+    "What additional source documentation would independently confirm return units and publication timing for the selected observation window?",
+    "How should the research desk assess the assumed small and value exposures alongside weaker relative returns, lower historical risk estimates and contrasting hypothetical scenario sensitivities?"
+  ],
+  "risks": [
+    "Supplied source attribution is Kenneth R. French Data Library: six size and book-to-market portfolios, value weighted, at https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html, retrieved December twenty-first, twenty twenty-six. Attribution, retrieval metadata and recorded source and evidence digests have not been independently verified here.",
+    "The selected observations span October twenty twenty-five through September twenty twenty-six. Publication timing and availability at historical decision dates are unknown. Retrieval metadata does not establish them, and the short window limits conclusions about persistence and longer-run risk.",
+    "Percent return units are declared and are not independently verified by the normalized source. All requested horizons, historical risk measures and scenarios are present under that declaration. Returns, volatility and drawdowns use percent; active differences use percentage points; sleeve weights are fractions.",
+    "Weights are supplied mandate assumptions rather than verified holdings. Both series reconstruct the specified six sleeves with monthly rebalancing, excluding fees, costs, taxes and implementation constraints. They do not establish live investment performance.",
+    "High and low book-to-market sleeves are value and growth proxies, with middle exposure distinct. Exposure comparisons do not establish complete return attribution or market causes. Trailing active figures subtract compounded benchmark returns from compounded portfolio returns rather than compounding monthly active differences.",
+    "Volatility is historical realized sample volatility annualized by the square root of twelve. Maximum drawdown is a nonnegative wealth loss magnitude measured from running peaks, including initial unit wealth immediately before the window and any first-month loss. These estimates neither forecast nor bound future risk.",
+    "Scenario impacts apply the supplied hypothetical sleeve shocks linearly at fixed weights, without compounding or probability estimates. Relative outcomes depend on those assumptions and are not forecasts."
+  ],
+  "summary": "This review examines the supplied house portfolio against its benchmark across the trailing month, quarter and year, historical risk and hypothetical scenarios. Both declined over September and the trailing quarter and gained over the trailing year; the portfolio lagged at each horizon. The assumed portfolio has greater small and value exposure, with lower historical realized volatility and maximum drawdown over the selected window. The supplied small value pressure scenario produces a greater portfolio loss than benchmark, while growth reversal produces a smaller portfolio loss. Calculations depend on the declared percent units.",
+  "title": "Tiltwise house portfolio review for September twenty twenty-six"
+}

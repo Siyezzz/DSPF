@@ -1,6 +1,8 @@
 # Verification register
 
-Updated 2026-12-21. A result applies only to the files, inputs, versions, and environment that were checked. A specification, source file, mock return, or historical report is not a fresh model-backed execution.
+Updated 2026-12-24. A result applies only to the files, inputs, versions, and environment that were checked. A specification, source file, mock return, or historical report is not a fresh model-backed execution.
+
+Current acceptance: both corrected September/October candidates were substantively inspected and released by the delegated manager on 24 December. Each complete private export reproduced 144 metrics, six accepted returns and four clean reviews. [Selected accepted reports](evidence/released/README.md) and [actual execution provenance](evidence/corrected-research.md) describe their scope and exclusions. Both defective original drafts remain held. Earlier dated preparation statements below describe historical checkpoints; browser and final portable-archive verification remain pending.
 
 The predecessor calculator's actual recorded checks are preserved in the [dated legacy record](legacy-foundation-2026-12-21.md). They are historical evidence and do not certify the new Tiltwise service. This documentation revision does not rerun them.
 
@@ -72,6 +74,7 @@ Each iteration is verified and published before the next begins. These checks ap
 | 3 | Checked rejected model handoffs for unknown metrics, a different job label, extra fields, duplicate claims, non-exact value strings and unchecked numeric prose. | Each rejection preserves the state bytes and creates no accepted return or candidate. Existing operating rules are unchanged. |
 | 4 | Injected a filesystem failure during atomic state replacement, then resumed the saved dispatch. Paused returns remain rejected; repeated identical acceptance remains idempotent. | Original state bytes survive the interruption, the write lock is released, and the same job completes once after recovery. |
 | 5 | Reconciled twelve actual corrected-role conversations and full long responses to saved jobs, raw bytes and accepted receipts; preserved both held originals and identical financial registries. | [Execution and recovery record](evidence/corrected-research.md): twelve distinct peers and full-job reads; four clean reviews per corrected case. Substantive release remains separate. |
+| 6 | Inspected and released the two exact corrected candidates under delegated manager authority; selected original report bytes for publication. | Each private export reproduces 144 metrics, six accepted returns and four clean reviews; all nineteen requested available metric claims are covered. [Public selection limits](evidence/released/README.md) distinguish reports from complete exports. |
 
 ## Evaluated analyst schema alignment
 

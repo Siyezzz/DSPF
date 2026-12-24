@@ -1,0 +1,34 @@
+[
+  {
+    "candidate_sha256": "0d8d6dee1b23b26919338a0203605c06bcedc555cab2e9769c8d7b2e7e8703d3",
+    "findings": [],
+    "job_id": "f2b3f196bb0987789c3aa59b",
+    "role": "evidence-critic",
+    "round": 1,
+    "verdict": "pass"
+  },
+  {
+    "candidate_sha256": "0d8d6dee1b23b26919338a0203605c06bcedc555cab2e9769c8d7b2e7e8703d3",
+    "findings": [],
+    "job_id": "6d5f925db4a641a7541faeed",
+    "role": "controls-critic",
+    "round": 1,
+    "verdict": "pass"
+  },
+  {
+    "candidate_sha256": "0d8d6dee1b23b26919338a0203605c06bcedc555cab2e9769c8d7b2e7e8703d3",
+    "findings": [],
+    "job_id": "cb5c3ad475cf0b34e421004e",
+    "role": "evidence-critic",
+    "round": 2,
+    "verdict": "pass"
+  },
+  {
+    "candidate_sha256": "0d8d6dee1b23b26919338a0203605c06bcedc555cab2e9769c8d7b2e7e8703d3",
+    "findings": [],
+    "job_id": "2962eb99d8aa6467ad220ab3",
+    "role": "controls-critic",
+    "round": 2,
+    "verdict": "pass"
+  }
+]
