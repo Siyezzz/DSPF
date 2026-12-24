@@ -137,6 +137,13 @@ class QTEvolutionTests(unittest.TestCase):
         tw.atomic(self.plan_file, plan)
         with self.assertRaisesRegex(ValueError, "duplicated"):
             evo.capture(self.plan_file)
+        changed_request = tw.load(self.runs[0] / "request.json") | {"source": "input.csv", "title": "Different title for identical underlying evidence", "customer": "Another label"}
+        tw.atomic(self.root / "relabeled.json", changed_request)
+        relabeled = tw.intake(self.root / "relabeled.json")
+        plan["cases"][1]["run_dir"] = relabeled["run_dir"]
+        tw.atomic(self.plan_file, plan)
+        with self.assertRaisesRegex(ValueError, "duplicated"):
+            evo.capture(self.plan_file)
         tw.atomic(self.plan_file, self.plan)
         first = self.capture()
         self.assertTrue(evo.capture(self.plan_file)["deduplicated"])

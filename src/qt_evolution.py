@@ -154,7 +154,7 @@ def capture(plan_file: Path) -> dict[str, Any]:
             run, saved, artifacts = research_snapshot(case["run_dir"])
             request = json.loads(artifacts["request.json"].decode("utf-8-sig"))
             evidence = json.loads(artifacts["evidence.json"].decode("utf-8-sig"))
-            fingerprint = tw.digest({"source_sha256": evidence["source"]["sha256"], "request": {key: value for key, value in request.items() if key not in ("source", "source_label", "source_url", "retrieved_at")}})
+            fingerprint = tw.digest({"source_sha256": evidence["source"]["sha256"], "request": {key: request[key] for key in ("month", "units", "portfolio", "benchmark", "horizons", "scenarios")}})
             if fingerprint in seen:
                 raise ValueError("underlying evidence cannot be duplicated across cases or splits")
             seen.add(fingerprint)

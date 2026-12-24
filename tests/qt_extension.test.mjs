@@ -92,6 +92,21 @@ test("QT adapter contracts with a constructed fake host and real Python controll
         assert.equal(logs.at(-1).message.error.code, "invalid_command_json");
         assert.equal(logs.at(-1).options.level, "error");
     });
+    await t.test("default Windows interpreter uses the explicit verified runtime launcher", async () => {
+        if (process.platform !== "win32") return;
+        const configured = process.env.TILTWISE_PYTHON;
+        delete process.env.TILTWISE_PYTHON;
+        try {
+            const filename = path.join(temporary, "launcher.json");
+            await writeFile(filename, JSON.stringify({ ...request, source_label: "Constructed Python launcher probe" }));
+            const created = controller("qt-start", filename);
+            const cancelled = await call("qt_cancel", { run_dir: created.run_dir, reason: "Complete interpreter contract check" });
+            assert.equal(cancelled.ok, true);
+            assert.equal(controller("status", created.run_dir).status, "cancelled");
+        } finally {
+            if (configured !== undefined) process.env.TILTWISE_PYTHON = configured;
+        }
+    });
     let research;
     await t.test("failed model return creates a new attempt label and stops at ready", async () => {
         research = await call("qt_start", { request_file: "request.json" });

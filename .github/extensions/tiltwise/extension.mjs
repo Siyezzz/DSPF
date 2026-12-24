@@ -129,8 +129,9 @@ async function controller(command, runDir, options, signal) {
 }
 
 async function pythonJson(script, args, signal) {
-    const executable = process.env.TILTWISE_PYTHON?.trim() || "python";
-    const argv = ["-X", "utf8", script, ...args];
+    const configured = process.env.TILTWISE_PYTHON?.trim();
+    const executable = configured || (process.platform === "win32" ? "py" : "python3");
+    const argv = [...(!configured && process.platform === "win32" ? ["-3.14"] : []), "-X", "utf8", script, ...args];
     return await new Promise((resolve, reject) => {
         const child = spawn(executable, argv, {
             cwd: PROJECT_ROOT,
