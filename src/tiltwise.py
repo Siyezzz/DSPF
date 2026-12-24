@@ -59,7 +59,7 @@ def operating_version() -> dict[str, str]:
 
 
 def version_at(root: Path) -> dict[str, str]:
-    files = ["company.json", "src/analytics.py", "src/style_snapshot.py", "src/tiltwise.py", "src/qt_runtime.py", "src/qt_evolution.py", ".github/extensions/tiltwise/extension.mjs"]
+    files = ["company.json", "src/analytics.py", "src/style_snapshot.py", "src/tiltwise.py", "src/qt_runtime.py", "src/qt_evolution.py", "src/verify_delivery.py", ".github/extensions/tiltwise/extension.mjs"]
     files += [f".github/agents/tiltwise-{role}.agent.md" for role in (*ROLES, "operations", "improvement-evaluator")]
     files += [f".github/skills/{name}/SKILL.md" for name in SKILLS]
     policy = load(root / "company.json")["release_policy"]
@@ -344,6 +344,8 @@ def accept(path: Path, receipt: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("job_id must be a dispatch identifier")
         if job_id in state["receipts"]:
             if state["receipts"][job_id] != receipt_hash:
+                if "qt" in state:
+                    atomic(path / "quarantine" / f"{receipt_hash}.json", {"reason": "conflicting accepted return", "receipt": receipt})
                 raise ValueError("conflicting return for an already accepted job")
             return {"state": state["status"], "idempotent": True}
         error = qt_runtime.receipt_error(state, receipt)
@@ -360,11 +362,22 @@ def accept(path: Path, receipt: dict[str, Any]) -> dict[str, Any]:
                 raise ValueError(f"stale or mismatched agent return: {key}")
         host = receipt.get("host")
         if not isinstance(host, dict) or not host.get("workflow_run_id") or not host.get("agent_label"):
+            if "qt" in state:
+                atomic(path / "quarantine" / f"{receipt_hash}.json", {"reason": "missing host provenance", "receipt": receipt})
             raise ValueError("host dispatch provenance is required")
-        if host["agent_label"] != job_id:
-            raise ValueError("agent label must be the independently dispatched job ID")
+        attempt = state.get("qt", {}).get("attempts", {}).get(receipt.get("attempt_id"))
+        label = attempt["dispatch_label"] if attempt else job_id
+        if host["agent_label"] != label or (attempt and attempt["workflow_run_id"] and host["workflow_run_id"] != attempt["workflow_run_id"]):
+            if "qt" in state:
+                atomic(path / "quarantine" / f"{receipt_hash}.json", {"reason": "mismatched host provenance", "receipt": receipt})
+            raise ValueError("agent provenance must match the independently dispatched job or QT attempt")
         role = job["role"]
-        output = validate_output(role, receipt.get("output"), load(path / "evidence.json"))
+        try:
+            output = validate_output(role, receipt.get("output"), load(path / "evidence.json"))
+        except (ValueError, KeyError, TypeError) as error:
+            if "qt" in state:
+                atomic(path / "quarantine" / f"{receipt_hash}.json", {"reason": str(error), "receipt": receipt})
+            raise
         if "qt" in state:
             qt_runtime.finish(state, "accepted")
         atomic(path / "returns" / f"{job_id}.json", receipt)
@@ -415,7 +428,7 @@ def reconcile_qt(path: Path, state: dict[str, Any]) -> None:
         save_state(path, state, event, {"pending_preserved": state["pending"] is not None})
 
 
-def qt_attempt(path: Path, expected_revision: int, failure: dict[str, str] | None = None) -> dict[str, Any]:
+def qt_attempt(path: Path, expected_revision: int, failure: dict[str, str] | None = None, workflow_run_id: str = "") -> dict[str, Any]:
     with locked(path):
         state = load(path / "state.json")
         verify_files(path, state)
@@ -428,7 +441,7 @@ def qt_attempt(path: Path, expected_revision: int, failure: dict[str, str] | Non
             save_state(path, state, "attempt_failed", failure)
             return {"state": state["status"], "revision": state["revision"]}
         active = state.get("qt", {}).get("active_attempt")
-        attempt = qt_runtime.begin(state, expected_revision)
+        attempt = qt_runtime.begin(state, expected_revision, workflow_run_id)
         if not active:
             save_state(path, state, "attempt_started", {"attempt_id": attempt["attempt_id"], "job_id": attempt["job_id"]})
         return {"state": state["status"], "attempt": attempt, "job": state["pending"]}
@@ -633,6 +646,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     command = commands.add_parser("intake")
     command.add_argument("request", type=Path)
+    commands.add_parser("version")
     command = commands.add_parser("qt-start")
     command.add_argument("request", type=Path)
     command.add_argument("--parent", type=Path)
@@ -643,6 +657,8 @@ def main() -> None:
             command.add_argument("receipt", type=Path)
         if name in ("qt-begin", "qt-fail"):
             command.add_argument("--expected-revision", required=True, type=int)
+        if name == "qt-begin":
+            command.add_argument("--workflow-run-id", default="")
         if name in ("cancel", "qt-fail"):
             command.add_argument("--reason", required=True)
         if name == "qt-fail":
@@ -658,7 +674,10 @@ def main() -> None:
     command.add_argument("--identity", type=Path)
     args = parser.parse_args()
     try:
-        if args.command == "intake":
+        if args.command == "version":
+            version = operating_version()
+            result = {"operating_version": version, "package_id": digest(version), "workflow_policy": qt_runtime.policy(load(ROOT / "company.json")["workflow_policy"])}
+        elif args.command == "intake":
             result = intake(args.request)
         elif args.command == "qt-start":
             result = intake(args.request, qt_runtime.policy(load(ROOT / "company.json")["workflow_policy"]), args.parent)
@@ -675,7 +694,7 @@ def main() -> None:
             elif args.command == "cancel":
                 result = cancel(path, args.reason)
             elif args.command == "qt-begin":
-                result = qt_attempt(path, args.expected_revision)
+                result = qt_attempt(path, args.expected_revision, workflow_run_id=args.workflow_run_id)
             elif args.command == "qt-fail":
                 result = qt_attempt(path, args.expected_revision, {"attempt_id": args.attempt_id, "reason": args.reason})
             elif args.command == "accept":

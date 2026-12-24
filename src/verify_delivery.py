@@ -52,7 +52,11 @@ def verify(directory: Path) -> dict[str, object]:
                 raise ValueError("receipt does not match dispatched identity")
         if receipt["run_id"] != manifest["run_id"] or receipt["evidence_sha256"] != digest(evidence):
             raise ValueError("dispatch does not refer to released evidence")
-        if receipt["host"]["agent_label"] != job_id or not receipt["host"]["workflow_run_id"]:
+        attempt = state.get("qt", {}).get("attempts", {}).get(receipt.get("attempt_id"))
+        label = attempt["dispatch_label"] if attempt else job_id
+        if "qt" in state and (not attempt or attempt["outcome"] != "accepted" or attempt["job_id"] != job_id or receipt.get("expected_revision") != attempt["expected_revision"]):
+            raise ValueError("QT trace does not bind the accepted attempt and revision")
+        if receipt["host"]["agent_label"] != label or not receipt["host"]["workflow_run_id"] or (attempt and attempt["workflow_run_id"] and attempt["workflow_run_id"] != receipt["host"]["workflow_run_id"]):
             raise ValueError("host provenance is missing")
         validate_output(receipt["role"], receipt["output"], evidence)
         if receipt["role"] == "writer" and digest(receipt["output"]) == manifest["candidate_sha256"]:

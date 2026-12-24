@@ -36,13 +36,13 @@ def reconcile(state: dict[str, Any]) -> str:
     current = now()
     if current >= datetime.fromisoformat(runtime["deadline_at"]):
         if active:
-            runtime["attempts"][active]["outcome"] = "total_deadline"
+            runtime["attempts"][active].update({"outcome": "total_deadline", "finished_at": current.isoformat()})
             runtime["active_attempt"] = None
         runtime["stop_reason"] = "total_elapsed_exhausted"
         state["status"] = "blocked"
         return runtime["stop_reason"]
     if active and current >= datetime.fromisoformat(runtime["attempts"][active]["deadline_at"]):
-        runtime["attempts"][active]["outcome"] = "timed_out"
+        runtime["attempts"][active].update({"outcome": "timed_out", "finished_at": current.isoformat()})
         runtime["active_attempt"] = None
         if count(state) >= runtime["policy"]["maximum_task_attempts"]:
             runtime["stop_reason"] = "task_attempts_exhausted"
@@ -56,7 +56,7 @@ def count(state: dict[str, Any]) -> int:
     return sum(item["job_id"] == job_id for item in state["qt"]["attempts"].values())
 
 
-def begin(state: dict[str, Any], expected_revision: int) -> dict[str, Any]:
+def begin(state: dict[str, Any], expected_revision: int, workflow_run_id: str = "") -> dict[str, Any]:
     runtime = state.get("qt")
     if runtime is None or state["status"] != "working" or not state["pending"]:
         raise ValueError("QT begin requires a working QT run with a saved pending job")
@@ -64,6 +64,8 @@ def begin(state: dict[str, Any], expected_revision: int) -> dict[str, Any]:
         raise ValueError("QT expected revision differs from authoritative state")
     active = runtime["active_attempt"]
     if active:
+        if workflow_run_id and runtime["attempts"][active]["workflow_run_id"] != workflow_run_id:
+            raise ValueError("active QT attempt belongs to another host workflow; resume its recorded identity")
         return runtime["attempts"][active]
     number = count(state) + 1
     if number > runtime["policy"]["maximum_task_attempts"]:
@@ -77,6 +79,7 @@ def begin(state: dict[str, Any], expected_revision: int) -> dict[str, Any]:
         "started_at": started.isoformat(),
         "deadline_at": min(started + timedelta(seconds=runtime["policy"]["task_wait_seconds"]), datetime.fromisoformat(runtime["deadline_at"])).isoformat(),
         "expected_revision": state["revision"] + 1, "outcome": "running",
+        "dispatch_label": f'{job["job_id"]}:{attempt_id}', "workflow_run_id": workflow_run_id,
     }
     runtime["attempts"][attempt_id] = attempt
     runtime["active_attempt"] = attempt_id

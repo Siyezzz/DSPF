@@ -66,6 +66,32 @@ def checked(path: Path) -> dict[str, Any]:
     return state
 
 
+def research_snapshot(value: str) -> tuple[Path, dict[str, Any], dict[str, bytes]]:
+    requested = Path(value)
+    if not requested.is_absolute():
+        raise ValueError("research run must be explicitly absolute")
+    path = requested.resolve()
+    if path.parent.name != "runs" or path.parent.parent.name != ".tiltwise" or len(path.name) != 24 or any(item not in "0123456789abcdef" for item in path.name):
+        raise ValueError("research run must be an identified .tiltwise/runs child")
+    for directory in (requested, requested.parent, requested.parent.parent):
+        if directory.is_symlink() or directory.is_junction():
+            raise ValueError("research snapshots cannot follow redirected run directories")
+    with tw.locked(path):
+        state = tw.load(path / "state.json")
+        tw.verify_files(path, state)
+        if state["run_id"] != path.name:
+            raise ValueError("research state differs from its run directory")
+        names = ["state.json", "request.json", "evidence.json", "source.csv"]
+        if (path / "analysis.json").exists():
+            names.append("analysis.json")
+        if state["candidate_file"]:
+            names.append(state["candidate_file"])
+        if state["pending"]:
+            names.append(f'jobs/{state["pending"]["job_id"]}.json')
+        names.extend(f"returns/{job_id}.json" for job_id in state["receipts"])
+        return path, state, {name: (path / name).read_bytes() for name in names}
+
+
 def capture(plan_file: Path) -> dict[str, Any]:
     plan = tw.load(plan_file)
     required = {"issue", "hypothesis", "change", "proposal_root", "signals", "cases", "criteria", "conditions", "rollback_condition", "proposer_context_id"}
@@ -95,25 +121,28 @@ def capture(plan_file: Path) -> dict[str, Any]:
         candidate = package(proposal)
         if baseline["package_id"] == candidate["package_id"]:
             raise ValueError("candidate must contain a bounded changed package")
+        changes = [name for name, value in baseline["operating_version"].items() if candidate["operating_version"][name] != value]
+        if any(not name.startswith((".github/skills/", ".github/agents/")) for name in changes):
+            raise ValueError("model comparison supports instruction and role changes only; executable or policy changes require separate executed engineering validation")
         identity = tw.digest({"plan": plan, "baseline": baseline["package_id"], "candidate": candidate["package_id"]})[:24]
         path = home() / "evolution" / identity
         if path.exists():
             return status(path) | {"deduplicated": True}
         signals = []
+        frozen = {}
         if not isinstance(plan["signals"], list) or not plan["signals"]:
             raise ValueError("at least one explicitly identified research signal is required")
-        for signal in plan["signals"]:
+        for index, signal in enumerate(plan["signals"]):
             if not isinstance(signal, dict) or set(signal) != {"run_dir", "observation"}:
                 raise ValueError("signal requires run_dir and observation")
             tw.nonempty_text(signal["observation"], "observation")
-            run = tw.run_path(signal["run_dir"])
-            observed = tw.status(run)
-            signals.append({"run_dir": str(run), "run_id": observed["run_id"], "revision": observed["revision"], "pending_job": observed["pending_job"], "state": observed["status"], "state_sha256": hashlib.sha256((run / "state.json").read_bytes()).hexdigest(), "operating_version": observed["operating_version"], "evidence_sha256": observed["evidence_sha256"], "candidate_sha256": observed["candidate_sha256"], "observation": signal["observation"]})
+            run, observed, artifacts = research_snapshot(signal["run_dir"])
+            frozen.update({f"signals/{index}/{name}": contents for name, contents in artifacts.items()})
+            signals.append({"run_dir": str(run), "run_id": observed["run_id"], "revision": observed["revision"], "pending_job": (observed["pending"] or {}).get("job_id"), "state": observed["status"], "state_sha256": hashlib.sha256(artifacts["state.json"]).hexdigest(), "operating_version": observed["operating_version"], "evidence_sha256": observed["evidence_sha256"], "candidate_sha256": observed["candidate_sha256"], "observation": signal["observation"]})
         cases = {}
         seen = set()
         if not isinstance(plan["cases"], list) or not 3 <= len(plan["cases"]) <= 20:
             raise ValueError("register three to twenty development, reserved and regression cases")
-        frozen = {}
         for case in plan["cases"]:
             if not isinstance(case, dict) or set(case) != {"case_id", "split", "run_dir", "role"}:
                 raise ValueError("case requires case_id, split, run_dir and role")
@@ -122,11 +151,9 @@ def capture(plan_file: Path) -> dict[str, Any]:
                 raise ValueError("case IDs must be distinct short ASCII identifiers")
             if case["split"] not in ("development", "reserved", "regression") or case["role"] not in tw.ROLES:
                 raise ValueError("unknown case split or role")
-            run = tw.run_path(case["run_dir"])
-            tw.status(run)
-            saved = tw.load(run / "state.json")
-            request = tw.load(run / "request.json")
-            evidence = tw.load(run / "evidence.json")
+            run, saved, artifacts = research_snapshot(case["run_dir"])
+            request = json.loads(artifacts["request.json"].decode("utf-8-sig"))
+            evidence = json.loads(artifacts["evidence.json"].decode("utf-8-sig"))
             fingerprint = tw.digest({"source_sha256": evidence["source"]["sha256"], "request": {key: value for key, value in request.items() if key not in ("source", "source_label", "source_url", "retrieved_at")}})
             if fingerprint in seen:
                 raise ValueError("underlying evidence cannot be duplicated across cases or splits")
@@ -135,7 +162,7 @@ def capture(plan_file: Path) -> dict[str, Any]:
                 old = tw.load(existing)
                 if any(item["case_fingerprint"] == fingerprint and (case["split"] == "reserved" or item["split"] == "reserved") for item in old["cases"].values()):
                     raise ValueError("reserved evidence belongs to an earlier preregistered comparison")
-            names = ["state.json", "request.json", "evidence.json"]
+            names = ["state.json", "request.json", "evidence.json", "source.csv"]
             if case["role"] == "writer":
                 names.append("analysis.json")
             if case["role"].endswith("critic"):
@@ -143,7 +170,9 @@ def capture(plan_file: Path) -> dict[str, Any]:
                     raise ValueError("critic evaluation requires an actual saved candidate")
                 names.append(saved["candidate_file"])
             for name in names:
-                frozen[f"cases/{case_id}/{name}"] = (run / name).read_bytes()
+                if name not in artifacts:
+                    raise ValueError(f"evaluation case omits prerequisite artifact: {name}")
+                frozen[f"cases/{case_id}/{name}"] = artifacts[name]
             cases[case_id] = case | {"run_dir": str(run), "run_id": saved["run_id"], "evidence_sha256": saved["evidence_sha256"], "case_fingerprint": fingerprint}
         if {item["split"] for item in cases.values()} != {"development", "reserved", "regression"}:
             raise ValueError("all three evaluation splits are required")
@@ -157,7 +186,7 @@ def capture(plan_file: Path) -> dict[str, Any]:
             tw.atomic(staged / "plan.json", plan)
             tw.atomic(staged / "signals.json", signals)
             files = {str(item.relative_to(staged)).replace("\\", "/"): hashlib.sha256(item.read_bytes()).hexdigest() for item in staged.rglob("*") if item.is_file()}
-            state = {"evolution_id": identity, "status": "registered", "revision": 0, "events": [], "baseline_id": baseline["package_id"], "candidate_id": candidate["package_id"], "cases": cases, "criteria": criteria, "conditions": conditions, "proposer_context_id": plan["proposer_context_id"], "records": {}, "review": None, "files": files}
+            state = {"evolution_id": identity, "status": "registered", "revision": 0, "events": [], "baseline_id": baseline["package_id"], "candidate_id": candidate["package_id"], "cases": cases, "criteria": criteria, "conditions": conditions, "proposer_context_id": plan["proposer_context_id"], "workflow_run_id": "", "records": {}, "review": None, "files": files}
             tw.save_state(staged, state, "registered", {"signal_count": len(signals)})
             path.parent.mkdir(parents=True, exist_ok=True)
             staged.rename(path)
@@ -170,6 +199,8 @@ def job_local(path: Path, case_id: str, side: str) -> dict[str, Any]:
         raise ValueError("unknown comparison side or case")
     case = state["cases"][case_id]
     source = path / "cases" / case_id
+    if tw.analyze(tw.load(source / "request.json"), source / "source.csv") != tw.load(source / "evidence.json"):
+        raise ValueError("frozen case numerical evidence does not reproduce")
     saved = tw.load(source / "state.json")
     saved["stage"] = case["role"]
     job = tw.build_job(source, saved)
@@ -202,6 +233,20 @@ def validate_local(path: Path, case_id: str, receipt_file: Path) -> dict[str, An
     return {"passed": not error, "error": error}
 
 
+def bind(path: Path, workflow_run_id: str) -> dict[str, Any]:
+    tw.nonempty_text(workflow_run_id, "workflow_run_id")
+    with tw.locked(path):
+        state = checked(path)
+        if state["status"] not in ("registered", "evaluating"):
+            raise ValueError("only an unfinished comparison can bind a native workflow")
+        if state["workflow_run_id"] and state["workflow_run_id"] != workflow_run_id:
+            raise ValueError("comparison belongs to another native workflow; resume its recorded identity")
+        if not state["workflow_run_id"]:
+            state["workflow_run_id"] = workflow_run_id
+            tw.save_state(path, state, "workflow_bound", {"workflow_run_id": workflow_run_id})
+    return status(path)
+
+
 def record(path: Path, receipt: dict[str, Any]) -> dict[str, Any]:
     with tw.locked(path):
         state = checked(path)
@@ -214,6 +259,8 @@ def record(path: Path, receipt: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(host, dict) or set(host) != {"workflow_run_id", "agent_label"} or host["agent_label"] != expected["job_id"]:
             raise ValueError("comparison host provenance must identify the dispatched job")
         tw.nonempty_text(host["workflow_run_id"], "workflow_run_id")
+        if state["workflow_run_id"] and state["workflow_run_id"] != host["workflow_run_id"]:
+            raise ValueError("comparison belongs to another native workflow")
         paired = state["records"].get(f'{receipt["case_id"]}:{"candidate" if receipt["side"] == "baseline" else "baseline"}')
         if paired and paired["host"]["workflow_run_id"] != host["workflow_run_id"]:
             raise ValueError("matched sides must run in the same host workflow")
@@ -229,6 +276,9 @@ def record(path: Path, receipt: dict[str, Any]) -> dict[str, Any]:
                 raise ValueError("comparison attempt already recorded; conflicting attempt quarantined")
             return {"idempotent": True, "evolution_id": state["evolution_id"]}
         filename = f'returns/{receipt["case_id"]}-{receipt["side"]}.json'
+        if (path / filename).exists() and (path / filename).read_bytes() != tw.encoded(receipt):
+            tw.atomic(path / "quarantine" / f'{tw.digest(receipt)}.json', receipt)
+            raise ValueError("saved comparison return differs; conflicting attempt quarantined")
         tw.atomic(path / filename, receipt)
         script = home() / "packages" / state[f'{receipt["side"]}_id'] / "src" / "qt_evolution.py"
         result = subprocess.run([sys.executable, "-X", "utf8", str(script), "validate-local", str(path), receipt["case_id"], str(path / filename)], capture_output=True, text=True, encoding="utf-8", timeout=60, env=os.environ | {"TILTWISE_EVOLUTION_HOME": str(home())})
@@ -241,6 +291,7 @@ def record(path: Path, receipt: dict[str, Any]) -> dict[str, Any]:
             error = validation["error"]
         state["files"][filename] = hashlib.sha256((path / filename).read_bytes()).hexdigest()
         state["records"][key] = {"receipt_sha256": tw.digest(receipt), "passed": not error, "error": error, "elapsed_seconds": elapsed, "host": host}
+        state["workflow_run_id"] = host["workflow_run_id"]
         state["status"] = "evaluating"
         tw.save_state(path, state, "comparison_recorded", {"key": key, "passed": not error})
     return status(path)
@@ -288,7 +339,7 @@ def review(path: Path, receipt: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("review requires output and exact host provenance")
         host = receipt["host"]
         tw.nonempty_text(host["workflow_run_id"], "workflow_run_id")
-        if host["agent_label"] != expected["job_id"] or host["agent_label"] == state["proposer_context_id"] or any(item["host"]["agent_label"] == host["agent_label"] for item in state["records"].values()):
+        if host["agent_label"] != expected["job_id"] or state["proposer_context_id"] in host.values() or any(item["host"]["agent_label"] == host["agent_label"] for item in state["records"].values()):
             raise ValueError("review must use a distinct independent evaluator job")
         output = receipt["output"]
         if not isinstance(output, dict) or set(output) != {"recommendation", "findings", "limitations"} or output["recommendation"] not in ("adopt", "retain"):
@@ -311,6 +362,9 @@ def install(identity: str) -> None:
     for name in manifest["operating_version"]:
         target = tw.ROOT / name
         temporary = target.with_name(target.name + ".qt-install")
+        if hashlib.sha256(target.read_text(encoding="utf-8").encode("utf-8")).hexdigest() == manifest["operating_version"][name]:
+            temporary.unlink(missing_ok=True)
+            continue
         temporary.write_bytes((root / name).read_bytes())
         os.replace(temporary, target)
     if tw.version_at(tw.ROOT) != manifest["operating_version"]:
@@ -360,7 +414,7 @@ def decide(path: Path, action: str, owner: str, reason: str) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("capture", "status", "job", "job-local", "validate-local", "record", "review-job", "review", "adopt", "retain", "rollback"))
+    parser.add_argument("action", choices=("capture", "status", "bind", "job", "job-local", "validate-local", "record", "review-job", "review", "adopt", "retain", "rollback"))
     parser.add_argument("path", type=Path)
     parser.add_argument("arguments", nargs="*")
     parser.add_argument("--owner")
@@ -370,7 +424,11 @@ def main() -> None:
         result = capture(args.path)
     else:
         path = evolution_path(args.path)
-        if args.action in ("job", "job-local"):
+        if args.action == "bind":
+            if len(args.arguments) != 1:
+                raise ValueError("bind requires one native workflow identity")
+            result = bind(path, args.arguments[0])
+        elif args.action in ("job", "job-local"):
             if len(args.arguments) != 2:
                 raise ValueError("job requires case_id and baseline or candidate")
             result = (job if args.action == "job" else job_local)(path, *args.arguments)

@@ -13,17 +13,19 @@ The ambition is a repeatable research service, combining deterministic analytics
 | Capability | Delivery contract | Evidence status |
 | --- | --- | --- |
 | Monthly style comparison | Six size/book-to-market series; high-minus-low spreads and their monthly changes | Existing standard-library calculator; historical verification is retained |
-| Broader portfolio diagnostics | One-, three- and twelve-month returns, supplied six-sleeve exposures, benchmark differences, historical risk and declared scenarios | 50 local tests passed; the earlier extracted checkout passed its then-current 38 tests; independent real-source numerical checks and both released exports passed |
+| Broader portfolio diagnostics | One-, three- and twelve-month returns, supplied six-sleeve exposures, benchmark differences, historical risk and declared scenarios | 51 Python tests and five Node contract tests passed; the earlier extracted checkout passed its then-current 38 tests; independent real-source numerical checks and both released exports passed |
 | Reviewed research | Analyst, writer, evidence critic and controls critic, with two clean review rounds | Two corrected monthly cases released after owner inspection; defective originals and their missed-review failure remain preserved |
 | Recurring operations | Durable cases, bounded revisions, recovery, exact-candidate release and portable history | Actual pause/resume and interrupted-output repairs; fault/rejection/budget regressions; extracted full-history archive verified |
-| QT controller and evolution | Persisted attempts, deadlines, cancellation, linked updates, preregistered comparisons and verified package rollback | Constructed controller tests cover adoption, retention, interrupted installation and old/new run version binding; no model-improvement claim |
-| Host integration | Six role definitions, five reusable skills and a Copilot SDK workflow extension | Genuine execution uses separate host peers; native extension launch remains blocked before Node starts |
+| QT controller and evolution | Persisted attempts, deadlines, cancellation, linked updates, preregistered comparisons and verified package rollback | Constructed controller tests cover adoption, retention, interrupted installation and old/new run version binding; current evolution supports skill/profile changes and makes no model-improvement claim |
+| Host integration | Six role definitions, five reusable skills and a Copilot SDK extension with `/qt:start`, `/qt:evo` and six tools | Fake-host adapter tests execute the real Python controller; genuine historical research uses separate peers; native extension launch remains blocked before Node starts |
 
 The [verification register](docs/verification.md) records commands, artifact identities and limits. These results establish a prototype research workflow, not live investment performance or general reliability.
 
 ## Start here
 
 The financial core and controller use only Python's standard library; no pip packages are required. Verified environment: Python 3.14.3, Node 24.15.0 and Git on Windows. Other versions and systems are unverified. Git is required for history/packaging checks; Node is required by the repository verifier's extension syntax check. Fresh model work also needs a configured Copilot host. Provider acquisition needs network access.
+
+The [QT command guide](docs/workflow.md#copilot-commands-and-tools) documents the Copilot port, JSON command arguments, interpreter selection, restart/recovery, evaluation and rollback. Use `node --test tests\qt_extension.test.mjs` with `TILTWISE_PYTHON` set to a verified executable to run the constructed-host integration check. Real native launch remains a separate verification requirement.
 
 Start offline from the extracted repository root. On Windows with multiple Python installations, use `py -3.14` in place of `python` to select the validated runtime:
 

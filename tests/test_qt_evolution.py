@@ -1,5 +1,6 @@
 import csv
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -64,7 +65,19 @@ class QTEvolutionTests(unittest.TestCase):
         return {"host": {"workflow_run_id": "constructed-review-not-model", "agent_label": job["job_id"]}, "output": {"recommendation": "adopt", "findings": [], "limitations": ["Constructed returns verify gates, not improved model behavior"]}}
 
     def test_frozen_matched_jobs_adoption_old_run_guard_and_verified_rollback(self):
+        external = self.root.parent / "external-research" / ".tiltwise" / "runs" / self.runs[0].name
+        shutil.copytree(self.runs[0], external)
+        self.plan["signals"][0]["run_dir"] = str(external)
+        self.plan["cases"][0]["run_dir"] = str(external)
+        tw.atomic(self.plan_file, self.plan)
         initial = self.capture()
+        self.assertEqual(tw.load(self.path / "signals.json")[0]["run_dir"], str(external))
+        self.assertEqual((self.path / "signals" / "0" / "state.json").read_bytes(), (external / "state.json").read_bytes())
+        evo.bind(self.path, "constructed-comparison-not-model")
+        before = (self.path / "state.json").read_bytes()
+        with self.assertRaisesRegex(ValueError, "another native workflow"):
+            evo.bind(self.path, "constructed-competing-workflow")
+        self.assertEqual((self.path / "state.json").read_bytes(), before)
         baseline = evo.job(self.path, "development", "baseline")
         candidate = evo.job(self.path, "development", "candidate")
         self.assertNotIn("State the observation month", baseline["prompt"])
@@ -93,6 +106,13 @@ class QTEvolutionTests(unittest.TestCase):
         receipt = self.receipt("development", "baseline", False)
         with self.assertRaisesRegex(ValueError, "conditions"):
             evo.record(self.path, receipt | {"conditions_sha256": "wrong"})
+        before = (self.path / "state.json").read_bytes()
+        with patch.object(tw, "save_state", side_effect=OSError("constructed collection interruption")):
+            with self.assertRaisesRegex(OSError, "collection interruption"):
+                evo.record(self.path, receipt)
+        self.assertEqual((self.path / "state.json").read_bytes(), before)
+        with self.assertRaisesRegex(ValueError, "saved comparison return differs"):
+            evo.record(self.path, receipt | {"elapsed_seconds": 2})
         evo.record(self.path, receipt)
         self.assertTrue(evo.record(self.path, receipt)["idempotent"])
         with self.assertRaisesRegex(ValueError, "quarantined"):
@@ -106,6 +126,12 @@ class QTEvolutionTests(unittest.TestCase):
         self.assertEqual(tw.operating_version(), before)
 
     def test_duplicate_evidence_reserved_reuse_and_tamper_are_rejected(self):
+        executable = self.proposal / "src" / "qt_runtime.py"
+        original = executable.read_bytes()
+        executable.write_bytes(original + b"\n")
+        with self.assertRaisesRegex(ValueError, "instruction and role changes only"):
+            evo.capture(self.plan_file)
+        executable.write_bytes(original)
         plan = json.loads(json.dumps(self.plan))
         plan["cases"][1]["run_dir"] = plan["cases"][0]["run_dir"]
         tw.atomic(self.plan_file, plan)

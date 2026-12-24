@@ -48,7 +48,7 @@ class QTRuntimeTests(unittest.TestCase):
     def receipt(self, attempt, output):
         job = attempt["job"]
         return {key: job[key] for key in ("run_id", "job_id", "role", "evidence_sha256", "candidate_sha256")} | {
-            "host": {"workflow_run_id": "constructed-test-not-model-execution", "agent_label": job["job_id"]},
+            "host": {"workflow_run_id": "constructed-test-not-model-execution", "agent_label": attempt["attempt"]["dispatch_label"]},
             "attempt_id": attempt["attempt"]["attempt_id"],
             "expected_revision": attempt["attempt"]["expected_revision"], "output": output,
         }
@@ -99,6 +99,10 @@ class QTRuntimeTests(unittest.TestCase):
         before = (self.path / "state.json").read_bytes()
         self.assertTrue(tiltwise.accept(self.path, receipt)["idempotent"])
         self.assertEqual((self.path / "state.json").read_bytes(), before)
+        with self.assertRaisesRegex(ValueError, "conflicting return"):
+            tiltwise.accept(self.path, receipt | {"output": {}})
+        self.assertEqual((self.path / "state.json").read_bytes(), before)
+        self.assertEqual(len(list((self.path / "quarantine").glob("*.json"))), 1)
         tiltwise.cancel(self.path, "Owner stopped this run")
         self.assertTrue(tiltwise.cancel(self.path, "Same terminal request")["idempotent"])
         with self.assertRaisesRegex(ValueError, "requires paused"):
@@ -142,6 +146,26 @@ class QTRuntimeTests(unittest.TestCase):
         attempt = tiltwise.qt_attempt(self.path, revision)
         self.assertEqual(attempt["attempt"]["number"], 1)
         tiltwise.accept(self.path, self.receipt(attempt, self.analysis()))
+
+    def test_host_attempt_ownership_prevents_competing_dispatch_and_wrong_provenance(self):
+        tiltwise.next_job(self.path)
+        attempt = tiltwise.qt_attempt(self.path, tiltwise.status(self.path)["revision"], workflow_run_id="constructed-owner-workflow")
+        revision = attempt["attempt"]["expected_revision"]
+        before = (self.path / "state.json").read_bytes()
+        with self.assertRaisesRegex(ValueError, "another host workflow"):
+            tiltwise.qt_attempt(self.path, revision, workflow_run_id="constructed-competing-workflow")
+        receipt = self.receipt(attempt, self.analysis())
+        with self.assertRaisesRegex(ValueError, "provenance"):
+            tiltwise.accept(self.path, receipt)
+        self.assertEqual((self.path / "state.json").read_bytes(), before)
+        receipt["host"]["workflow_run_id"] = "constructed-owner-workflow"
+        with self.assertRaisesRegex(ValueError, "output requires"):
+            tiltwise.accept(self.path, receipt | {"output": {}})
+        self.assertEqual((self.path / "state.json").read_bytes(), before)
+        quarantined = list((self.path / "quarantine").glob("*.json"))
+        self.assertEqual(len(quarantined), 2)
+        self.assertTrue(any(tiltwise.load(item)["receipt"]["output"] == {} for item in quarantined))
+        tiltwise.accept(self.path, receipt)
 
 
 if __name__ == "__main__":

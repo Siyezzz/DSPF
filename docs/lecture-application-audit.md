@@ -56,6 +56,8 @@ The comparison used [hulaizh/.kimi-code at c89e77e](https://github.com/hulaizh/.
 
 The version-binding change is an original, narrow controller correction informed by the QT contract. No reference skill, script, template or plugin was copied into Tiltwise. The [verification register](verification.md#complete-operating-version-binding) records the executed results and historical-export compatibility.
 
+The later owner-authorized QT Copilot port implements persisted attempts/deadlines, cancellation, linked updates, the two public command names, matched skill/profile evaluation, independent review and verified package rollback. Fifty-one Python tests and five constructed-host Node tests exercise these contracts; historical exports remain separately verified. The [command integration record](verification.md#qt-copilot-command-integration) distinguishes this later implementation from the earlier comparison above. Native launch, genuine fresh QT model comparison, Kimi installation and nested Generator/Critic specialist teams remain unverified or unimplemented as explicitly recorded.
+
 ## Evidence review standard
 
 Use the [verification register](verification.md) for executed results. To promote a pending capability, record its actual command or host invocation, input identity, implementation version, output, check result, and limitations. A saved JSON file does not prove a model ran; a successful host tool invocation does not by itself prove the numbers or report are correct.
