@@ -35,6 +35,12 @@ The predecessor calculator's dated acceptance record is preserved in the [legacy
 
 Record actual commands, versions, artifact identities and failures. Deterministic regressions, prepared returns, saved historical execution and fresh model work establish different facts.
 
+## QT controller increment
+
+The first QT implementation increment adds opt-in `qt-start`, revision-bound `qt-begin` and `qt-fail`, terminal `cancel`, private stale-return quarantine, persisted task/elapsed budgets and released-parent update lineage. The same controller locks and state file remain authoritative. Four constructed-fixture tests passed in 3.104 seconds, covering attempt timeout/retry/exhaustion, stale quarantine without current-state mutation, pause versus cancellation, exact receipt replay, linked update deduplication, complete release/export verification and interrupted attempt-state replacement. These are controller tests, not genuine model execution.
+
+The integrated suite passed all forty-six tests in 20.341 seconds; repository verification checked twelve Python files and three checks with no failures. Default limits are ten minutes per attempt, one hour total elapsed time and three attempts per pending job. Pauses and downtime count toward the elapsed limit; Python enforces it at transitions. The native adapter and evolution flow remain separate implementation increments. A fresh extension inspection still reports launch-provider rejection before Node; no native plugin execution is claimed here.
+
 ## Complete operating-version binding
 
 The [reference comparison](lecture-application-audit.md#reference-repository-review-24-december) identified a concrete gap against the immutable-package contract. `analytics.py` imports the shared CSV/parser definitions from `style_snapshot.py`, and the native adapter reads agent profiles, but neither the parser nor the six role profiles entered the existing operating identity. A pre-fix regression changed each of those seven files separately; all seven subcases failed because an old pending job was still eligible.

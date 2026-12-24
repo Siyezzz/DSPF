@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any, Generator
 
 from analytics import analyze
+import qt_runtime
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,7 +53,7 @@ def atomic(path: Path, value: object) -> None:
 
 
 def operating_version() -> dict[str, str]:
-    files = ["company.json", "src/analytics.py", "src/style_snapshot.py", "src/tiltwise.py", ".github/extensions/tiltwise/extension.mjs"]
+    files = ["company.json", "src/analytics.py", "src/style_snapshot.py", "src/tiltwise.py", "src/qt_runtime.py", ".github/extensions/tiltwise/extension.mjs"]
     files += [f".github/agents/tiltwise-{role}.agent.md" for role in (*ROLES, "operations", "improvement-evaluator")]
     files += [f".github/skills/{name}/SKILL.md" for name in SKILLS]
     policy = load(ROOT / "company.json")["release_policy"]
@@ -84,7 +85,7 @@ def locked(path: Path) -> Generator[None]:
 
 
 def verify_files(path: Path, state: dict[str, Any]) -> None:
-    if state["status"] != "released" and state["operating_version"] != operating_version():
+    if state["status"] not in ("released", "cancelled") and state["operating_version"] != operating_version():
         raise ValueError("operating code, policy or skills changed; create a new intake before continuing")
     evidence = load(path / "evidence.json")
     if digest(evidence) != state["evidence_sha256"]:
@@ -120,7 +121,7 @@ def save_state(path: Path, state: dict[str, Any], event: str, detail: object) ->
     atomic(path / "state.json", state)
 
 
-def intake(request_file: Path) -> dict[str, Any]:
+def intake(request_file: Path, qt_policy: dict[str, int] | None = None, parent: Path | None = None) -> dict[str, Any]:
     request = load(request_file)
     if not isinstance(request, dict):
         raise ValueError("request must be a JSON object")
@@ -132,7 +133,20 @@ def intake(request_file: Path) -> dict[str, Any]:
     request = dict(request)
     request["source"] = "source.csv"
     version = operating_version()
-    identity = digest({"request": request, "source_sha256": evidence["source"]["sha256"], "operating_version": version})[:24]
+    identity_input = {"request": request, "source_sha256": evidence["source"]["sha256"], "operating_version": version}
+    if qt_policy is not None:
+        identity_input["qt_policy"] = qt_runtime.policy(qt_policy)
+    if parent is not None:
+        parent = run_path(parent)
+        if qt_policy is None:
+            raise ValueError("linked updates require QT policy")
+        previous = status(parent)
+        if previous["status"] != "released":
+            raise ValueError("QT update parent must be a verified released case")
+        if previous["request_sha256"] == digest(request) and load(parent / "evidence.json") == evidence and previous["operating_version"] == version:
+            return {"run_dir": str(parent), "run_id": previous["run_id"], "state": "released", "deduplicated": True}
+        identity_input["parent_run_id"] = previous["run_id"]
+    identity = digest(identity_input)[:24]
     path = RUNS / identity
     RUNS.mkdir(parents=True, exist_ok=True)
     try:
@@ -155,6 +169,8 @@ def intake(request_file: Path) -> dict[str, Any]:
             "operating_version": version,
             "pending": None, "receipts": {}, "reviews": [], "events": [], "feedback": [],
         }
+        if qt_policy is not None:
+            state["qt"] = qt_runtime.initialize(qt_policy, parent.name if parent else "")
         save_state(path, state, "intake", {"source_sha256": evidence["source"]["sha256"]})
     except (OSError, ValueError, KeyError, TypeError):
         for name in ("source.csv", "request.json", "evidence.json", "state.json", "state.json.pending"):
@@ -237,7 +253,8 @@ def next_job(path: Path) -> dict[str, Any]:
     with locked(path):
         state = load(path / "state.json")
         verify_files(path, state)
-        if state["status"] in ("ready", "released", "blocked", "paused"):
+        reconcile_qt(path, state)
+        if state["status"] in ("ready", "released", "blocked", "paused", "cancelled"):
             return {"state": state["status"], "job": None}
         if state["pending"] is None:
             state["pending"] = build_job(path, state)
@@ -312,6 +329,7 @@ def accept(path: Path, receipt: dict[str, Any]) -> dict[str, Any]:
     with locked(path):
         state = load(path / "state.json")
         verify_files(path, state)
+        reconcile_qt(path, state)
         receipt_hash = digest(receipt)
         job_id = receipt.get("job_id")
         if not isinstance(job_id, str):
@@ -320,11 +338,17 @@ def accept(path: Path, receipt: dict[str, Any]) -> dict[str, Any]:
             if state["receipts"][job_id] != receipt_hash:
                 raise ValueError("conflicting return for an already accepted job")
             return {"state": state["status"], "idempotent": True}
+        error = qt_runtime.receipt_error(state, receipt)
+        if error:
+            atomic(path / "quarantine" / f"{receipt_hash}.json", {"reason": error, "receipt": receipt})
+            raise ValueError(error)
         job = state["pending"]
         if state["status"] != "working" or not job:
             raise ValueError("no active dispatch accepts this return")
         for key in ("run_id", "job_id", "role", "evidence_sha256", "candidate_sha256"):
             if receipt.get(key) != job[key]:
+                if "qt" in state:
+                    atomic(path / "quarantine" / f"{receipt_hash}.json", {"reason": f"mismatched {key}", "receipt": receipt})
                 raise ValueError(f"stale or mismatched agent return: {key}")
         host = receipt.get("host")
         if not isinstance(host, dict) or not host.get("workflow_run_id") or not host.get("agent_label"):
@@ -333,6 +357,8 @@ def accept(path: Path, receipt: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("agent label must be the independently dispatched job ID")
         role = job["role"]
         output = validate_output(role, receipt.get("output"), load(path / "evidence.json"))
+        if "qt" in state:
+            qt_runtime.finish(state, "accepted")
         atomic(path / "returns" / f"{job_id}.json", receipt)
         if role == "analyst":
             atomic(path / "analysis.json", output)
@@ -368,19 +394,66 @@ def accept(path: Path, receipt: dict[str, Any]) -> dict[str, Any]:
 
 
 def status(path: Path) -> dict[str, Any]:
-    state = load(path / "state.json")
-    verify_files(path, state)
+    with locked(path):
+        state = load(path / "state.json")
+        verify_files(path, state)
+        reconcile_qt(path, state)
     return {key: value for key, value in state.items() if key != "pending"} | {"pending_job": (state["pending"] or {}).get("job_id")}
+
+
+def reconcile_qt(path: Path, state: dict[str, Any]) -> None:
+    event = qt_runtime.reconcile(state)
+    if event:
+        save_state(path, state, event, {"pending_preserved": state["pending"] is not None})
+
+
+def qt_attempt(path: Path, expected_revision: int, failure: dict[str, str] | None = None) -> dict[str, Any]:
+    with locked(path):
+        state = load(path / "state.json")
+        verify_files(path, state)
+        reconcile_qt(path, state)
+        if failure is not None:
+            if qt_runtime.receipt_error(state, failure | {"expected_revision": expected_revision}):
+                raise ValueError("QT failed attempt is stale or has a mismatched revision")
+            reason = nonempty_text(failure.get("reason"), "failure reason")
+            qt_runtime.finish(state, "failed", reason)
+            save_state(path, state, "attempt_failed", failure)
+            return {"state": state["status"], "revision": state["revision"]}
+        active = state.get("qt", {}).get("active_attempt")
+        attempt = qt_runtime.begin(state, expected_revision)
+        if not active:
+            save_state(path, state, "attempt_started", {"attempt_id": attempt["attempt_id"], "job_id": attempt["job_id"]})
+        return {"state": state["status"], "attempt": attempt, "job": state["pending"]}
+
+
+def cancel(path: Path, reason: str) -> dict[str, Any]:
+    nonempty_text(reason, "cancellation reason")
+    with locked(path):
+        state = load(path / "state.json")
+        verify_files(path, state)
+        if "qt" not in state or state["status"] == "released":
+            raise ValueError("cancel requires an unreleased QT run")
+        if state["status"] == "cancelled":
+            return {"state": "cancelled", "run_id": state["run_id"], "idempotent": True}
+        if state["qt"]["active_attempt"]:
+            qt_runtime.finish(state, "cancelled", reason)
+        state["status"] = "cancelled"
+        state["qt"]["stop_reason"] = reason
+        save_state(path, state, "cancelled", {"reason": reason})
+        return {"state": "cancelled", "run_id": state["run_id"], "idempotent": False}
 
 
 def pause_resume(path: Path, pause: bool) -> dict[str, Any]:
     with locked(path):
         state = load(path / "state.json")
         verify_files(path, state)
+        reconcile_qt(path, state)
         target = "paused" if pause else "working"
         expected = "working" if pause else "paused"
         if state["status"] != expected:
             raise ValueError(f"{target} transition requires {expected} state")
+        if state.get("qt", {}).get("active_attempt"):
+            raise ValueError("QT pause/resume requires a safe boundary without an active attempt")
         state["status"] = target
         save_state(path, state, target, {"pending_preserved": state["pending"] is not None})
         return {"state": target, "run_id": state["run_id"]}
@@ -552,11 +625,20 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     command = commands.add_parser("intake")
     command.add_argument("request", type=Path)
-    for name in ("status", "next", "pause", "resume", "accept", "release", "export", "unlock"):
+    command = commands.add_parser("qt-start")
+    command.add_argument("request", type=Path)
+    command.add_argument("--parent", type=Path)
+    for name in ("status", "next", "pause", "resume", "cancel", "qt-begin", "qt-fail", "accept", "release", "export", "unlock"):
         command = commands.add_parser(name)
         command.add_argument("run")
         if name == "accept":
             command.add_argument("receipt", type=Path)
+        if name in ("qt-begin", "qt-fail"):
+            command.add_argument("--expected-revision", required=True, type=int)
+        if name in ("cancel", "qt-fail"):
+            command.add_argument("--reason", required=True)
+        if name == "qt-fail":
+            command.add_argument("--attempt-id", required=True)
         if name == "release":
             command.add_argument("--owner", required=True)
         if name == "export":
@@ -570,6 +652,8 @@ def main() -> None:
     try:
         if args.command == "intake":
             result = intake(args.request)
+        elif args.command == "qt-start":
+            result = intake(args.request, qt_runtime.policy(load(ROOT / "company.json")["workflow_policy"]), args.parent)
         elif args.command == "package":
             result = package(args.output, args.identity)
         else:
@@ -580,6 +664,12 @@ def main() -> None:
                 result = next_job(path)
             elif args.command in ("pause", "resume"):
                 result = pause_resume(path, args.command == "pause")
+            elif args.command == "cancel":
+                result = cancel(path, args.reason)
+            elif args.command == "qt-begin":
+                result = qt_attempt(path, args.expected_revision)
+            elif args.command == "qt-fail":
+                result = qt_attempt(path, args.expected_revision, {"attempt_id": args.attempt_id, "reason": args.reason})
             elif args.command == "accept":
                 result = accept(path, load(args.receipt))
             elif args.command == "release":

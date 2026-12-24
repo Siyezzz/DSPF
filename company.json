@@ -10,5 +10,10 @@
     "maximum_candidate_versions": 3,
     "owner_approval": "Required for the exact candidate digest; may be explicitly delegated for a run"
   },
+  "workflow_policy": {
+    "task_wait_seconds": 600,
+    "total_elapsed_seconds": 3600,
+    "maximum_task_attempts": 3
+  },
   "privacy": "Customer inputs and working state remain local unless deliberately exported"
 }

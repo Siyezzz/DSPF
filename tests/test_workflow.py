@@ -435,7 +435,7 @@ class VersionPortabilityTests(unittest.TestCase):
                 f".github/agents/tiltwise-{role}.agent.md"
                 for role in (*tiltwise.ROLES, "operations", "improvement-evaluator")
             ]
-            files = ["company.json", "src/analytics.py", "src/tiltwise.py", ".github/extensions/tiltwise/extension.mjs"]
+            files = ["company.json", "src/analytics.py", "src/tiltwise.py", "src/qt_runtime.py", ".github/extensions/tiltwise/extension.mjs"]
             files += [f".github/skills/{name}/SKILL.md" for name in tiltwise.SKILLS]
             for name in files + dependencies:
                 path = root / name
@@ -476,7 +476,7 @@ class VersionPortabilityTests(unittest.TestCase):
     def test_operating_version_survives_checkout_line_endings(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            files = ["src/analytics.py", "src/style_snapshot.py", "src/tiltwise.py", ".github/extensions/tiltwise/extension.mjs"]
+            files = ["src/analytics.py", "src/style_snapshot.py", "src/tiltwise.py", "src/qt_runtime.py", ".github/extensions/tiltwise/extension.mjs"]
             files += [f".github/agents/tiltwise-{role}.agent.md" for role in (*tiltwise.ROLES, "operations", "improvement-evaluator")]
             files += [f".github/skills/{name}/SKILL.md" for name in tiltwise.SKILLS]
             for name in files:
