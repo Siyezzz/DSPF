@@ -71,6 +71,7 @@ Each iteration is verified and published before the next begins. These checks ap
 | 2 | Verified that a total loss leaves wealth at zero despite later positive returns; cumulative loss and drawdown remain complete losses. Percent/decimal scaling preserves compounded returns and historical risk. | Analytics regressions include a cross-unit tolerance of less than `1e-46`; no financial formula changed. |
 | 3 | Checked rejected model handoffs for unknown metrics, a different job label, extra fields, duplicate claims, non-exact value strings and unchecked numeric prose. | Each rejection preserves the state bytes and creates no accepted return or candidate. Existing operating rules are unchanged. |
 | 4 | Injected a filesystem failure during atomic state replacement, then resumed the saved dispatch. Paused returns remain rejected; repeated identical acceptance remains idempotent. | Original state bytes survive the interruption, the write lock is released, and the same job completes once after recovery. |
+| 5 | Reconciled twelve actual corrected-role conversations and full long responses to saved jobs, raw bytes and accepted receipts; preserved both held originals and identical financial registries. | [Execution and recovery record](evidence/corrected-research.md): twelve distinct peers and full-job reads; four clean reviews per corrected case. Substantive release remains separate. |
 
 ## Evaluated analyst schema alignment
 
