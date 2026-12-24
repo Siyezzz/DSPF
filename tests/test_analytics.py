@@ -155,6 +155,26 @@ class AnalyticsTests(unittest.TestCase):
                     request[role] = allocation
                     with self.assertRaises(ValueError):
                         self.run_analysis(request)
+
+    def test_total_loss_stays_at_zero_wealth_and_units_preserve_risk(self) -> None:
+        request = copy.deepcopy(self.request)
+        request["portfolio"] = dict.fromkeys(RETURN_COLUMNS, "0")
+        request["portfolio"][RETURN_COLUMNS[0]] = "1"
+        rows = [[period, value, "0", "0", "0", "0", "0"] for period, value in (("2020-01", "-100"), ("2020-02", "50"), ("2020-03", "100"))]
+        percent = self.run_analysis(request, rows)
+        self.assertEqual([row["portfolio_wealth"] for row in percent["observations"]], ["0", "0", "0"])
+        self.assertEqual(percent["metrics"]["horizon.3.portfolio"]["value"], "-100")
+        self.assertEqual(percent["metrics"]["portfolio.max_drawdown"]["value"], "100")
+        request["units"] = "decimal"
+        request["scenarios"] = []
+        decimal_rows = [[row[0], *(format(Decimal(value) / 100, "f") for value in row[1:])] for row in rows]
+        decimal = self.run_analysis(request, decimal_rows)
+        with localcontext() as context:
+            context.prec = 64
+            for metric_id in ("horizon.3.portfolio", "portfolio.max_drawdown", "portfolio.annualized_volatility"):
+                        with self.subTest(metric_id=metric_id):
+                            difference = Decimal(percent["metrics"][metric_id]["value"]) - 100 * Decimal(decimal["metrics"][metric_id]["value"])
+                            self.assertLess(abs(difference), Decimal("1e-46"))
         for name in ("../escape", "two words", "a.b", "-leading", "trailing-", "a--b", "é", ""):
             with self.subTest(name=name):
                 request = copy.deepcopy(self.request)

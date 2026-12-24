@@ -68,6 +68,7 @@ Each iteration is verified and published before the next begins. These checks ap
 | Round | Finding and change | Verification |
 | --- | --- | --- |
 | 1 | Acquisition previously truncated a malformed monthly row and accepted invalid, duplicate or reversed months. Parsing now rejects these explicitly and handles an empty monthly section. | Focused acquisition regressions; original source bytes are preserved. |
+| 2 | Verified that a total loss leaves wealth at zero despite later positive returns; cumulative loss and drawdown remain complete losses. Percent/decimal scaling preserves compounded returns and historical risk. | Analytics regressions include a cross-unit tolerance of less than `1e-46`; no financial formula changed. |
 
 ## Evaluated analyst schema alignment
 
