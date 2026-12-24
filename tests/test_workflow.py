@@ -1,3 +1,4 @@
+import copy
 import hashlib
 import sys
 import tempfile
@@ -118,6 +119,40 @@ class WorkflowTests(unittest.TestCase):
         tiltwise.atomic(self.path / "evidence.json", changed)
         with self.assertRaisesRegex(ValueError, "evidence changed"):
             tiltwise.status(self.path)
+
+    def test_rejected_handoffs_preserve_pending_job_and_state(self):
+        analyst = self.receipt(self.analysis())
+        rejected = []
+        unknown = copy.deepcopy(analyst)
+        unknown["output"]["focus_metrics"] = ["unknown.metric"]
+        rejected.append(unknown)
+        wrong_label = copy.deepcopy(analyst)
+        wrong_label["host"]["agent_label"] = "another-job"
+        rejected.append(wrong_label)
+        extra = copy.deepcopy(analyst)
+        extra["output"]["unrequested"] = "extra"
+        rejected.append(extra)
+        before = (self.path / "state.json").read_bytes()
+        for receipt in rejected:
+            with self.subTest(receipt=receipt), self.assertRaises(ValueError):
+                tiltwise.accept(self.path, receipt)
+            self.assertEqual((self.path / "state.json").read_bytes(), before)
+            self.assertFalse((self.path / "returns").exists())
+        tiltwise.accept(self.path, analyst)
+        writer = self.receipt(self.candidate())
+        before = (self.path / "state.json").read_bytes()
+        for alteration in ("duplicate", "value", "prose"):
+            receipt = copy.deepcopy(writer)
+            if alteration == "duplicate":
+                receipt["output"]["claims"][1] = receipt["output"]["claims"][0]
+            elif alteration == "value":
+                receipt["output"]["claims"][0]["value"] = "2.50"
+            else:
+                receipt["output"]["summary"] = "Unsupported 99 percent."
+            with self.subTest(alteration=alteration), self.assertRaises(ValueError):
+                tiltwise.accept(self.path, receipt)
+            self.assertEqual((self.path / "state.json").read_bytes(), before)
+            self.assertFalse((self.path / "candidates").exists())
 
     def test_repairs_invalidate_reviews_and_stop_at_budget(self):
         self.prepare_candidate()
