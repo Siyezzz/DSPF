@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "focus_metrics": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "summary",
+    "focus_metrics",
+    "limitations"
+  ],
+  "type": "object"
+}

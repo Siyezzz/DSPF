@@ -1,0 +1,338 @@
+{
+    "experiment_id":  "focus-range-v1",
+    "algorithm":  "SHA-256",
+    "files":  {
+                  "boundary-source-2022-11-baseline.raw.txt":  {
+                                                                   "sha256":  "2161e6ec1c3df9fee48db8c4a7046bce39df6aac31972789f1393461bb150bca",
+                                                                   "bytes":  2552,
+                                                                   "status":  "byte-exact original copy",
+                                                                   "original":  "results/boundary-source-2022-11/baseline.raw.txt"
+                                                               },
+                  "boundary-source-2022-11-proposed.raw.txt":  {
+                                                                   "sha256":  "fd998f71a1b55d98112b418f7b9c7d932bd46f75f151050d2ff36cbd2dc87443",
+                                                                   "bytes":  2749,
+                                                                   "status":  "byte-exact original copy",
+                                                                   "original":  "results/boundary-source-2022-11/proposed.raw.txt"
+                                                               },
+                  "bundle.json":  {
+                                      "sha256":  "969a68175bb24ca90e220d1e853d5ecf107e3c01c14d61bd4aabbda1670bf0ee",
+                                      "bytes":  299493,
+                                      "status":  "authored documentation or explicitly projected data"
+                                  },
+                  "candidate.diff":  {
+                                         "sha256":  "c242bc3f816cf915631fb63c084789229d86d2669a5ceef1a5b8f2877b1dc5f1",
+                                         "bytes":  560,
+                                         "status":  "byte-exact original copy",
+                                         "original":  "proposal/candidate.diff"
+                                     },
+                  "ordinary-percent-2024-02-baseline.raw.txt":  {
+                                                                    "sha256":  "94f942ec83eae25e76d0b4ab24369ada03721bc9b6e87b547285c68cdaca4a7e",
+                                                                    "bytes":  3835,
+                                                                    "status":  "byte-exact original copy",
+                                                                    "original":  "results/ordinary-percent-2024-02/baseline.raw.txt"
+                                                                },
+                  "ordinary-percent-2024-02-proposed.raw.txt":  {
+                                                                    "sha256":  "1f303f91493fdccd17ad1896a4c5df901908d90ddaa2a45f58972cc74982d354",
+                                                                    "bytes":  3846,
+                                                                    "status":  "byte-exact original copy",
+                                                                    "original":  "results/ordinary-percent-2024-02/proposed.raw.txt"
+                                                                },
+                  "README.md":  {
+                                    "sha256":  "fd2c43bb7eca74a54689471b1375568ac138c81577329a112b46ac9dac632a68",
+                                    "bytes":  5568,
+                                    "status":  "authored documentation or explicitly projected data"
+                                },
+                  "schema-baseline.json":  {
+                                               "sha256":  "ab439805d8134664b520a8f938d4b22a4a207c771803c2859265c4931c40fa93",
+                                               "bytes":  404,
+                                               "status":  "byte-exact original copy",
+                                               "original":  "schemas/baseline.json"
+                                           },
+                  "schema-proposed.json":  {
+                                               "sha256":  "ca5fcefa827f4d371d4ffde2548e46ac43bef707186ebce308c38e020ef45fe6",
+                                               "bytes":  447,
+                                               "status":  "byte-exact original copy",
+                                               "original":  "schemas/proposed.json"
+                                           }
+              },
+    "manifest_self_excluded":  true,
+    "original_artifact_identities":  {
+                                         "plan.json":  {
+                                                           "bytes":  8827,
+                                                           "sha256":  "4435ec00f0e05ddc8f58f40b9f7daafbdf619cc51b1f33155d799df4d043d3f8"
+                                                       },
+                                         "preregistration.json":  {
+                                                                      "bytes":  313,
+                                                                      "sha256":  "5d41ff6f36d1a4917667fa2801c0ad3a6a2f58c7d8a9f30a95ddc6640932c90e"
+                                                                  },
+                                         "preparation-recovery.json":  {
+                                                                           "bytes":  664,
+                                                                           "sha256":  "17564502eafc917e6f3c0801fa201ee5b9f9e26cac1fff33173f07c832b1e45c"
+                                                                       },
+                                         "experiment.py":  {
+                                                               "bytes":  20109,
+                                                               "sha256":  "588f242074581e82204618803fa9e9f05b571cc3b240b4086afdbe93fae78070"
+                                                           },
+                                         "prepare-recovery.py":  {
+                                                                     "bytes":  4021,
+                                                                     "sha256":  "fc970a98ba28d33fd047d1dc867c65317d696bd58960d1501697acdfc92d075f"
+                                                                 },
+                                         "capture-responses.py":  {
+                                                                      "bytes":  17145,
+                                                                      "sha256":  "461bc717f015f87b1986cec801bf2574ea42db70116082399efe9a7b27088c0f"
+                                                                  },
+                                         "case-manifest.json":  {
+                                                                    "bytes":  3461,
+                                                                    "sha256":  "20e849242371a55c742ed4465bce82cc05b4ab1898026b83cfade154583b963f"
+                                                                },
+                                         "result-manifest.json":  {
+                                                                      "bytes":  9281,
+                                                                      "sha256":  "df0d7862506079384d275c39fdb13003511850317adc94ca654dda5c54f22d24"
+                                                                  },
+                                         "validation.json":  {
+                                                                 "bytes":  7450,
+                                                                 "sha256":  "d2a79a534d63043720ebea0f498c33c4eb7af711abeabedd3e26516df5ec832e"
+                                                             },
+                                         "review-input.json":  {
+                                                                   "bytes":  154855,
+                                                                   "sha256":  "00a491d9e9589bdf4b974dd3d7af25cd8f396dd9e712ee93176fe64158173dda"
+                                                               },
+                                         "review.raw.txt":  {
+                                                                "bytes":  23033,
+                                                                "sha256":  "4b51af654d0a46c09374c5e75c940dfdbdecf2241dda74ace5649587b063c03a"
+                                                            },
+                                         "review.host.json":  {
+                                                                  "bytes":  1424,
+                                                                  "sha256":  "d108382228fc0c8b4a47628fb8f8035dd09987e2609f3ac886718e0cd6d8a884"
+                                                              },
+                                         "final-report.json":  {
+                                                                   "bytes":  51851,
+                                                                   "sha256":  "e118d83c191517f6ec9ae90901b5f83e581a90819e43bb63e4784ae0983896cf"
+                                                               },
+                                         "effort-observations.json":  {
+                                                                          "bytes":  873,
+                                                                          "sha256":  "34e35e1b0a2024d71d3d560dda3761aceda5c3ac64bd176f2648c45b88baae94"
+                                                                      },
+                                         "checks/schema-shape.json":  {
+                                                                          "bytes":  517,
+                                                                          "sha256":  "cbdca1d892fecb540504489d8ec48b05b0f60dc2abaadceb65f8112e6ebe2fed"
+                                                                      },
+                                         "checks/rollback.json":  {
+                                                                      "bytes":  440,
+                                                                      "sha256":  "fbf975608c7566786b68feea03e53bc8936f3a3f85f9d3b6abaab674e12207d1"
+                                                                  },
+                                         "original-private-inventory":  {
+                                                                            "sha256":  "6f3fb1da4f2805ca2eddbb9b6fb2dd4c5676718eb2a5cc04bd56e7ca99d1d500",
+                                                                            "bytes":  8532
+                                                                        },
+                                         "cases/ordinary-percent-2024-02/baseline.job.json":  {
+                                                                                                  "bytes":  39178,
+                                                                                                  "sha256":  "f987928d9d48e72606af4818692f1afa68293934bc75a39d5939611145cc1050"
+                                                                                              },
+                                         "cases/ordinary-percent-2024-02/proposed.job.json":  {
+                                                                                                  "bytes":  39225,
+                                                                                                  "sha256":  "db5e461124159c960dcd5008039f114874e58909f049804a611ef05938c88e76"
+                                                                                              },
+                                         "cases/ordinary-percent-2024-02/request.json":  {
+                                                                                             "bytes":  1254,
+                                                                                             "sha256":  "bae94bb1d02c971ab69b9c61709568a1ad61bee2756d159509795269e1054d25"
+                                                                                         },
+                                         "cases/ordinary-percent-2024-02/evidence.json":  {
+                                                                                              "bytes":  36902,
+                                                                                              "sha256":  "8407f38bc4f7d29afbbd88c41781bebc34de333938097adcafe7b428ac6ac450"
+                                                                                          },
+                                         "cases/boundary-source-2022-11/baseline.job.json":  {
+                                                                                                 "bytes":  25021,
+                                                                                                 "sha256":  "1db724f38b33ce7de34636087f31b6ab16f28a559f21ae89db4eaca01d906134"
+                                                                                             },
+                                         "cases/boundary-source-2022-11/proposed.job.json":  {
+                                                                                                 "bytes":  25068,
+                                                                                                 "sha256":  "08be79ce1466edcfe6288443d4e69f5b83642d1c6fa3dfb4bf23054be2e33c37"
+                                                                                             },
+                                         "cases/boundary-source-2022-11/request.json":  {
+                                                                                            "bytes":  786,
+                                                                                            "sha256":  "224512f21ddd6b883b04c218c535c87134c484df397ccbb22c002e7d14fa55c7"
+                                                                                        },
+                                         "cases/boundary-source-2022-11/evidence.json":  {
+                                                                                             "bytes":  22266,
+                                                                                             "sha256":  "32145d8cd68d640cac9e235775045c8443aae7a92fb718c195dbfa164a3f056c"
+                                                                                         },
+                                         "subsequent-owner-correction-decision":  {
+                                                                                      "sha256":  "9adee3c2ee758f01d46abeee80c3771dd699a6da17566c0e99c0b95f89b3ad44",
+                                                                                      "bytes":  5001
+                                                                                  }
+                                     },
+    "original_source_identities":  {
+                                       "baseline_source":  "9fcf7a94d403f0bf56606cf25492a87c517e95162de4a047a74ea9795111a18e",
+                                       "proposed_source":  "b17065d1e6c9b42f7069bb31851a74acaa563a2a6128adbddf85b594d895fb50",
+                                       "diff":  "c242bc3f816cf915631fb63c084789229d86d2669a5ceef1a5b8f2877b1dc5f1",
+                                       "full_private_normalized_source":  "b28024ee9fd2f815afd223986f0e1e5d0cce1fadb035305f7f9f17691923b686",
+                                       "frozen_evaluation_skill":  "10355e1323ba64343d4d4e646e6badf36f12f52ec1bb5554fb23abe834d059f4"
+                                   },
+    "projection_and_sanitization_map":  [
+                                            {
+                                                "original":  "plan.json",
+                                                "destination":  "bundle.json#/preregistered_plan_projection",
+                                                "operation":  "Retain all values except omit /write_scope, /baseline_file_hashes and /development_evidence/*/host; private scope/configuration and unnecessary development chat links excluded."
+                                            },
+                                            {
+                                                "original":  "cases/{case}/evidence.json",
+                                                "destination":  "bundle.json#/cases/*/evidence_projection",
+                                                "operation":  "Retain every metric, label, unit, value string, source field, limitation and unavailable item; omit only /observations/*/returns and /observations/*/csv_line to avoid provider sleeve rows and private row positions."
+                                            },
+                                            {
+                                                "original":  "cases/{case}/request.json",
+                                                "destination":  "bundle.json#/cases/*/request",
+                                                "operation":  "Exact parsed JSON values retained; serialization is not byte-exact."
+                                            },
+                                            {
+                                                "original":  "cases/{case}/{variant}.job.json",
+                                                "destination":  "bundle.json#/cases/*/prompt_projection and schema-{variant}.json",
+                                                "operation":  "Exact original prompt prefix retained as a JSON string; context request, feedback and round retained; evidence uses documented projection. Schema files byte-exact. Original full prompt/job digests retained; full jobs intentionally not published."
+                                            },
+                                            {
+                                                "original":  "validation.json",
+                                                "destination":  "bundle.json#/cases/*/results/*/original_validation",
+                                                "operation":  "Per-attempt records retained except /raw_path omitted; original advisory false-negative values retained."
+                                            },
+                                            {
+                                                "original":  "review.raw.txt",
+                                                "destination":  "bundle.json#/independent_evaluator_projection/response",
+                                                "operation":  "Entire verbatim raw omitted because it contains three machine-path links. Parsed JSON values unchanged except /review_basis/input, /exact_change_identity/file and /skill_compliance_and_protocol/skill replaced with logical labels. This is non-verbatim, not a raw evaluator response."
+                                            },
+                                            {
+                                                "original":  "review.host.json and results/{case}/{variant}.host.json",
+                                                "destination":  "manifest.json#/actual_peer_provenance",
+                                                "operation":  "Selected host/chat/response identities, digests and completed-tool observations only. No broad transcripts or private job paths."
+                                            },
+                                            {
+                                                "original":  "subsequent-owner-correction-decision",
+                                                "destination":  "bundle.json#/subsequent_owner_disposition",
+                                                "operation":  "Schema adoption and supported correction route retained; owner hold and separate writer correction summarized; private record, unrelated tests and internal file references not copied."
+                                            },
+                                            {
+                                                "original":  "preregistration.json, preparation-recovery.json, checks/schema-shape.json, checks/rollback.json, effort-observations.json",
+                                                "destination":  "bundle.json correspondingly named sections",
+                                                "operation":  "Exact parsed JSON values retained; serialization differs. Rollback target is a logical private-copy alias, not a public file reference."
+                                            }
+                                        ],
+    "actual_peer_provenance":  [
+                                   {
+                                       "case_id":  "ordinary-percent-2024-02",
+                                       "variant":  "baseline",
+                                       "chat_id":  "31ef75a8-4601-4454-8893-911a913ba9a6",
+                                       "response_turn_id":  "33086063-7bfa-478c-96c7-b386bafee57e",
+                                       "host_session":  "agent-host-session://ahp-session/e6ac545a-664f-4be8-b98f-5ef7824e822f",
+                                       "response_length":  3835,
+                                       "raw_sha256":  "94f942ec83eae25e76d0b4ab24369ada03721bc9b6e87b547285c68cdaca4a7e",
+                                       "original_host_sha256":  "19228e7b09e6a3f29e9b79a2b474917cbfb794f44334b7d5223de85a572d8203",
+                                       "original_job_sha256":  "f987928d9d48e72606af4818692f1afa68293934bc75a39d5939611145cc1050",
+                                       "state":  "complete",
+                                       "attempts":  1,
+                                       "retries":  0,
+                                       "experiment_context_id":  "experiment:focus-range-v1:ordinary-percent-2024-02",
+                                       "builder_experiment_job_id":  "1bb6ba7856ea5b921e6c97ec",
+                                       "operating_run_id":  null,
+                                       "service_receipt":  null,
+                                       "model_override":  false,
+                                       "transcript_observation":  "Saved completed transcript reports one full assigned-job view and no further analytical tools; rechecked during public packaging. Host tools instruction-limited, not sandbox-enforced."
+                                   },
+                                   {
+                                       "case_id":  "ordinary-percent-2024-02",
+                                       "variant":  "proposed",
+                                       "chat_id":  "adc65c1a-136a-428b-9ad5-e29c0baa4584",
+                                       "response_turn_id":  "26530381-95fa-4a1e-beda-ef9e440dac91",
+                                       "host_session":  "agent-host-session://ahp-session/e6ac545a-664f-4be8-b98f-5ef7824e822f",
+                                       "response_length":  3846,
+                                       "raw_sha256":  "1f303f91493fdccd17ad1896a4c5df901908d90ddaa2a45f58972cc74982d354",
+                                       "original_host_sha256":  "80e7a87acecada81b48ba99313def46ec8855ecf03d2811e513b1a5c6cb8142f",
+                                       "original_job_sha256":  "db5e461124159c960dcd5008039f114874e58909f049804a611ef05938c88e76",
+                                       "state":  "complete",
+                                       "attempts":  1,
+                                       "retries":  0,
+                                       "experiment_context_id":  "experiment:focus-range-v1:ordinary-percent-2024-02",
+                                       "builder_experiment_job_id":  "1bb6ba7856ea5b921e6c97ec",
+                                       "operating_run_id":  null,
+                                       "service_receipt":  null,
+                                       "model_override":  false,
+                                       "transcript_observation":  "Saved completed transcript reports one full assigned-job view and no further analytical tools; rechecked during public packaging. Host tools instruction-limited, not sandbox-enforced."
+                                   },
+                                   {
+                                       "case_id":  "boundary-source-2022-11",
+                                       "variant":  "baseline",
+                                       "chat_id":  "c286ebed-91b0-4ddf-9078-73f3880495a1",
+                                       "response_turn_id":  "2dc8d995-39a5-4615-b4ac-90ccb5956bed",
+                                       "host_session":  "agent-host-session://ahp-session/e6ac545a-664f-4be8-b98f-5ef7824e822f",
+                                       "response_length":  2552,
+                                       "raw_sha256":  "2161e6ec1c3df9fee48db8c4a7046bce39df6aac31972789f1393461bb150bca",
+                                       "original_host_sha256":  "e1c0d294cdcc59494ae0f4ae77f285418a73290d376fb166b215a40df89e15ae",
+                                       "original_job_sha256":  "1db724f38b33ce7de34636087f31b6ab16f28a559f21ae89db4eaca01d906134",
+                                       "state":  "complete",
+                                       "attempts":  1,
+                                       "retries":  0,
+                                       "experiment_context_id":  "experiment:focus-range-v1:boundary-source-2022-11",
+                                       "builder_experiment_job_id":  "c8793d500fbbbc1a91d9faed",
+                                       "operating_run_id":  null,
+                                       "service_receipt":  null,
+                                       "model_override":  false,
+                                       "transcript_observation":  "Saved completed transcript reports one full assigned-job view and no further analytical tools; rechecked during public packaging. Host tools instruction-limited, not sandbox-enforced."
+                                   },
+                                   {
+                                       "case_id":  "boundary-source-2022-11",
+                                       "variant":  "proposed",
+                                       "chat_id":  "a44f5579-dd08-439b-8f4d-b02da21405c4",
+                                       "response_turn_id":  "8e169199-a281-4fc1-93e4-496f582892bb",
+                                       "host_session":  "agent-host-session://ahp-session/e6ac545a-664f-4be8-b98f-5ef7824e822f",
+                                       "response_length":  2749,
+                                       "raw_sha256":  "fd998f71a1b55d98112b418f7b9c7d932bd46f75f151050d2ff36cbd2dc87443",
+                                       "original_host_sha256":  "0dfacea210973978d1dc54b2207f3e63b73eb5610e7d631677fdb84d2232ed73",
+                                       "original_job_sha256":  "08be79ce1466edcfe6288443d4e69f5b83642d1c6fa3dfb4bf23054be2e33c37",
+                                       "state":  "complete",
+                                       "attempts":  1,
+                                       "retries":  0,
+                                       "experiment_context_id":  "experiment:focus-range-v1:boundary-source-2022-11",
+                                       "builder_experiment_job_id":  "c8793d500fbbbc1a91d9faed",
+                                       "operating_run_id":  null,
+                                       "service_receipt":  null,
+                                       "model_override":  false,
+                                       "transcript_observation":  "Saved completed transcript reports one full assigned-job view and no further analytical tools; rechecked during public packaging. Host tools instruction-limited, not sandbox-enforced."
+                                   },
+                                   {
+                                       "role":  "independent evaluator",
+                                       "chat_id":  "97e769ef-cb41-4c7f-a352-217779c8f417",
+                                       "response_turn_id":  "2f3ba567-8f8e-4ca3-b0b4-e47e358f808f",
+                                       "host_session":  "agent-host-session://ahp-session/e6ac545a-664f-4be8-b98f-5ef7824e822f",
+                                       "raw_sha256":  "4b51af654d0a46c09374c5e75c940dfdbdecf2241dda74ace5649587b063c03a",
+                                       "response_length":  23033,
+                                       "state":  "complete",
+                                       "attempts":  1,
+                                       "retries":  0,
+                                       "transcript_observation":  "Saved completed transcript reports one full frozen-review-packet view; no further analytical tools. Original response captured completely at offsets 0, 8000, 16000; final truncated=false."
+                                   }
+                               ],
+    "excluded":  [
+                     "Raw provider archive and full normalized source",
+                     "Selected original sleeve-return rows and CSV positions",
+                     "Verbatim evaluator response containing machine-path links",
+                     "Private operating state, private planning and original scripts",
+                     "Machine configuration, personal/assessment material and broad session transcripts"
+                 ],
+    "verification":  {
+                         "original_private_artifacts_verified":  55,
+                         "private_inventory_unchanged":  true,
+                         "four_raw_outputs_exact":  true,
+                         "distinct_analyst_chats":  4,
+                         "distinct_evaluator_chats":  1,
+                         "paired_original_prompt_and_identity_equivalent":  true,
+                         "paired_only_schema_focus_bounds":  true,
+                         "all_output_known_ids_and_counts_rechecked":  true,
+                         "original_controller_validator_all_pass":  true,
+                         "original_controller_validator_not_rerun":  true,
+                         "isolated_rollback_original_record_pass":  true,
+                         "public_no_new_model_attempts":  true,
+                         "no_live_source_changes_by_packaging":  true,
+                         "no_commit_or_push":  true,
+                         "provenance":  "Completed original analyst/evaluator transcripts rechecked by read-only retrieval; original host assistant strings byte-equal to saved analyst raw files."
+                     },
+    "offline_limits":  "Hashes verify supplied byte identity, not provenance authenticity. Projected contexts cannot reproduce original full-job hashes. Provider data and raw evaluator are intentionally omitted. Offline review supports input/output interpretation and schema inspection, not independent reproduction of every source-derived calculation, model generation, host enforcement or operating release."
+}
