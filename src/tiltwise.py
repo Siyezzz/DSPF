@@ -53,13 +53,19 @@ def atomic(path: Path, value: object) -> None:
 
 
 def operating_version() -> dict[str, str]:
-    files = ["company.json", "src/analytics.py", "src/style_snapshot.py", "src/tiltwise.py", "src/qt_runtime.py", ".github/extensions/tiltwise/extension.mjs"]
+    if (ROOT / ".tiltwise" / "install.pending.json").exists():
+        raise ValueError("QT package installation was interrupted; verify rollback before continuing")
+    return version_at(ROOT)
+
+
+def version_at(root: Path) -> dict[str, str]:
+    files = ["company.json", "src/analytics.py", "src/style_snapshot.py", "src/tiltwise.py", "src/qt_runtime.py", "src/qt_evolution.py", ".github/extensions/tiltwise/extension.mjs"]
     files += [f".github/agents/tiltwise-{role}.agent.md" for role in (*ROLES, "operations", "improvement-evaluator")]
     files += [f".github/skills/{name}/SKILL.md" for name in SKILLS]
-    policy = load(ROOT / "company.json")["release_policy"]
+    policy = load(root / "company.json")["release_policy"]
     if policy["clean_rounds"] != 2 or policy["maximum_candidate_versions"] != MAX_CANDIDATES or policy["independent_reviewers"] != list(ROLES[2:]):
         raise ValueError("company release policy does not match controller gates")
-    return {name: hashlib.sha256((ROOT / name).read_text(encoding="utf-8").encode("utf-8")).hexdigest() for name in files}
+    return {name: hashlib.sha256((root / name).read_text(encoding="utf-8").encode("utf-8")).hexdigest() for name in files}
 
 
 def run_path(value: str | Path) -> Path:
@@ -122,6 +128,8 @@ def save_state(path: Path, state: dict[str, Any], event: str, detail: object) ->
 
 
 def intake(request_file: Path, qt_policy: dict[str, int] | None = None, parent: Path | None = None) -> dict[str, Any]:
+    if (ROOT / ".tiltwise" / "install.pending.json").exists():
+        raise ValueError("QT package installation was interrupted; verify rollback before intake")
     request = load(request_file)
     if not isinstance(request, dict):
         raise ValueError("request must be a JSON object")
@@ -143,7 +151,7 @@ def intake(request_file: Path, qt_policy: dict[str, int] | None = None, parent: 
         previous = status(parent)
         if previous["status"] != "released":
             raise ValueError("QT update parent must be a verified released case")
-        if previous["request_sha256"] == digest(request) and load(parent / "evidence.json") == evidence and previous["operating_version"] == version:
+        if previous["request_sha256"] == digest(request) and load(parent / "evidence.json") == evidence and previous["operating_version"] == version and previous.get("qt", {}).get("policy") == qt_policy:
             return {"run_dir": str(parent), "run_id": previous["run_id"], "state": "released", "deduplicated": True}
         identity_input["parent_run_id"] = previous["run_id"]
     identity = digest(identity_input)[:24]

@@ -41,6 +41,12 @@ The first QT implementation increment adds opt-in `qt-start`, revision-bound `qt
 
 The integrated suite passed all forty-six tests in 20.341 seconds; repository verification checked twelve Python files and three checks with no failures. Default limits are ten minutes per attempt, one hour total elapsed time and three attempts per pending job. Pauses and downtime count toward the elapsed limit; Python enforces it at transitions. The native adapter and evolution flow remain separate implementation increments. A fresh extension inspection still reports launch-provider rejection before Node; no native plugin execution is claimed here.
 
+## QT evolution increment
+
+The evolution controller preregisters explicit research signals, three separate case splits, matched conditions, acceptance criteria and complete frozen baseline/candidate packages. It executes each selected package's prompt builder and output validator, retains failed and conflicting returns, requires a distinct independent evaluator, and gates exact-package adoption or reasoned retention. Interrupted installation blocks new work; verified rollback restores the baseline and permits its unfinished cases to recover. Linked updates now also treat a changed attempt policy as a new case.
+
+Four evolution tests passed in 34.218 seconds and the complete fifty-test suite passed in 55.366 seconds. Repository verification checked fourteen Python files and three checks without failures. The evolution tests use explicitly constructed returns to verify gates, version behavior, retention and rollback; they establish no improvement in model behavior. Both unchanged historical exports were freshly reverified: each reproduced 144 metrics, six returns and four reviews; all nine files in each export retained their prior SHA-256 hashes. Native command integration and a fresh real-host comparison remain pending.
+
 ## Complete operating-version binding
 
 The [reference comparison](lecture-application-audit.md#reference-repository-review-24-december) identified a concrete gap against the immutable-package contract. `analytics.py` imports the shared CSV/parser definitions from `style_snapshot.py`, and the native adapter reads agent profiles, but neither the parser nor the six role profiles entered the existing operating identity. A pre-fix regression changed each of those seven files separately; all seven subcases failed because an old pending job was still eligible.

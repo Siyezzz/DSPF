@@ -13,9 +13,10 @@ The ambition is a repeatable research service, combining deterministic analytics
 | Capability | Delivery contract | Evidence status |
 | --- | --- | --- |
 | Monthly style comparison | Six size/book-to-market series; high-minus-low spreads and their monthly changes | Existing standard-library calculator; historical verification is retained |
-| Broader portfolio diagnostics | One-, three- and twelve-month returns, supplied six-sleeve exposures, benchmark differences, historical risk and declared scenarios | 42 local tests passed; the earlier extracted checkout passed its then-current 38 tests; independent real-source numerical checks and both released exports passed |
+| Broader portfolio diagnostics | One-, three- and twelve-month returns, supplied six-sleeve exposures, benchmark differences, historical risk and declared scenarios | 50 local tests passed; the earlier extracted checkout passed its then-current 38 tests; independent real-source numerical checks and both released exports passed |
 | Reviewed research | Analyst, writer, evidence critic and controls critic, with two clean review rounds | Two corrected monthly cases released after owner inspection; defective originals and their missed-review failure remain preserved |
 | Recurring operations | Durable cases, bounded revisions, recovery, exact-candidate release and portable history | Actual pause/resume and interrupted-output repairs; fault/rejection/budget regressions; extracted full-history archive verified |
+| QT controller and evolution | Persisted attempts, deadlines, cancellation, linked updates, preregistered comparisons and verified package rollback | Constructed controller tests cover adoption, retention, interrupted installation and old/new run version binding; no model-improvement claim |
 | Host integration | Six role definitions, five reusable skills and a Copilot SDK workflow extension | Genuine execution uses separate host peers; native extension launch remains blocked before Node starts |
 
 The [verification register](docs/verification.md) records commands, artifact identities and limits. These results establish a prototype research workflow, not live investment performance or general reliability.

@@ -119,6 +119,8 @@ class QTRuntimeTests(unittest.TestCase):
         self.assertEqual(verify_delivery.verify(export)["accepted_agent_returns"], 6)
         duplicate = tiltwise.intake(self.root / "request.json", self.policy, self.path)
         self.assertEqual(duplicate["run_id"], self.path.name)
+        policy_update = tiltwise.intake(self.root / "request.json", self.policy | {"maximum_task_attempts": 3}, self.path)
+        self.assertNotEqual(policy_update["run_id"], self.path.name)
         changed = copy.deepcopy(self.request)
         changed["month"] = "2020-01"
         tiltwise.atomic(self.root / "update.json", changed)
