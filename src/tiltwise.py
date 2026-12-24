@@ -52,7 +52,8 @@ def atomic(path: Path, value: object) -> None:
 
 
 def operating_version() -> dict[str, str]:
-    files = ["company.json", "src/analytics.py", "src/tiltwise.py", ".github/extensions/tiltwise/extension.mjs"]
+    files = ["company.json", "src/analytics.py", "src/style_snapshot.py", "src/tiltwise.py", ".github/extensions/tiltwise/extension.mjs"]
+    files += [f".github/agents/tiltwise-{role}.agent.md" for role in (*ROLES, "operations", "improvement-evaluator")]
     files += [f".github/skills/{name}/SKILL.md" for name in SKILLS]
     policy = load(ROOT / "company.json")["release_policy"]
     if policy["clean_rounds"] != 2 or policy["maximum_candidate_versions"] != MAX_CANDIDATES or policy["independent_reviewers"] != list(ROLES[2:]):

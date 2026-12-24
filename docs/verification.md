@@ -2,7 +2,7 @@
 
 Updated 2026-12-24. A result applies only to the files, inputs, versions, and environment that were checked. A specification, source file, mock return, or historical report is not a fresh model-backed execution.
 
-Current acceptance: both corrected September/October candidates were substantively inspected and released by the delegated manager on 24 December. Each complete private export reproduced 144 metrics, six accepted returns and four clean reviews. Both responsive reports passed bounded desktop/mobile layout checks. After adding deterministic writer coverage, all 41 local tests and repository checks passed, and both complete historical exports still verified without byte changes. The earlier full-history extraction passed its then-current 38 tests; no new archive extraction is claimed for this change. [Selected reports](evidence/released/README.md) and [execution provenance](evidence/corrected-research.md) describe scope and exclusions; both defective originals remain held.
+Current acceptance: both corrected September/October candidates were substantively inspected and released by the delegated manager on 24 December. Each complete private export reproduced 144 metrics, six accepted returns and four clean reviews. Both responsive reports passed bounded desktop/mobile layout checks. After adding complete operating-version binding, all 42 local tests and repository checks passed, and both complete historical exports still verified without byte changes. The earlier full-history extraction passed its then-current 38 tests; no new archive extraction is claimed for this change. [Selected reports](evidence/released/README.md) and [execution provenance](evidence/corrected-research.md) describe scope and exclusions; both defective originals remain held.
 
 The predecessor calculator's dated acceptance record is preserved in the [legacy record](legacy-foundation-2026-12-21.md). Its current regression tests are included in the fresh integrated run; the earlier independent historical arithmetic has not been rerun.
 
@@ -10,7 +10,7 @@ The predecessor calculator's dated acceptance record is preserved in the [legacy
 
 | Check | Actual result | Scope or remaining limitation |
 | --- | --- | --- |
-| Integrated regression suite | All 41 tests passed in 29.149 seconds from the working checkout after the writer coverage change | Python 3.14.3 on Windows; includes legacy, acquisition, analytics, workflow and packaging checks; earlier extracted checkout passed its 38 tests in 28.602 seconds |
+| Integrated regression suite | All 42 tests passed in 19.535 seconds from the working checkout after complete operating-version binding | Python 3.14.3 on Windows; includes legacy, acquisition, analytics, workflow and packaging checks; earlier extracted checkout passed its 38 tests in 28.602 seconds |
 | Prior local acceptance | All then-current 38 tests passed in 27.492 seconds; README offline calculator/help commands and repository verifier passed | Python 3.14.3, Node 24.15.0, Git 2.54.0.windows.1 on Windows; deterministic checks do not rerun model judgments |
 | Final documentation and selected evidence | 25 Markdown files, 102 relative links, 20 language-labelled fences and 19 PowerShell samples checked; no failures | Nine experiment manifest entries and both report/candidate/review/rendition bindings verified; command parsing is separate from execution |
 | Editor diagnostics | Changed controller and workflow test pass syntax checks; controller has no Pylance error/warning | Test imports retain two `reportMissingImports` editor warnings because runtime `sys.path` injection is not resolved statically; the actual complete test run imports and passes |
@@ -20,6 +20,7 @@ The predecessor calculator's dated acceptance record is preserved in the [legacy
 | Declared units and scenarios | Percent/decimal/source regression included; mode-specific limitations corrected | Declared percent/decimal permits supplied calculations under that assumption and adequate history; source mode blocks unit-dependent metrics; preserve coverage/scenario caveats |
 | Controller gates and bounded repair | Rejection, exact-repeat idempotence, stale/conflicting returns, review invalidation and revision-cap regressions passed | Unit-test role returns are constructed fixtures, not genuine specialist execution |
 | Required writer coverage | Four focused writer tests passed in 1.688 seconds; omission rejection preserves state and pending work, and both historical exports still pass | Available requested horizons/scenarios and both allocations' risk metrics are mandatory; unavailable and optional metrics remain distinct; interpretation still needs review |
+| Complete operating-version binding | Two focused version tests passed in 1.362 seconds; all six profiles and the shared parser are bound, along with the existing code, policy, adapter and skills | Seven pre-fix dependency mutations incorrectly allowed continuation; regression now checks blocking, unchanged state, new intake identity and exact-file restoration; host-loaded instructions are not attested |
 | Independent research review | Twelve corrected-role contexts reconciled; four clean fresh reviews per replacement | Eight original critic passes missed a substantive error; owner inspection remained necessary |
 | Native host adapter | Launch blocked before Node starts | Syntax and historical bounded bootstrap/import checks do not establish native model execution |
 | Manual host execution and skills | Two actual corrected analyst/writer/critic flows completed and were released | Saved-job reads observed; tools available and limits instructional, not a sandbox |
@@ -33,6 +34,20 @@ The predecessor calculator's dated acceptance record is preserved in the [legacy
 | Other Python versions and operating systems | A default-interpreter attempt stopped on Python 3.11 at the controller's existing `Generator[None]` annotation; successful checks explicitly selected Python 3.14 | No compatibility claim for other runtimes or operating systems |
 
 Record actual commands, versions, artifact identities and failures. Deterministic regressions, prepared returns, saved historical execution and fresh model work establish different facts.
+
+## Complete operating-version binding
+
+The [reference comparison](lecture-application-audit.md#reference-repository-review-24-december) identified a concrete gap against the immutable-package contract. `analytics.py` imports the shared CSV/parser definitions from `style_snapshot.py`, and the native adapter reads agent profiles, but neither the parser nor the six role profiles entered the existing operating identity. A pre-fix regression changed each of those seven files separately; all seven subcases failed because an old pending job was still eligible.
+
+The fix adds those dependencies to the existing normalized-text hash map, bringing its total to sixteen files. It introduces no new persistence format, migrations, financial formulas or role authority. For each changed dependency, the regression now checks an explicit version-mismatch rejection, unchanged durable state and a distinct fresh intake binding the changed file. Restoring the original bytes permits the original pending job to continue. The separate checkout-line-ending test includes the new files.
+
+```powershell
+py -3.14 -m unittest discover -s tests -p test_workflow.py -k operating_version -v
+py -3.14 -m unittest discover -s tests -v
+py -3.14 .\src\verify_repository.py
+```
+
+Both focused tests passed in 1.362 seconds; the complete suite passed all forty-two tests in 19.535 seconds. The repository verifier checked ten Python files and three checks without failures. Four related Markdown files passed sixty-one relative-link and thirteen language-labelled-fence checks; nine reference links resolved against the inspected source revision. Both complete historical private exports passed again: each reproduced 144 metrics, six accepted returns and four clean reviews. Every exported file hash was unchanged before and after verification. Released records retain their original versions; the stronger guard applies to new intake and active-work eligibility, not retroactive approvals. This is deterministic correctness evidence, not fresh model execution, a measured effectiveness improvement or proof of the native host's loaded version.
 
 ## Main publication convention, 24 December
 

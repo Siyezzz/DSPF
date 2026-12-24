@@ -427,10 +427,57 @@ class PackagingTests(unittest.TestCase):
 
 
 class VersionPortabilityTests(unittest.TestCase):
+    def test_operating_version_binds_agent_profiles_and_source_parser(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            dependencies = ["src/style_snapshot.py"]
+            dependencies += [
+                f".github/agents/tiltwise-{role}.agent.md"
+                for role in (*tiltwise.ROLES, "operations", "improvement-evaluator")
+            ]
+            files = ["company.json", "src/analytics.py", "src/tiltwise.py", ".github/extensions/tiltwise/extension.mjs"]
+            files += [f".github/skills/{name}/SKILL.md" for name in tiltwise.SKILLS]
+            for name in files + dependencies:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((tiltwise.ROOT / name).read_bytes())
+            source = tiltwise.ROOT / "tests" / "fixtures" / "portfolios.csv"
+            (root / "input.csv").write_bytes(source.read_bytes())
+            with source.open(encoding="utf-8", newline="") as stream:
+                columns = next(csv.reader(stream))[1:]
+            request = {
+                "source": "input.csv", "month": "2020-02", "units": "percent",
+                "source_label": "Synthetic version fixture", "source_url": "https://example.invalid/synthetic",
+                "retrieved_at": "2020-03-01", "horizons": [1, 3, 12], "scenarios": [],
+                "portfolio": dict(zip(columns, ("1", "0", "0", "0", "0", "0"))),
+                "benchmark": dict(zip(columns, ("0", "1", "0", "0", "0", "0"))),
+            }
+            tiltwise.atomic(root / "request.json", request)
+            with patch.object(tiltwise, "ROOT", root), patch.object(tiltwise, "RUNS", root / ".tiltwise" / "runs"):
+                original = tiltwise.intake(root / "request.json")
+                run = Path(original["run_dir"])
+                pending = tiltwise.next_job(run)["job"]
+                before = (run / "state.json").read_bytes()
+                for name in dependencies:
+                    path = root / name
+                    content = path.read_bytes()
+                    path.write_bytes(content + b"\n")
+                    with self.subTest(dependency=name):
+                        with self.assertRaisesRegex(ValueError, "operating code, policy or skills changed"):
+                            tiltwise.next_job(run)
+                        self.assertEqual((run / "state.json").read_bytes(), before)
+                        replacement = tiltwise.intake(root / "request.json")
+                        self.assertNotEqual(replacement["run_id"], original["run_id"])
+                        replacement_state = tiltwise.status(Path(replacement["run_dir"]))
+                        self.assertIn(name, replacement_state["operating_version"])
+                    path.write_bytes(content)
+                self.assertEqual(tiltwise.next_job(run)["job"], pending)
+
     def test_operating_version_survives_checkout_line_endings(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            files = ["src/analytics.py", "src/tiltwise.py", ".github/extensions/tiltwise/extension.mjs"]
+            files = ["src/analytics.py", "src/style_snapshot.py", "src/tiltwise.py", ".github/extensions/tiltwise/extension.mjs"]
+            files += [f".github/agents/tiltwise-{role}.agent.md" for role in (*tiltwise.ROLES, "operations", "improvement-evaluator")]
             files += [f".github/skills/{name}/SKILL.md" for name in tiltwise.SKILLS]
             for name in files:
                 path = root / name
