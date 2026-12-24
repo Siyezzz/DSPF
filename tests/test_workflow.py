@@ -3,6 +3,7 @@ import hashlib
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -272,6 +273,70 @@ class WorkflowTests(unittest.TestCase):
         with patch.object(verify_delivery, "analyze", return_value=self.evidence | {"month": "changed"}):
             with self.assertRaisesRegex(ValueError, "recomputed financial evidence"):
                 verify_delivery.verify(destination)
+
+
+class PackagingTests(unittest.TestCase):
+    def test_package_preserves_development_history_without_host_checkpoints(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            repository = root / "repository"
+            repository.mkdir()
+            tiltwise.git("init", "--initial-branch=final-project", root=repository)
+            tiltwise.git("config", "core.autocrlf", "false", root=repository)
+            tiltwise.git("config", "tiltwise.operator-note", "local-only", root=repository)
+            (repository / "README.md").write_bytes(b"Reviewable evidence\r\n")
+            tiltwise.git("add", "README.md", root=repository)
+            tiltwise.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "--no-gpg-sign", "-m", "first", root=repository)
+            first = tiltwise.git("rev-parse", "HEAD", root=repository)
+            tiltwise.git("branch", "earlier", root=repository)
+            tiltwise.git("tag", "reviewed", root=repository)
+            tiltwise.git("update-ref", "refs/remotes/origin/earlier", first, root=repository)
+            tiltwise.git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/earlier", root=repository)
+            (repository / "README.md").write_bytes(b"Updated evidence\r\n")
+            tiltwise.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "--no-gpg-sign", "-a", "-m", "second", root=repository)
+            (repository / "checkpoint.private").write_text("Local session material", encoding="utf-8")
+            tiltwise.git("add", "checkpoint.private", root=repository)
+            tree = tiltwise.git("write-tree", root=repository)
+            checkpoint = tiltwise.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit-tree", tree, "-m", "host checkpoint", root=repository)
+            tiltwise.git("update-ref", "refs/agents/test/checkpoint", checkpoint, root=repository)
+            tiltwise.git("read-tree", "HEAD", root=repository)
+            (repository / "checkpoint.private").unlink()
+            expected = tiltwise.git("rev-list", "--objects", "--branches", "--tags", "--remotes", root=repository)
+            output = root / "review.zip"
+            tiltwise.package(output, None, repository)
+            with zipfile.ZipFile(output) as archive:
+                self.assertNotIn("Tiltwise/.git/refs/agents/test/checkpoint", archive.namelist())
+                self.assertFalse(any(name.startswith("Tiltwise/.git/logs/") for name in archive.namelist()))
+                self.assertEqual(archive.read("Tiltwise/README.md"), b"Updated evidence\r\n")
+                self.assertNotIn(b"local-only", archive.read("Tiltwise/.git/config"))
+                archive.extractall(root / "extracted")
+            extracted = root / "extracted" / "Tiltwise"
+            self.assertEqual(tiltwise.git("rev-list", "--objects", "--branches", "--tags", "--remotes", root=extracted), expected)
+            self.assertEqual(tiltwise.git("symbolic-ref", "refs/remotes/origin/HEAD", root=extracted), "refs/remotes/origin/earlier")
+            self.assertEqual(tiltwise.git("rev-list", "--count", "HEAD", root=extracted), "2")
+            self.assertEqual(tiltwise.git("rev-parse", "--is-shallow-repository", root=extracted), "false")
+            tiltwise.git("fsck", "--full", root=extracted)
+            with self.assertRaises(ValueError):
+                tiltwise.git("cat-file", "-e", checkpoint, root=extracted)
+            self.assertEqual(tiltwise.git("rev-parse", "refs/agents/test/checkpoint", root=repository), checkpoint)
+            original_head = tiltwise.git("rev-parse", "HEAD", root=repository)
+            identity = root / "identity.json"
+            tiltwise.atomic(identity, {"name": "Packaging Test", "student_id": "TEST"})
+            private_output = root / "TEST-aic.zip"
+            result = tiltwise.package(private_output, identity, repository)
+            self.assertEqual(result["public_head"], original_head)
+            self.assertTrue(result["identity_included"])
+            self.assertEqual(tiltwise.git("rev-parse", "HEAD", root=repository), original_head)
+            with zipfile.ZipFile(private_output) as archive:
+                self.assertTrue(archive.read("Tiltwise/README.md").startswith(b"Submitted by: Packaging Test | Student ID: TEST\n"))
+                archive.extractall(root / "private-extracted")
+            private_repository = root / "private-extracted" / "Tiltwise"
+            self.assertEqual(tiltwise.git("rev-list", "--count", "HEAD", root=private_repository), "3")
+            self.assertEqual(tiltwise.git("rev-parse", "HEAD^", root=private_repository), original_head)
+            self.assertEqual(tiltwise.git("rev-parse", "refs/remotes/origin/earlier", root=private_repository), first)
+            self.assertEqual(tiltwise.git("symbolic-ref", "refs/remotes/origin/HEAD", root=private_repository), "refs/remotes/origin/earlier")
+            with self.assertRaises(ValueError):
+                tiltwise.git("cat-file", "-e", checkpoint, root=private_repository)
 
 
 class VersionPortabilityTests(unittest.TestCase):

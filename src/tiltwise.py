@@ -465,12 +465,19 @@ def package(output: Path, identity_file: Path | None, repository: Path = ROOT, c
             raise ValueError("student_id must be a confirmed alphanumeric identifier")
         if output.name != f'{identity["student_id"]}-aic.zip':
             raise ValueError("identity archive filename must match the confirmed student ID")
-        public_head = git("rev-parse", "HEAD")
+        public_head = git("rev-parse", "HEAD", root=repository)
         with tempfile.TemporaryDirectory(prefix="tiltwise-package-") as temporary_folder:
             private = Path(temporary_folder) / "Tiltwise"
-            result = subprocess.run(["git", "clone", "--local", "--no-hardlinks", str(ROOT), str(private)], text=True, capture_output=True, check=False)
+            result = subprocess.run(["git", "clone", "--local", "--no-hardlinks", str(repository), str(private)], text=True, capture_output=True, check=False)
             if result.returncode:
                 raise ValueError(result.stderr.strip() or "private packaging clone failed")
+            for reference in git("for-each-ref", "--format=%(refname)", "refs/remotes", root=private).splitlines():
+                git("update-ref", "--no-deref", "-d", reference, root=private)
+            git("fetch", "--update-head-ok", "--no-tags", "--no-write-fetch-head", "--no-recurse-submodules", str(repository), "+refs/heads/*:refs/heads/*", "+refs/tags/*:refs/tags/*", "+refs/remotes/*:refs/remotes/*", root=private)
+            for line in git("for-each-ref", "--format=%(refname)%09%(symref)", "refs/remotes", root=repository).splitlines():
+                reference, _, target = line.partition("\t")
+                if target:
+                    git("symbolic-ref", reference, target, root=private)
             prefix = f'Submitted by: {identity["name"]} | Student ID: {identity["student_id"]}\n\n'
             readme = private / "README.md"
             readme.write_text(prefix + readme.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
@@ -483,18 +490,33 @@ def package(output: Path, identity_file: Path | None, repository: Path = ROOT, c
     forbidden = re.compile(r"(^|/)(\.env(?:\..*)?|config\.toml|mcp\.json|submission-identity\.json)$|\.(?:pem|key)$", re.I)
     if any(forbidden.search(name) for name in names):
         raise ValueError("private configuration is tracked; remove it before packaging")
-    git_files = [item for item in (repository / ".git").rglob("*") if item.is_file() and "hooks" not in item.relative_to(repository / ".git").parts and item.name not in ("config", "FETCH_HEAD", "COMMIT_EDITMSG") and not item.name.endswith(".lock")]
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(".pending")
     try:
-        with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED) as archive:
-            for name in names:
-                content = (repository / name).read_bytes()
-                archive.writestr("Tiltwise/" + name, content)
-            for item in git_files:
-                archive.write(item, "Tiltwise/" + item.relative_to(repository).as_posix())
-            archive.writestr("Tiltwise/.git/config", "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tlogallrefupdates = true\n")
-            archive.writestr("Tiltwise/PACKAGE.json", encoded({"head": git("rev-parse", "HEAD", root=repository), "created_at": stamp(), "identity_included": confirmed_identity is not None, "purpose": "Private committed submission" if confirmed_identity else "Company review archive; confirmed identity is still required for submission"}))
+        with tempfile.TemporaryDirectory(prefix="tiltwise-history-") as temporary_folder:
+            history = Path(temporary_folder) / "history.git"
+            git("init", "--bare", str(history), root=repository)
+            git_dir = ("--git-dir", str(history))
+            git(*git_dir, "fetch", "--no-tags", "--no-write-fetch-head", "--no-recurse-submodules", str(repository), "+refs/heads/*:refs/heads/*", "+refs/tags/*:refs/tags/*", "+refs/remotes/*:refs/remotes/*", "+HEAD:refs/tiltwise/package-head", root=repository)
+            head = git("rev-parse", "--symbolic-full-name", "HEAD", root=repository)
+            if head == "HEAD":
+                git(*git_dir, "update-ref", "--no-deref", "HEAD", git("rev-parse", "HEAD", root=repository), root=repository)
+            else:
+                git(*git_dir, "symbolic-ref", "HEAD", head, root=repository)
+            for line in git("for-each-ref", "--format=%(refname)%09%(symref)", "refs/heads", "refs/tags", "refs/remotes", root=repository).splitlines():
+                reference, _, target = line.partition("\t")
+                if target:
+                    git(*git_dir, "symbolic-ref", reference, target, root=repository)
+            git(*git_dir, "update-ref", "-d", "refs/tiltwise/package-head", root=repository)
+            git(*git_dir, "read-tree", "HEAD", root=repository)
+            git_files = [item for item in history.rglob("*") if item.is_file() and item.relative_to(history).parts[0] in ("objects", "refs", "HEAD", "index", "packed-refs")]
+            with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED) as archive:
+                for name in names:
+                    archive.writestr("Tiltwise/" + name, (repository / name).read_bytes())
+                for item in git_files:
+                    archive.write(item, "Tiltwise/.git/" + item.relative_to(history).as_posix())
+                archive.writestr("Tiltwise/.git/config", "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tlogallrefupdates = true\n")
+                archive.writestr("Tiltwise/PACKAGE.json", encoded({"head": git("rev-parse", "HEAD", root=repository), "created_at": stamp(), "identity_included": confirmed_identity is not None, "history_scope": "Complete HEAD, branch, tag and remote-tracking ancestry; host checkpoints and local logs excluded", "purpose": "Private committed submission" if confirmed_identity else "Company review archive; confirmed identity is still required for submission"}))
         with zipfile.ZipFile(temporary) as archive:
             damaged = archive.testzip()
             if damaged:
