@@ -1,0 +1,10 @@
+{
+  "candidate_sha256": "0d8d6dee1b23b26919338a0203605c06bcedc555cab2e9769c8d7b2e7e8703d3",
+  "evidence_sha256": "5cb5d0d5424aa06ede1b091c022a77086131e594ff790dbbb0fe926c58dd50e2",
+  "financial_or_candidate_changes": false,
+  "original_brief_sha256": "9f96bb676d1dd07ecd71388e87a93bc3205e40cb7fe480cb35ae8076f3776018",
+  "purpose": "Responsive reading rendition; original release bytes remain in brief.html",
+  "reading_sha256": "e5d465914933499ee4fe82b62f2bac7b00201f3db7fcc49c16d941aef0de2736",
+  "renderer_sha256": "4cf1ef63bdfd501886efabeac77de9c77453ff8009e27b2a9d5a617520b20678",
+  "run_id": "9799fe77174660715c3b739c"
+}

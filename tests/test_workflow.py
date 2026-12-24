@@ -197,6 +197,21 @@ class WorkflowTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "requires concrete"):
             tiltwise.validate_output("controls-critic", {"verdict": "revise", "findings": []}, self.evidence)
 
+    def test_html_escapes_untrusted_prose_without_changing_exact_values(self):
+        self.prepare_candidate()
+        state = tiltwise.load(self.path / "state.json")
+        candidate = tiltwise.load(self.path / state["candidate_file"])
+        candidate["title"] = '<script>alert("untrusted")</script>'
+        tiltwise.atomic(self.path / state["candidate_file"], candidate)
+        state["candidate_sha256"] = tiltwise.digest(candidate)
+        before = (self.path / state["candidate_file"]).read_bytes()
+        _, page = tiltwise.render(self.path, state)
+        self.assertIn("&lt;script&gt;", page)
+        self.assertNotIn("<script>", page)
+        for metric in self.evidence["metrics"].values():
+            self.assertIn(metric["value"], page)
+        self.assertEqual((self.path / state["candidate_file"]).read_bytes(), before)
+
     def test_changed_accepted_analysis_cannot_feed_the_writer(self):
         tiltwise.accept(self.path, self.receipt(self.analysis()))
         tiltwise.atomic(self.path / "analysis.json", self.analysis() | {"summary": "Altered after acceptance."})
