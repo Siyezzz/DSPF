@@ -2,7 +2,7 @@
 
 Updated 2026-12-24. A result applies only to the files, inputs, versions, and environment that were checked. A specification, source file, mock return, or historical report is not a fresh model-backed execution.
 
-Current acceptance: both corrected September/October candidates were substantively inspected and released by the delegated manager on 24 December. Each complete private export reproduced 144 metrics, six accepted returns and four clean reviews. Both responsive reports passed bounded desktop/mobile layout checks. An actual full-history extraction passed all 38 tests and the repository checks. [Selected reports](evidence/released/README.md) and [execution provenance](evidence/corrected-research.md) describe scope and exclusions; both defective originals remain held.
+Current acceptance: both corrected September/October candidates were substantively inspected and released by the delegated manager on 24 December. Each complete private export reproduced 144 metrics, six accepted returns and four clean reviews. Both responsive reports passed bounded desktop/mobile layout checks. After adding deterministic writer coverage, all 41 local tests and repository checks passed, and both complete historical exports still verified without byte changes. The earlier full-history extraction passed its then-current 38 tests; no new archive extraction is claimed for this change. [Selected reports](evidence/released/README.md) and [execution provenance](evidence/corrected-research.md) describe scope and exclusions; both defective originals remain held.
 
 The predecessor calculator's dated acceptance record is preserved in the [legacy record](legacy-foundation-2026-12-21.md). Its current regression tests are included in the fresh integrated run; the earlier independent historical arithmetic has not been rerun.
 
@@ -10,8 +10,8 @@ The predecessor calculator's dated acceptance record is preserved in the [legacy
 
 | Check | Actual result | Scope or remaining limitation |
 | --- | --- | --- |
-| Integrated regression suite | 38 tests passed in 28.602 seconds from the actual extracted checkout | Python 3.14.3 on Windows; includes legacy, acquisition, analytics, workflow and packaging checks |
-| Final local acceptance | All 38 tests passed in 27.492 seconds; README offline calculator/help commands and repository verifier passed | Python 3.14.3, Node 24.15.0, Git 2.54.0.windows.1 on Windows; deterministic checks do not rerun model judgments |
+| Integrated regression suite | All 41 tests passed in 29.149 seconds from the working checkout after the writer coverage change | Python 3.14.3 on Windows; includes legacy, acquisition, analytics, workflow and packaging checks; earlier extracted checkout passed its 38 tests in 28.602 seconds |
+| Prior local acceptance | All then-current 38 tests passed in 27.492 seconds; README offline calculator/help commands and repository verifier passed | Python 3.14.3, Node 24.15.0, Git 2.54.0.windows.1 on Windows; deterministic checks do not rerun model judgments |
 | Final documentation and selected evidence | 25 Markdown files, 102 relative links, 20 language-labelled fences and 19 PowerShell samples checked; no failures | Nine experiment manifest entries and both report/candidate/review/rendition bindings verified; command parsing is separate from execution |
 | Editor diagnostics | Changed controller and workflow test pass syntax checks; controller has no Pylance error/warning | Test imports retain two `reportMissingImports` editor warnings because runtime `sys.path` injection is not resolved statically; the actual complete test run imports and passes |
 | Repository checks | Ten Python files and three checks, no failures | Python comments/docstrings, Git whitespace/integrity and Node extension syntax; not native launch verification |
@@ -19,6 +19,7 @@ The predecessor calculator's dated acceptance record is preserved in the [legacy
 | Multi-horizon, portfolio and benchmark analytics | Independent real-source numeric checks and frozen-run reproduction reported for both original months | 32 exact rational metrics per month plus independently computed drawdown/sample-standard-deviation risk matching within `1e-13`; does not establish arbitrary-source correctness |
 | Declared units and scenarios | Percent/decimal/source regression included; mode-specific limitations corrected | Declared percent/decimal permits supplied calculations under that assumption and adequate history; source mode blocks unit-dependent metrics; preserve coverage/scenario caveats |
 | Controller gates and bounded repair | Rejection, exact-repeat idempotence, stale/conflicting returns, review invalidation and revision-cap regressions passed | Unit-test role returns are constructed fixtures, not genuine specialist execution |
+| Required writer coverage | Four focused writer tests passed in 1.688 seconds; omission rejection preserves state and pending work, and both historical exports still pass | Available requested horizons/scenarios and both allocations' risk metrics are mandatory; unavailable and optional metrics remain distinct; interpretation still needs review |
 | Independent research review | Twelve corrected-role contexts reconciled; four clean fresh reviews per replacement | Eight original critic passes missed a substantive error; owner inspection remained necessary |
 | Native host adapter | Launch blocked before Node starts | Syntax and historical bounded bootstrap/import checks do not establish native model execution |
 | Manual host execution and skills | Two actual corrected analyst/writer/critic flows completed and were released | Saved-job reads observed; tools available and limits instructional, not a sandbox |
@@ -29,9 +30,25 @@ The predecessor calculator's dated acceptance record is preserved in the [legacy
 | Report presentation | Both reading renditions passed widths 1440, 390 and 320; zero document/card overflow | Exact decimals preserved; original release bytes unchanged; bounded structural check, not a comprehensive accessibility audit |
 | Package portability and privacy | Actual non-shallow extraction, complete development ancestry and file-byte checks passed | Full private exports are excluded; bounded all-object screen does not prove absence of arbitrary secrets |
 | Reusable improvement | `focus-range-v1` completed, independently evaluated and exact analyst-only schema alignment adopted | Four held-out outputs all passed; rollback and 55 hashes checked; no demonstrated reliability/performance gain or semantic writer fix |
-| Other Python versions and operating systems | Unverified | Named environments and actual results |
+| Other Python versions and operating systems | A default-interpreter attempt stopped on Python 3.11 at the controller's existing `Generator[None]` annotation; successful checks explicitly selected Python 3.14 | No compatibility claim for other runtimes or operating systems |
 
 Record actual commands, versions, artifact identities and failures. Deterministic regressions, prepared returns, saved historical execution and fresh model work establish different facts.
+
+## Writer coverage correction
+
+Before the change, an in-memory copy of each accepted September/October writer output was truncated to its first three claims. Both incomplete copies still passed the controller's original writer validator. The complete originals contain twenty-three and nineteen claims respectively. This reproduced a coverage defect without altering any released file.
+
+The controller now supplies `required_claim_ids` and rejects omitted available horizon, scenario and portfolio/benchmark risk metrics before writing a receipt or candidate. Three new regressions cover missing benchmark horizon, portfolio volatility and active scenario claims with unchanged pending state; unavailable source-unit and short-history results; decimal units; optional exposure metrics; and a valid seven-scenario request needing twenty-eight claims. Schema bounds expand to the required count when it exceeds twenty-four.
+
+The focused command passed four tests, including the existing accepted-analysis guard. The complete command passed all forty-one tests in 29.149 seconds; the repository verifier again checked ten Python files and three checks with no failures. After final schema-signature and fixture cleanup, all sixteen workflow/packaging tests passed in 26.377 seconds and repository checks passed again. Five changed Markdown files passed fifty relative-link and twelve language-labelled-fence checks. These commands explicitly select the validated Python runtime on Windows:
+
+```powershell
+py -3.14 -m unittest discover -s tests -p test_workflow.py -k writer -v
+py -3.14 -m unittest discover -s tests -v
+py -3.14 .\src\verify_repository.py
+```
+
+Both unchanged complete private exports passed the updated offline verifier: each reproduced all 144 metrics, six accepted returns, four clean reviews and nineteen required claims. The truncated copies were rejected. Every file in each complete export had the same SHA-256 before and after verification. Existing released artifacts and approvals were preserved; future active work requires a new intake because operating code and skills changed. This is a deterministic coverage correction, not fresh specialist execution, an effectiveness experiment, or proof that qualitative false-blocking claims cannot recur.
 
 ## Host route status
 

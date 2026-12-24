@@ -63,6 +63,8 @@ Operations and evaluation are occasional responsibilities, not extra mandatory a
 
 ## Commands and handoffs
 
+The controller derives `required_claim_ids` from the frozen metric registry: every available requested horizon and named scenario must include portfolio, benchmark and active results, and available drawdown and annualized volatility must cover both allocations. The analytics registry contains only requested horizon/scenario families. Entries recorded only in `unavailable` are excluded; the writer and critics still explain their reasons and assess qualitative accuracy. Exposure, concentration, monthly and observation claims remain optional. Each job carries the exact required IDs, and writer acceptance rejects omissions before saving a receipt or candidate. Claims retain exact value strings and unique IDs. The schema requires at least the greater of three or the required count, and permits at most the greater of twenty-four or the required count, so a valid request with many scenarios remains expressible. This gate checks coverage, not interpretation or the truth of prose; independent review and owner inspection remain necessary.
+
 The CLI contract is `python .\src\tiltwise.py` with `intake REQUEST.json`, `status RUN`, `next RUN`, `accept RUN RECEIPT.json`, `pause RUN`, `resume RUN`, `release RUN --owner NAME`, `export RUN DEST`, and `package --output ZIP`. Actual check results belong in the verification register.
 
 | Request field | Contract |

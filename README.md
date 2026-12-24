@@ -24,7 +24,7 @@ The [verification register](docs/verification.md) records commands, artifact ide
 
 The financial core and controller use only Python's standard library; no pip packages are required. Verified environment: Python 3.14.3, Node 24.15.0 and Git on Windows. Other versions and systems are unverified. Git is required for history/packaging checks; Node is required by the repository verifier's extension syntax check. Fresh model work also needs a configured Copilot host. Provider acquisition needs network access.
 
-Start offline from the extracted repository root:
+Start offline from the extracted repository root. On Windows with multiple Python installations, use `py -3.14` in place of `python` to select the validated runtime:
 
 ```powershell
 python -m unittest discover -s tests -v

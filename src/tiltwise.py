@@ -167,15 +167,27 @@ def object_schema(properties: dict[str, object]) -> dict[str, object]:
     return {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
 
 
-def output_schema(role: str) -> dict[str, object]:
+def required_claim_ids(evidence: dict[str, Any]) -> list[str]:
+    return sorted(
+        key for key in evidence["metrics"]
+        if key.startswith(("horizon.", "scenario.")) or key in (
+            "portfolio.max_drawdown", "benchmark.max_drawdown",
+            "portfolio.annualized_volatility", "benchmark.annualized_volatility",
+        )
+    )
+
+
+def output_schema(role: str, evidence: dict[str, Any]) -> dict[str, object]:
     text = {"type": "string"}
     strings = {"type": "array", "items": text}
     if role == "analyst":
         return object_schema({"summary": text, "focus_metrics": {**strings, "minItems": 1, "maxItems": 30}, "limitations": strings})
     if role == "writer":
         claim = object_schema({"metric_id": text, "value": text, "interpretation": text})
+        minimum = max(3, len(required_claim_ids(evidence)))
         return object_schema({
-            "title": text, "summary": text, "claims": {"type": "array", "items": claim},
+            "title": text, "summary": text,
+            "claims": {"type": "array", "items": claim, "minItems": minimum, "maxItems": max(24, minimum)},
             "risks": strings, "meeting_questions": strings,
         })
     return object_schema({"verdict": {"type": "string", "enum": ["pass", "revise"]}, "findings": strings})
@@ -193,6 +205,7 @@ def build_job(path: Path, state: dict[str, Any]) -> dict[str, Any]:
         "request": load(path / "request.json"), "evidence": load(path / "evidence.json"),
         "feedback": state["feedback"], "round": state["review_round"],
     }
+    context["required_claim_ids"] = required_claim_ids(context["evidence"])
     if role == "writer":
         context["analysis"] = load(path / "analysis.json")
     if role.endswith("critic"):
@@ -206,7 +219,8 @@ def build_job(path: Path, state: dict[str, Any]) -> dict[str, Any]:
         "delegate, place trades, change files, or invent sources, values or market causes. "
         "The critic must independently assess the entire candidate and the metric signs, period, "
         "units, scope, scenarios and missing information. Never pass to satisfy a quota. "
-        "Writer: use at least three evidence-backed claims with exact registry value strings. "
+        "Writer: include every required_claim_ids entry with its exact registry value string, "
+        "and use at least three distinct evidence-backed claims within the supplied schema bounds. "
         "Keep summary and interpretations qualitative: put all financial numbers in claim.value. "
         "Include risks and a useful meeting question. Avoid advice to buy/sell or predicted returns.\n"
         + json.dumps(context, ensure_ascii=True)
@@ -214,7 +228,7 @@ def build_job(path: Path, state: dict[str, Any]) -> dict[str, Any]:
     return {
         "job_id": job_id, "run_id": state["run_id"], "role": role,
         "evidence_sha256": state["evidence_sha256"], "candidate_sha256": state["candidate_sha256"],
-        "prompt": prompt, "schema": output_schema(role),
+        "prompt": prompt, "schema": output_schema(role, context["evidence"]),
     }
 
 
@@ -246,7 +260,7 @@ def text_list(value: object, name: str, minimum: int = 0) -> list[str]:
 def validate_output(role: str, output: object, evidence: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(output, dict):
         raise ValueError("agent output must be an object")
-    expected = set(output_schema(role)["required"])
+    expected = set(output_schema(role, evidence)["required"])
     if set(output) != expected:
         raise ValueError(f"{role} output requires exactly {sorted(expected)}")
     if role == "analyst":
@@ -261,8 +275,10 @@ def validate_output(role: str, output: object, evidence: dict[str, Any]) -> dict
         text_list(output["risks"], "risks", 1)
         text_list(output["meeting_questions"], "meeting_questions", 1)
         claims = output["claims"]
-        if not isinstance(claims, list) or not 3 <= len(claims) <= 24:
-            raise ValueError("writer requires 3 to 24 evidence-linked claims")
+        required = required_claim_ids(evidence)
+        maximum = max(24, len(required))
+        if not isinstance(claims, list) or not 3 <= len(claims) <= maximum:
+            raise ValueError(f"writer requires 3 to {maximum} evidence-linked claims")
         seen = set()
         prose = [output["title"], output["summary"], *output["risks"], *output["meeting_questions"]]
         for claim in claims:
@@ -275,6 +291,9 @@ def validate_output(role: str, output: object, evidence: dict[str, Any]) -> dict
                 raise ValueError(f"claim value does not reproduce: {metric_id}")
             prose.append(nonempty_text(claim["interpretation"], "interpretation"))
             seen.add(metric_id)
+        missing = sorted(set(required) - seen)
+        if missing:
+            raise ValueError(f"writer omitted required available metrics: {', '.join(missing)}")
         if any(re.search(r"[0-9]", text) for text in prose):
             raise ValueError("financial numbers belong only in exact metric value fields, not prose")
     else:

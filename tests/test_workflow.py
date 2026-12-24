@@ -1,5 +1,7 @@
 import copy
+import csv
 import hashlib
+import json
 import sys
 import tempfile
 import unittest
@@ -56,12 +58,48 @@ class WorkflowTests(unittest.TestCase):
     def analysis(self):
         return {"summary": "Review the portfolio against its reference.", "focus_metrics": ["portfolio.monthly_return"], "limitations": ["Historical evidence only."]}
 
-    def candidate(self):
+    def candidate(self, metric_ids=None):
+        metrics = self.evidence["metrics"]
+        if metric_ids is not None:
+            metrics = {key: metrics[key] for key in metric_ids}
         return {
             "title": "Portfolio review", "summary": "Portfolio performance exceeded the reference.",
-            "claims": [{"metric_id": key, "value": value["value"], "interpretation": "Observed monthly comparison."} for key, value in self.evidence["metrics"].items()],
+            "claims": [{"metric_id": key, "value": value["value"], "interpretation": "Observed monthly comparison."} for key, value in metrics.items()],
             "risks": ["Historical returns do not predict future performance."], "meeting_questions": ["Does the allocation still fit the mandate?"],
         }
+
+    def calculated_evidence(self, units="percent", month="2020-02", scenario_count=1):
+        source = Path(__file__).resolve().parent / "fixtures" / "portfolios.csv"
+        with source.open(encoding="utf-8", newline="") as stream:
+            columns = next(csv.reader(stream))[1:]
+        (self.path / "source.csv").write_bytes(source.read_bytes())
+        self.request = {
+            "month": month, "units": units, "source_label": "Synthetic arithmetic fixture",
+            "source_url": "https://example.invalid/synthetic", "retrieved_at": "2020-03-01",
+            "portfolio": dict(zip(columns, ("0.1", "0.1", "0.2", "0.3", "0.15", "0.15"))),
+            "benchmark": dict(zip(columns, ("0.1", "0.1", "0.1", "0.3", "0.2", "0.2"))),
+            "horizons": [1, 3, 12],
+            "scenarios": [
+                {"name": f"Stress-{index}", "shocks": dict.fromkeys(columns, "-5")}
+                for index in range(scenario_count)
+            ],
+        }
+        self.evidence = tiltwise.analyze(self.request, self.path / "source.csv")
+        self.state["evidence_sha256"] = tiltwise.digest(self.evidence)
+        self.state["request_sha256"] = tiltwise.digest(self.request)
+        tiltwise.atomic(self.path / "request.json", self.request)
+        tiltwise.atomic(self.path / "evidence.json", self.evidence)
+        tiltwise.atomic(self.path / "state.json", self.state)
+        expected = [
+            "horizon.1.portfolio", "horizon.1.benchmark", "horizon.1.active",
+            "portfolio.max_drawdown", "benchmark.max_drawdown",
+            "portfolio.annualized_volatility", "benchmark.annualized_volatility",
+        ]
+        expected += [
+            f"scenario.stress-{index}.{role}"
+            for index in range(scenario_count) for role in ("portfolio", "benchmark", "active")
+        ]
+        return sorted(key for key in expected if key in self.evidence["metrics"])
 
     def prepare_candidate(self):
         tiltwise.accept(self.path, self.receipt(self.analysis()))
@@ -80,6 +118,55 @@ class WorkflowTests(unittest.TestCase):
                 else:
                     with self.assertRaisesRegex(ValueError, "focus_metrics"):
                         tiltwise.validate_output("analyst", output, self.evidence)
+
+    def test_writer_omissions_preserve_pending_job_and_state(self):
+        required = self.calculated_evidence()
+        tiltwise.accept(self.path, self.receipt(self.analysis()))
+        receipt = self.receipt(self.candidate(required))
+        before = (self.path / "state.json").read_bytes()
+        for missing in ("horizon.1.benchmark", "portfolio.annualized_volatility", "scenario.stress-0.active"):
+            rejected = copy.deepcopy(receipt)
+            claims = rejected["output"]["claims"]
+            claims[:] = [claim for claim in claims if claim["metric_id"] != missing]
+            claims.append(self.candidate(["portfolio.value_exposure"])["claims"][0])
+            with self.subTest(missing=missing), self.assertRaisesRegex(ValueError, f"omitted required available metrics: {missing}"):
+                tiltwise.accept(self.path, rejected)
+            self.assertEqual((self.path / "state.json").read_bytes(), before)
+            self.assertFalse((self.path / "returns" / f'{receipt["job_id"]}.json').exists())
+            self.assertFalse((self.path / "candidates").exists())
+        tiltwise.accept(self.path, receipt)
+        critic = tiltwise.next_job(self.path)["job"]
+        context = json.loads(critic["prompt"].rsplit("\n", 1)[1])
+        self.assertEqual(context["required_claim_ids"], required)
+
+    def test_writer_coverage_excludes_unavailable_and_optional_metrics(self):
+        for units, month, count in (("source", "2020-02", 3), ("percent", "2020-01", 5), ("decimal", "2020-02", 7)):
+            with self.subTest(units=units, month=month):
+                required = self.calculated_evidence(units=units, month=month, scenario_count=0)
+                self.assertEqual(len(required), count)
+                self.assertTrue(any(item["metric_id"] == "horizon.12.portfolio" for item in self.evidence["unavailable"]))
+                self.assertIn("portfolio.value_exposure", self.evidence["metrics"])
+                candidate = self.candidate(required)
+                self.assertEqual(tiltwise.validate_output("writer", candidate, self.evidence), candidate)
+                job = tiltwise.build_job(self.path, self.state)
+                context = json.loads(job["prompt"].rsplit("\n", 1)[1])
+                self.assertEqual(context["required_claim_ids"], required)
+
+    def test_writer_schema_capacity_covers_every_requested_scenario(self):
+        required = self.calculated_evidence(scenario_count=7)
+        self.assertEqual(len(required), 28)
+        tiltwise.accept(self.path, self.receipt(self.analysis()))
+        receipt = self.receipt(self.candidate(required))
+        job = tiltwise.next_job(self.path)["job"]
+        bounds = job["schema"]["properties"]["claims"]
+        self.assertEqual((bounds["minItems"], bounds["maxItems"]), (28, 28))
+        context = json.loads(job["prompt"].rsplit("\n", 1)[1])
+        self.assertEqual(context["required_claim_ids"], required)
+        excessive = copy.deepcopy(receipt)
+        excessive["output"]["claims"].append(self.candidate(["portfolio.value_exposure"])["claims"][0])
+        with self.assertRaisesRegex(ValueError, "3 to 28"):
+            tiltwise.accept(self.path, excessive)
+        tiltwise.accept(self.path, receipt)
 
     def test_resume_idempotency_and_exact_review_release(self):
         receipt = self.receipt(self.analysis())
