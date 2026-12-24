@@ -1,6 +1,6 @@
 # Git conventions
 
-Run commands from this repository's root. Repository: <https://github.com/Siyezzz/DSPF>. The existing development and publication branch is `final-project`; the name is an identifier, not a product description. Preserve earlier commits and unrelated branches. Do not rewrite published history, force-push, or merge unrelated histories merely to change branding.
+Run commands from this repository's root. Repository: <https://github.com/Siyezzz/DSPF>. Development and publication use `main`. Tiltwise is the company and product name; the repository remains DSPF. Preserve earlier commits and do not rewrite published history or force-push. Remove merged branches only when explicitly requested and after verifying that their complete history is reachable from the published `main`.
 
 ## Inspect before changing
 
@@ -14,13 +14,13 @@ Keep unrelated work intact. Fetch before an authorized publication and inspect m
 
 ```powershell
 git fetch --prune origin
-git log --oneline --left-right HEAD...origin/final-project
+git log --oneline --left-right HEAD...origin/main
 ```
 
 If the working tree is clean and the branch is only behind, use an explicit fast-forward:
 
 ```powershell
-git merge --ff-only origin/final-project
+git merge --ff-only origin/main
 ```
 
 Divergence requires inspection and normal conflict resolution. A failed fetch does not establish that the remote is unchanged. Use existing approved authentication; do not copy keys or tokens into the repository or documentation.
@@ -59,9 +59,9 @@ git commit -m "docs: document Tiltwise research delivery" -m "Co-authored-by: Co
 An authorized normal push uses an explicit destination:
 
 ```powershell
-git push origin final-project
+git push origin main
 git rev-parse HEAD
-git ls-remote --exit-code origin refs/heads/final-project
+git ls-remote --exit-code origin refs/heads/main
 git status --short --branch
 ```
 
@@ -70,7 +70,7 @@ The remote object ID must equal the intended local commit before reporting succe
 A review checkout that preserves the branch's development history uses:
 
 ```powershell
-git clone --branch final-project git@github.com:Siyezzz/DSPF.git
+git clone --branch main git@github.com:Siyezzz/DSPF.git
 ```
 
 ## Delivery packages

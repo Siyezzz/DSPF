@@ -34,6 +34,12 @@ The predecessor calculator's dated acceptance record is preserved in the [legacy
 
 Record actual commands, versions, artifact identities and failures. Deterministic regressions, prepared returns, saved historical execution and fresh model work establish different facts.
 
+## Main publication convention, 24 December
+
+Development and publication now use `main`. The consolidation keeps the Tiltwise tree from `189de75` and preserves both its complete development ancestry and the previously separate remote scaffold history ending at `93b3a54` through a two-parent merge. The old scaffold branch ending at `81382df` is already included in that remote-main history. Removing the merged branch names therefore does not remove their commits. No force-push or history rewrite is required.
+
+Before publication, Git comparison confirmed that source, tests, agent definitions, skills, policy, examples and saved research evidence were unchanged. The repository verifier checked ten Python files and three checks without failures; five changed instruction/documentation files passed forty-nine relative-link and fifteen language-labelled-fence checks. The change affects Git publication and documentation, so the previously passing forty-one-test result remains historical and no fresh full-suite run is claimed. The existing company review archive still corresponds to its recorded earlier commit and has not been regenerated.
+
 ## Writer coverage correction
 
 Before the change, an in-memory copy of each accepted September/October writer output was truncated to its first three claims. Both incomplete copies still passed the controller's original writer validator. The complete originals contain twenty-three and nineteen claims respectively. This reproduced a coverage defect without altering any released file.

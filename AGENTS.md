@@ -8,5 +8,5 @@
 - Keep credentials, machine configuration, and private session notes out of Git and submission packages.
 - Tiltwise is the company name. Build repeatable portfolio research with traceable evidence, independent review, and recoverable workflows. Attribute standard financial methods without claiming their invention.
 - Public content describes the company and its operating evidence. Keep personal identity, private planning, and assessment administration outside the public repository.
-- Follow docs/git-workflow.md: stage only task files, commit verified work with meaningful messages, push to final-project without force, and verify the remote commit. Preserve existing upstream branches.
+- Follow docs/git-workflow.md: stage only task files, commit verified work with meaningful messages, push to main without force, and verify the remote commit. Preserve all development history; remove merged branches only when explicitly requested.
 

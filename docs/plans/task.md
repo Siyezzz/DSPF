@@ -77,4 +77,4 @@ The separate preregistered `focus-range-v1` experiment used four genuine fresh p
 
 ## Completion record
 
-Document environment, implementation/input identities, actual commands or host invocations, failures and limitations. Every review round is committed, pushed normally to `final-project` and checked against the live remote before the next. Complete development history is preserved; packaging excludes host checkpoints, local configuration, private source and notes. The public README remains a company document; any required personal identification belongs only in the confirmed private handover copy.
+Document environment, implementation/input identities, actual commands or host invocations, failures and limitations. Every review round is committed, pushed normally to `main` and checked against the live remote before the next. Earlier review rounds were published on `final-project`; their complete history is preserved in `main`. Packaging excludes host checkpoints, local configuration, private source and notes. The public README remains a company document; any required personal identification belongs only in the confirmed private handover copy.

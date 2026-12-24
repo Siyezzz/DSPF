@@ -90,9 +90,9 @@ Runtime state belongs in the private `.tiltwise\runs\` directory and is not trac
 - [Verification register](docs/verification.md): current checks and unverified claims.
 - [Engineering applicability and evidence](docs/lecture-application-audit.md): design decisions and required proof.
 - [Legacy foundation record](docs/legacy-foundation-2026-12-21.md): dated predecessor evidence, retained without claiming fresh execution.
-- [Git conventions](docs/git-workflow.md): focused review and publication on the existing `final-project` branch.
+- [Git conventions](docs/git-workflow.md): focused review and publication on `main`.
 - [Analytics](src/analytics.py), [controller and renderer](src/tiltwise.py), [acquisition](src/acquire.py), [offline export verifier](src/verify_delivery.py), and [repository checks](src/verify_repository.py).
 - [Agent roles](.github/agents), [reusable skills](.github/skills), [workflow extension](.github/extensions/tiltwise/extension.mjs), and [company policy](company.json).
 - [Original calculation](src/style_snapshot.py), [tests](tests/test_style_snapshot.py), and [synthetic input](tests/fixtures/portfolios.csv).
 
-Repository: <https://github.com/Siyezzz/DSPF>, branch `final-project`. Existing history is preserved. Packaging requires a clean committed tree and a new ZIP path outside the repository. It retains complete HEAD/branch/tag/remote-tracking history in hidden `.git` while excluding host checkpoints, local configuration and private runtime. The [verified extraction](docs/verification.md#verified-company-archive-24-december) distinguishes included evidence from external private exports. Publication and packaging are separate checks.
+Repository: <https://github.com/Siyezzz/DSPF>, branch `main`. Tiltwise is the company and product name; DSPF is the repository name. Existing history is preserved. Packaging requires a clean committed tree and a new ZIP path outside the repository. It retains complete HEAD/branch/tag/remote-tracking history in hidden `.git` while excluding host checkpoints, local configuration and private runtime. The [verified extraction](docs/verification.md#verified-company-archive-24-december) distinguishes included evidence from external private exports. Publication and packaging are separate checks.
