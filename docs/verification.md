@@ -61,6 +61,14 @@ The native adapter/skills milestone `4cedd76` was reported pushed with local and
 
 The current documentation check used local PowerShell path resolution, the PowerShell syntax parser, file inspection, a scoped Git whitespace check, and the editor Problems tool. It covered eight Markdown files: the README, company, workflow, build contract, verification register, engineering applicability, Git conventions, and dated legacy record. All 50 checked relative links resolved and all 19 PowerShell samples parsed, with no whitespace, fence or stale-status findings. The retained audit link path preserves compatibility with earlier references. Parsing a command is not executing it. Mermaid rendering, the delivered CLI, and financial/model behavior were not exercised by these documentation checks.
 
+## Correctness review iterations
+
+Each iteration is verified and published before the next begins. These checks apply the source-contract, deterministic-calculation, explicit-handoff and durable-evidence methods described in the engineering audit.
+
+| Round | Finding and change | Verification |
+| --- | --- | --- |
+| 1 | Acquisition previously truncated a malformed monthly row and accepted invalid, duplicate or reversed months. Parsing now rejects these explicitly and handles an empty monthly section. | Focused acquisition regressions; original source bytes are preserved. |
+
 ## Evaluated analyst schema alignment
 
 The preregistered `focus-range-v1` experiment compared baseline and proposed analyst schemas using four genuine fresh peer outputs on two held-out cases:

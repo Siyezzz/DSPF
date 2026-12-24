@@ -27,6 +27,18 @@ class AcquisitionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "column contract"):
             normalize(self.archive(text))
 
+    def test_rejects_malformed_duplicate_and_reversed_months(self):
+        header = "Average Value Weighted Returns -- Monthly\n,SMALL LoBM,ME1 BM2,SMALL HiBM,BIG LoBM,ME2 BM2,BIG HiBM\n"
+        for month in ("2026XX", "202613", "202609", "202608"):
+            with self.subTest(month=month):
+                text = header + "202609,1,2,3,4,5,6\n" + month + ",2,3,4,5,6,7\n\n"
+                with self.assertRaises(ValueError):
+                    normalize(self.archive(text))
+
+    def test_rejects_empty_monthly_section(self):
+        with self.assertRaisesRegex(ValueError, "column contract"):
+            normalize(self.archive("Average Value Weighted Returns -- Monthly\n"))
+
 
 if __name__ == "__main__":
     unittest.main()

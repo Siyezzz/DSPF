@@ -10,6 +10,8 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from style_snapshot import read_month
+
 
 URL = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/6_Portfolios_2x3_CSV.zip"
 COLUMNS = ("Date", "SMALL LoBM", "ME1 BM2", "SMALL HiBM", "BIG LoBM", "ME2 BM2", "BIG HiBM")
@@ -24,21 +26,27 @@ def normalize(raw: bytes) -> tuple[str, str]:
     section = text.split("Average Value Weighted Returns -- Monthly", 1)
     if len(section) != 2:
         raise ValueError("provider monthly value-weighted table is missing")
-    rows = csv.reader(io.StringIO(section[1].lstrip()))
-    header = next(rows)
-    if tuple(header[1:]) != COLUMNS[1:]:
+    rows = csv.reader(io.StringIO(section[1].lstrip()), strict=True)
+    header = next(rows, None)
+    if header is None or len(header) != 7 or tuple(header[1:]) != COLUMNS[1:]:
         raise ValueError("provider column contract changed")
     target = io.StringIO(newline="")
     writer = csv.writer(target, lineterminator="\n")
     writer.writerow(COLUMNS)
     latest = ""
     for row in rows:
-        if not row or not re.fullmatch(r"[0-9]{6}", row[0].strip()):
+        if not row or all(not field.strip() for field in row):
             break
+        if not re.fullmatch(r"[0-9]{6}", row[0].strip()):
+            raise ValueError("provider monthly row has an invalid observation month")
         if len(row) != 7:
             raise ValueError("provider monthly row has an unexpected width")
         period = row[0].strip()
-        latest = period[:4] + "-" + period[4:]
+        month = period[:4] + "-" + period[4:]
+        read_month(month)
+        if latest and month <= latest:
+            raise ValueError("provider monthly observations must be unique and increasing")
+        latest = month
         writer.writerow([latest, *(value.strip() for value in row[1:])])
     if not latest:
         raise ValueError("provider returned no monthly observations")
