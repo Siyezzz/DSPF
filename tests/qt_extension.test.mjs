@@ -38,12 +38,14 @@ test("QT adapter contracts with a constructed fake host and real Python controll
     await writeFile(path.join(temporary, "request.json"), JSON.stringify(request));
     let failFirst = true;
     let pauseFirst = false;
+    let terminalWriter;
     let cache;
     const execute = async (name, args, identity) => {
         const workflow = fake.registration.workflows.find((item) => item.meta.name === name);
         const memo = cache ?? new Map();
+        const cancellation = new AbortController();
         const context = {
-            args, runId: identity, agents: workflow.agents, signal: new AbortController().signal,
+            args, runId: identity, agents: workflow.agents, signal: cancellation.signal,
             phase() {}, log(message) { logs.push({ diagnostic: message }); },
             step: async (key, producer, options) => {
                 if (options?.volatile || !memo.has(key)) {
@@ -62,6 +64,16 @@ test("QT adapter contracts with a constructed fake host and real Python controll
                     if (options.agent.name === "tiltwise-improvement-evaluator") return { recommendation: "retain", findings: [], limitations: ["Constructed fake-host outputs do not establish model improvement."] };
                     return { summary: "Constructed comparison", focus_metrics: ["portfolio.monthly_return"], limitations: ["Synthetic controller fixture."] };
                 }
+                if (terminalWriter && options.agent.name === "tiltwise-writer") {
+                    const statePath = path.join(args.run_dir, "state.json");
+                    const state = JSON.parse(await readFile(statePath, "utf8"));
+                    if (terminalWriter === "expired") {
+                        state.qt.deadline_at = new Date(Date.now() - 1000).toISOString();
+                        await writeFile(statePath, JSON.stringify(state));
+                    }
+                    cancellation.abort();
+                    throw new Error("constructed-host-terminal-error");
+                }
                 const payload = JSON.parse(prompt.slice(prompt.lastIndexOf("\n") + 1));
                 if (options.agent.name === "tiltwise-analyst") return { summary: "Constructed analysis", focus_metrics: ["portfolio.monthly_return"], limitations: ["Synthetic fixture."] };
                 if (options.agent.name === "tiltwise-writer") return { title: "Constructed brief", summary: "Compare supplied allocations.", claims: payload.required_claim_ids.map((key) => ({ metric_id: key, value: payload.evidence.metrics[key].value, interpretation: "Calculated comparison." })), risks: ["Synthetic fixture, not investment evidence."], meeting_questions: ["Are these assumptions appropriate?"] };
@@ -73,6 +85,7 @@ test("QT adapter contracts with a constructed fake host and real Python controll
             return { status: "completed", runId: identity, result: await workflow.run(context) };
         } catch (error) {
             if (error.message === "constructed-host-pause") return { status: "paused", runId: identity };
+            if (error.message === "constructed-host-terminal-error") return { status: "error", runId: identity, error: "Constructed host timeout", failure: { type: "workflow_limit_reached", kind: "timeoutSeconds", value: 3600 } };
             throw error;
         }
     };
@@ -140,6 +153,46 @@ test("QT adapter contracts with a constructed fake host and real Python controll
         assert.equal(cancelled.ok, true);
         assert.equal(controller("status", directory).status, "cancelled");
         assert.equal((await call("qt_start", { run_dir: directory })).error.code, "controller_cancelled");
+    });
+    await t.test("terminal native failure records its own active attempt and preserves the return identity", async () => {
+        await writeFile(path.join(temporary, "terminal.json"), JSON.stringify({ ...request, source_label: "Constructed early terminal failure" }));
+        terminalWriter = "early";
+        let failed;
+        try { failed = await call("qt_start", { request_file: "terminal.json" }); } finally { terminalWriter = undefined; }
+        const directory = runs.get(failed.workflow_run_id).args.run_dir;
+        const state = JSON.parse(await readFile(path.join(directory, "state.json"), "utf8"));
+        assert.equal(failed.run_dir, directory);
+        assert.equal(failed.run_id, state.run_id);
+        assert.equal(failed.ok, false);
+        assert.equal(failed.error.code, "workflow_failed");
+        assert.equal(failed.workflow.failure.type, "workflow_limit_reached");
+        assert.equal(failed.controller.status, "working");
+        assert.equal(state.qt.active_attempt, null);
+        assert.equal(Object.keys(state.receipts).length, 1);
+        assert.equal(Object.values(state.qt.attempts).find((item) => item.role === "writer").outcome, "failed");
+        assert.equal(state.pending.role, "writer");
+        assert.equal(state.candidate_version, 0);
+    });
+    await t.test("native timeout reconciles elapsed exhaustion before returning and prevents redispatch", async () => {
+        await writeFile(path.join(temporary, "expired.json"), JSON.stringify({ ...request, source_label: "Constructed elapsed exhaustion" }));
+        const created = controller("qt-start", path.join(temporary, "expired.json"));
+        terminalWriter = "expired";
+        let failed;
+        try { failed = await call("tiltwise_run", { run_dir: created.run_dir }); } finally { terminalWriter = undefined; }
+        const directory = runs.get(failed.workflow_run_id).args.run_dir;
+        const state = JSON.parse(await readFile(path.join(directory, "state.json"), "utf8"));
+        assert.equal(failed.run_dir, directory);
+        assert.equal(failed.ok, false);
+        assert.equal(failed.controller.status, "blocked");
+        assert.equal(state.status, "blocked");
+        assert.equal(state.qt.active_attempt, null);
+        assert.equal(state.qt.stop_reason, "total_elapsed_exhausted");
+        assert.equal(Object.values(state.qt.attempts).find((item) => item.role === "writer").outcome, "total_deadline");
+        assert.equal(state.events.at(-1).event, "total_elapsed_exhausted");
+        const before = observations.length;
+        assert.equal((await call("qt_start", { run_dir: directory })).error.code, "controller_blocked");
+        assert.equal(observations.length, before);
+        assert.deepEqual(JSON.parse(await readFile(path.join(directory, "state.json"), "utf8")), state);
     });
     await t.test("matched Evo runs frozen prompts, records all sides and independently recommends retention", async () => {
         const caseRuns = [];

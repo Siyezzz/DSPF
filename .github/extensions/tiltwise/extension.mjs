@@ -428,6 +428,30 @@ function workflowOutcome(run) {
     return { ok: true, workflow_run_id: run.runId, state: run.result.state, workflow: run };
 }
 
+async function deliveryOutcome(runDir, run) {
+    const outcome = { ...workflowOutcome(run), run_dir: runDir, run_id: path.basename(runDir) };
+    try {
+        let state = await controller("status", runDir);
+        if (!STATES.has(state.status) || state.run_id !== outcome.run_id) {
+            throw new TiltwiseError("controller_run_mismatch", "Controller status does not match the invoked run.");
+        }
+        const active = state.qt?.attempts[state.qt.active_attempt];
+        if (FAILED_HOST_STATES.has(run.status) && active?.workflow_run_id === run.runId) {
+            await controller("qt-fail", runDir, ["--expected-revision", String(active.expected_revision), "--attempt-id", active.attempt_id, "--reason", String(run.error ?? run.reason ?? `Native workflow ${run.status}`).slice(0, 8000)]);
+            state = await controller("status", runDir);
+        }
+        outcome.controller = state;
+        if (outcome.ok && (run.status === "paused" ? state.status !== "working" : state.status !== outcome.state)) {
+            outcome.ok = false;
+            outcome.error = { code: "workflow_state_mismatch", message: "Native outcome disagrees with the authoritative controller state." };
+        }
+    } catch (error) {
+        outcome.ok = false;
+        outcome.error = { code: "workflow_reconciliation_failed", message: "Native outcome is retained; controller reconciliation needs attention.", cause: errorInfo(error) };
+    }
+    return outcome;
+}
+
 let joinedSession;
 let joining;
 
@@ -450,7 +474,7 @@ export const toolDefinitions = toolDeclarations.map((declaration) => ({
             if (args.pause_after_evidence !== undefined && typeof args.pause_after_evidence !== "boolean") {
                 throw new TiltwiseError("invalid_args", "pause_after_evidence must be a boolean.");
             }
-            return workflowOutcome(await sessionApi().run(WORKFLOW_NAME, {
+            return await deliveryOutcome(runDir, await sessionApi().run(WORKFLOW_NAME, {
                 args: { run_dir: runDir, pause_after_evidence: args.pause_after_evidence ?? false },
                 notifyOnComplete: true,
                 logPhaseNames: true,
@@ -580,7 +604,7 @@ async function startQT(args) {
     if (active?.workflow_run_id) {
         throw new TiltwiseError("resume_recorded_workflow", "An active attempt belongs to an existing workflow; resume its identity.", { workflow_run_id: active.workflow_run_id, run_dir: directory });
     }
-    return workflowOutcome(await sessionApi().run(WORKFLOW_NAME, {
+    return await deliveryOutcome(directory, await sessionApi().run(WORKFLOW_NAME, {
         args: { run_dir: directory, pause_after_evidence: args.pause_after_evidence ?? false },
         notifyOnComplete: true, logPhaseNames: true,
     }));
