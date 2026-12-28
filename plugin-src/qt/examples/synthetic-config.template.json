@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "mandate": {
+    "title": "Independent synthetic monthly momentum demonstration",
+    "hypothesis": "Preregistered lagged monthly momentum is evaluated net of declared costs with a frozen split.",
+    "scope": "research-only",
+    "data_kind": "synthetic",
+    "limitations": ["The independently constructed bars are not market observations. The two-asset universe and short sample cannot establish predictive power.", "This demonstration does not replace the Tiltwise portfolio-review product."]
+  },
+  "data": {
+    "path": "synthetic-bars.csv",
+    "sha256": "REPLACE_WITH_EXACT_COPIED_CSV_SHA256",
+    "price_basis": "adjusted-ohlc",
+    "adjustment_caveat": "Artificial adjusted OHLC have no corporate actions; adjusted real histories may include retrospective changes and require point-in-time audit.",
+    "provenance": "QT independently constructed synthetic two-asset, eighteen-month fixture, 2023-01 through 2024-06; invented currency prices and share volume.",
+    "timezone": "UTC",
+    "currency": "SYNTHETIC-USD",
+    "calendar": "synthetic-month-boundaries",
+    "lot_size": 10
+  },
+  "strategy": {
+    "family": "lagged-monthly-momentum",
+    "lookback": 2,
+    "top_k": 1,
+    "execution_lag_months": 1,
+    "initial_cash": "10000.00",
+    "commission_rate": "0.001",
+    "minimum_commission": "1.00",
+    "sell_tax_rate": "0.001",
+    "slippage_bps": "10"
+  },
+  "split": {"train_end": "2023-12", "oos_start": "2024-01"},
+  "policy": {
+    "max_elapsed_seconds": 86400,
+    "max_task_wait_seconds": 7200,
+    "max_stage_attempts": 3,
+    "max_rounds": 4,
+    "clean_reviews_required": 2,
+    "host_evidence": "kimi-native"
+  },
+  "stress": {"lookbacks": [1, 2, 3], "top_k": [1, 2], "cost_multipliers": ["2", "3"], "extra_lag_months": [1, 2]}
+}
