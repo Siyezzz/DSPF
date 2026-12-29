@@ -6,6 +6,18 @@ Current acceptance: both corrected September/October candidates were substantive
 
 The predecessor calculator's dated acceptance record is preserved in the [legacy record](legacy-foundation-2026-12-21.md). Its current regression tests are included in the fresh integrated run; the earlier independent historical arithmetic has not been rerun.
 
+## Native Kimi package increment, 29 December 2026
+
+The independent source under `plugin-src/qt` follows the longer local QT contract. Its numerical engine was published separately in `347a444`. This increment adds the native manifest, two commands and skills, nine profiles, journal corroboration and durable controller. These components remain separate from the earlier Copilot portfolio extension.
+
+Fresh constructed-host checks exercised three Generator specialists, four Critic specialists in each fresh round, two clean reviews, exact bundle reproduction, final manifest, repair disclosure and review invalidation. They also reproduced and fixed missing session binding, packet/journal identity mismatch and an orphaned frozen candidate after failed acceptance. Finalized numerical files and the manifest are copied to a run-specific output directory. A six-test controller rerun passed in 94.964 seconds after the output and update guards were added. The final complete 18-test QT package run passed in 100.679 seconds after capture-and-retain evolution was stabilized. Both command help parsers also passed.
+
+The existing Tiltwise suite freshly passed all 51 tests in 120.677 seconds. The shell reported that an initial sandbox-blocked execution was restarted under approved recording mode. The repository verifier checked fourteen Python files and three checks with no failures. A separate QT source pass parsed twenty Python files and found no code comments or docstrings.
+
+A real official Kimi 2.11.0 web-host attempt failed its readiness request. Its stderr records an OS sandbox denial while watching the host configuration file. The helper terminated its child process. No managed QT installation, real nested research delivery, independent model comparison or native rollback is claimed. Native journal parsing is covered by constructed event tests. The journal format lacks a session field, so session linkage remains parent-supplied. Local filesystem access remains a trust boundary.
+
+Evolution in this independent package is experimental capture-and-retain. It does not execute model comparisons or regression jobs, and unauthenticated receipt, independent-review and installation paths are disabled. This is an outstanding specification requirement. The earlier Copilot evolution tests and capabilities do not establish native-package compliance. Historical accepted briefs, raw inputs and private exports remain unchanged. No final submission archive was created.
+
 ## Current build
 
 | Check | Actual result | Scope or remaining limitation |

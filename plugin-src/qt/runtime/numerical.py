@@ -47,6 +47,9 @@ def report(config, baseline, robustness, resolutions=()):
 
 
 def produce(config_path, output, resolutions=()):
+    require(isinstance(resolutions, (list, tuple)), "resolutions must be an array")
+    require(all(isinstance(item, dict) and set(item) == {"id", "resolution"} and all(isinstance(item[key], str) and item[key].strip() for key in item) for item in resolutions), "resolutions require nonempty id and resolution")
+    require(len({item["id"] for item in resolutions}) == len(resolutions), "duplicate resolution ID")
     config, data = read_config(config_path)
     baseline, robustness = research(config, data)
     output = Path(output).resolve()

@@ -1,0 +1,12 @@
+{
+  "name": "qt",
+  "version": "0.2.0",
+  "description": "Deterministic quantitative research, native specialist teams and governed evolution.",
+  "commands": "./commands/",
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "interface": {
+    "displayName": "QT: Quant Trading Agents",
+    "shortDescription": "Research with /qt:start; evaluate harness changes with /qt:evo."
+  }
+}

@@ -8,6 +8,10 @@ The ambition is a repeatable research service, combining deterministic analytics
 
 **Accepted research, 24 December 2026:** the corrected [September and October briefs](docs/evidence/released/README.md) passed substantive manager inspection and were released. Each complete private export reproduced 144 metrics, six accepted role returns and four clean reviews. [Execution and recovery provenance](docs/evidence/corrected-research.md) records twelve distinct peer contexts and preserved failures. The public selection contains inspectable reports and exact release records; full provider input and private operating traces are excluded.
 
+## Native Kimi QT package
+
+The independent [QT plugin source](plugin-src/qt/README.md) implements lagged monthly strategy research, Generator plus three specialists, fresh Critic teams with four specialists per round, deterministic bundle gates and checkpoint recovery. The native package and the earlier Copilot portfolio extension are separate implementations. Current controller acceptance uses constructed host observations. A real Kimi startup attempt on 29 December was blocked by sandbox configuration-watch permissions. A complete native reviewed delivery and model-backed evolution remain unverified. The synthetic strategy example establishes reproducible calculations only.
+
 ## Product and implementation status
 
 | Capability | Delivery contract | Evidence status |

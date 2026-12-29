@@ -1,0 +1,38 @@
+---
+name: start
+description: Initialize, reconcile, and orchestrate a controller-governed quantitative research run in the current project.
+---
+
+# QT research run
+
+## Boundaries
+
+The main Kimi session is the Orchestrator. It owns user-facing coordination, native dispatch, durable observation capture, and routing. Python owns eligibility, budgets, state transitions, gates, receipts, and final acceptance. Do not infer controller state from chat history or state that a worker's completion means its work was accepted.
+
+Preserve raw inputs. Never edit `.qt/state.json` directly, bypass a failed gate, report uncomputed metrics, or make real-world capital decisions. Honor mandate, risk, time, round, and attempt limits. Stop dispatching on pause, cancellation, or terminal status.
+
+## Initialize and reconcile
+
+1. In the current project, inspect the user-provided configuration and input paths without modifying raw data. Run `py -3.14 <package>\scripts\qt.py start --project <absolute-project> --config <config-path> --host-session <actual-session-id> --root-agent <actual-root-agent-id>`. `start` aliases `init`. Preserve and report the returned state and revision.
+2. For an existing run, inspect `status` and use `recover` with only genuine, current native host observations when reconciliation is needed. Do not synthesize a packet or assign fake task or agent identities. A foreground native Agent may have `task_id: null`.
+3. Before each action, reread state and eligible jobs. Use the returned `expected_revision` as the revision for the next controller mutation. On a stale revision, reread state and reevaluate eligibility instead of retrying the old mutation.
+
+## Orchestrate one job
+
+1. Request `next --project <absolute-project>` and select only a returned eligible job. Follow its `role_profile`, `host_contract`, parent, stage, candidate, request, package version, and output scope. The controller gives a lead eligibility before its children. It does not authorize children before that lead is running.
+2. Dispatch the named native agent using the job as its complete scoped brief. Set the native Agent description to include the exact marker `QT/<request_id>/<candidate_id>/<stage_id>/<role>` expanded from that job's real values. Do not leave placeholders in the actual description. The Generator lead and Critic lead may delegate only to their explicitly listed specialist agents. Each specialist's parent must be its currently running lead. Capture native identity, parent-child linkage, status, and durable journal evidence from actual host records.
+3. Save the exact host observation to a project file, hash its bytes, then call `begin --job <id> --observation <packet-path> --revision <expected-revision>` for a newly dispatched worker. The observation must truthfully identify the actual running native task. Do not label an unobserved task as running. A begin failure means the controller did not authorize work under that transition.
+4. Give the worker the exact `result_envelope` returned by the controller. Require its result to contain exactly the envelope fields `request_id`, `candidate_id`, `role`, `round`, `stage_id`, `attempt_id`, `package_version`, `artifacts`, and `payload`. Artifacts must be existing files within `.qt/work/<candidate_id>/<stage_id>/`, each with its SHA-256. Workers must not write outside their role's stage scope. Raw inputs remain read-only.
+5. After native completion, capture and hash a genuine completion observation separately from the worker result. Save the result JSON and call `accept --job <id> --result <result-path> --observation <packet-path> --revision <current-revision>`. Only an accepted controller receipt establishes an accepted job. For an observed native failure, use `fail` with the genuine observation and reason. Never fabricate success, failure, transcript, hashes, or parent identity.
+
+The observation must conform exactly to `references/host-contract.md`. Its `source` must match the run's configured host evidence class, session, role, request, candidate, stage, native agent and parent identities, and observed status. For `kimi-native`, the transcript path must resolve to the actual native journal bytes and match the packet hash. The parent Orchestrator attests the journal's session linkage because journal events contain no session field. The journal must corroborate exactly one spawn for the agent, with matching `parentAgentId`, `subagentName`, `taskId`, a nonempty `parentToolCallId`, and a spawn `description` containing the exact expanded marker `QT/<request_id>/<candidate_id>/<stage_id>/<role>`. A running observation is accepted only when that journal has no later terminal event for the agent. A completed observation requires one matching later `subagent.completed` event. Failed and cancelled statuses likewise require their actual matching terminal event. Missing terminal status cannot be inferred or fabricated from a worker return. Retain real task IDs when available. Keep the observation and worker output separate.
+
+## Dispatch and acceptance order
+
+Controller transitions are ordered. Read state, enforce limits and stage eligibility through the controller, dispatch the native worker, capture the actual running host observation, and call `begin` to bind the task and allocate an attempt. Then collect the result and genuine completed observation and call `accept`. `begin` is the controller's record of a dispatched task, not worker acceptance. `accept` checks the bound attempt, native observation, result envelope, output hashes and scope, and stage-specific gates before committing a receipt and routing state.
+
+For a lead, once `begin` succeeds, ask `next` for its newly eligible children. Keep the lead running while its specialists run and return. Each specialist is bound to the actual lead identity. Accept every specialist before the lead integrates and returns. The lead then returns its own scoped result and is accepted through the controller. Do not claim the lead passed executable gates merely because it reports local checks. The controller runs its own deterministic checks.
+
+After Generator lead acceptance and controller gates pass, dispatch a fresh Critic lead. Every review round uses a new Critic native agent identity. The Critic lead obtains all four specialist reviews, preserves every finding unchanged in its merged report, and returns its result. A repair packet must be controller-derived from unresolved findings, candidate, and remaining budgets. The Generator lead must return `resolved_findings` as exactly one `{id,resolution}` object per open finding, with exact IDs and nonempty resolution prose supported by candidate artifacts. With no open findings, return an empty array. Pass those same objects to numerical production and verification through `scripts\numerical.py --config <config> --output <output-dir> --resolutions <json-path>` when applicable. Since this CLI option is being added by runtime work, do not report it as available or claim a run succeeded until the installed parser accepts it and actual outputs are verified. A repair requires a new generation cycle, gates, and fresh full Critic review. Never skip a stage based on a worker recommendation.
+
+Keep looping through controller-provided eligibility until paused, cancelled, exhausted, blocked on a real host/API limitation, or terminal. Report the exact observed controller status and reason. Call `finalize` only when the controller exposes it as eligible. A delivery is complete only when the controller validates and seals the manifest. Do not claim completion based on prose or a constructed test packet.
