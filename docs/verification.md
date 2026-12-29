@@ -6,6 +6,12 @@ Current acceptance: both corrected September/October candidates were substantive
 
 The predecessor calculator's dated acceptance record is preserved in the [legacy record](legacy-foundation-2026-12-21.md). Its current regression tests are included in the fresh integrated run; the earlier independent historical arithmetic has not been rerun.
 
+## Offline entry point and submission review, 29 December 2026
+
+The submission brief requires an individual company prototype, agent-team design, verification/update/recovery evidence and a ZIP containing complete Git history. It does not require the current Copilot OS sandbox. The separate QT design requires permissions and genuine native delegation. The observed host failure was an OS `EPERM` while watching Kimi configuration, followed by a readiness timeout. It does not diagnose a financial-engine defect. No restricted-path retry or sandbox-policy workaround was used.
+
+The new one-command `plugin-src/qt/scripts/run_demo.py --project PATH` copies independent synthetic inputs, calculates eleven declared trials, verifies exact reproduction and persists `demo-result.json`. A fresh CLI run exited zero with `verified=true`, `model_calls=0`, `native_reviewed_delivery=false` and bundle SHA-256 `aab220870070c51624084bc2fdb0dffb72a13fbda029637fcf20d1f4b01837c2`. All six focused numerical tests passed in 2.644 seconds, including the new saved-result and no-overwrite regression. This demonstrates the offline numerical product without requiring a model service or changing sandbox policy. It does not replace the outstanding native-agent acceptance checks.
+
 ## Native Kimi package increment, 29 December 2026
 
 The independent source under `plugin-src/qt` follows the longer local QT contract. Its numerical engine was published separately in `347a444`. This increment adds the native manifest, two commands and skills, nine profiles, journal corroboration and durable controller. These components remain separate from the earlier Copilot portfolio extension.

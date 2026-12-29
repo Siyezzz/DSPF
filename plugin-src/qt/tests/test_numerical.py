@@ -8,6 +8,7 @@ from runtime.common import QTError, atomic, digest, load, sha
 from runtime.config import read_bars, read_config, validate
 from runtime.numerical import produce, verify_bundle
 from scripts.demo import create
+from scripts.run_demo import run
 
 
 class NumericalTests(unittest.TestCase):
@@ -18,6 +19,19 @@ class NumericalTests(unittest.TestCase):
         self.source = Path(create(self.root)["config"])
         self.config, self.data = read_config(self.source)
         self.bars = read_bars(self.data, self.config)
+
+    def test_offline_demo_persists_verified_result_and_preserves_existing_project(self):
+        project = self.root / "offline-demo"
+        result = run(project)
+        self.assertTrue(result["verified"])
+        self.assertFalse(result["native_reviewed_delivery"])
+        verified = verify_bundle(project / "calculation", project / "qt-config.json")
+        self.assertEqual(result["bundle_sha256"], verified["bundle_sha256"])
+        self.assertEqual(load(project / "demo-result.json"), result)
+        before = {str(path.relative_to(project)): sha(path) for path in project.rglob("*") if path.is_file()}
+        with self.assertRaisesRegex(QTError, "preserved"):
+            run(project)
+        self.assertEqual(before, {str(path.relative_to(project)): sha(path) for path in project.rglob("*") if path.is_file()})
 
     def test_exact_cash_lots_and_costs(self):
         result = simulate(self.config, self.bars)

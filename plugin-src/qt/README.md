@@ -18,6 +18,23 @@ The host is trusted to supply its own real journal and correct session linkage. 
 
 QT tests a declared, long-only monthly momentum rule on a balanced panel. This is a research service, not a broker, recommendation or order generator. The monthly portfolio briefs in the parent repository are separate products. The bundled two-symbol example uses **invented** adjusted prices and volumes, January 2023 to June 2024. Its sample is too small to establish performance.
 
+## Run the offline example
+
+Python 3.14 and its standard library are sufficient. This command needs no Copilot, Kimi, API key, network connection or OS sandbox configuration. Use a new or empty project directory. From the repository root run the following PowerShell commands.
+
+```powershell
+$client = Join-Path $env:TEMP ('qt-demo-' + [guid]::NewGuid())
+py -3.14 -B .\plugin-src\qt\scripts\run_demo.py --project $client
+```
+
+The command copies the synthetic inputs, produces all numerical artifacts, independently reproduces the bundle and saves `demo-result.json`. Successful execution exits with code zero and reports `verified` as true. It refuses to overwrite an existing project. The report is `calculation/research-report.md` beneath the chosen directory. This is an offline numerical demonstration. It executes zero model calls and does not complete the native reviewed-delivery workflow.
+
+## Environment and permissions
+
+The submission brief requires a working prototype and reviewable verification evidence. It does not prescribe Copilot, the current OS sandbox, or a particular sandbox configuration. The QT design separately requires genuine delegation, permissions, frozen evidence and recovery. These remain relevant to its native workflow.
+
+The development sandbox blocked the installed Kimi host's configuration watcher with an OS permission error. That observation concerns the current development environment. It does not establish that the package fails on a normal configured Kimi host. Native execution remains unverified here. Removing checks or relabeling a synthetic run cannot provide native verification. Do not disable permissions or copy credentials into this project to run the offline example.
+
 ## Reproduce the numbers without a model
 
 Run from this directory with Python 3.14. Use an unused project path outside the plugin; the copier refuses to replace inputs. In PowerShell:

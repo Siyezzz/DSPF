@@ -25,6 +25,17 @@ The independent [QT plugin source](plugin-src/qt/README.md) implements lagged mo
 
 The [verification register](docs/verification.md) records commands, artifact identities and limits. These results establish a prototype research workflow, not live investment performance or general reliability.
 
+## Run QT offline
+
+The [self-contained QT example](plugin-src/qt/README.md#run-the-offline-example) runs numerical production and exact reproduction without a model host, credentials, network or sandbox configuration. Use a new directory.
+
+```powershell
+$client = Join-Path $env:TEMP ('qt-demo-' + [guid]::NewGuid())
+py -3.14 -B .\plugin-src\qt\scripts\run_demo.py --project $client
+```
+
+A successful run saves `demo-result.json` with `verified` set to true and the synthetic report under `calculation/`. It makes zero model calls. The native agent workflow has separate acceptance requirements and remains unverified in the current restricted environment.
+
 ## Start here
 
 The financial core and controller use only Python's standard library; no pip packages are required. Verified environment: Python 3.14.3, Node 24.15.0 and Git on Windows. Other versions and systems are unverified. Git is required for history/packaging checks; Node is required by the repository verifier's extension syntax check. Fresh model work also needs a configured Copilot host. Provider acquisition needs network access.
