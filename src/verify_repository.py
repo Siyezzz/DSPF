@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     failures = []
-    source_files = sorted((ROOT / "src").rglob("*.py")) + sorted((ROOT / "tests").rglob("*.py"))
+    source_files = sorted(path for folder in (ROOT / "src", ROOT / "tests", ROOT / "plugin-src" / "qt") for path in folder.rglob("*.py"))
     for path in source_files:
         raw = path.read_bytes()
         tree = ast.parse(raw, filename=str(path))

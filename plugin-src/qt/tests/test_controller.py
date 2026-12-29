@@ -120,6 +120,21 @@ class ControllerTests(unittest.TestCase):
         with self.assertRaisesRegex(QTError, "session"):
             self.controller.initialize(self.config, "other-session", "main")
 
+    def test_recovery_preserves_completed_attempt_for_exact_return_acceptance(self):
+        lead, lead_started = self.begin(self.controller.available(self.controller.read())[0])
+        child, started = self.begin(self.controller.available(self.controller.read())[0])
+        state = self.controller.read()
+        completed = self.packet(state["jobs"][child["job_id"]], "completed", started["agent_id"])
+        running = self.packet(state["jobs"][lead["job_id"]], "running", lead_started["agent_id"])
+        recovered = self.controller.recover(state["state_revision"], [running, completed])
+        job_state = recovered["state"]["jobs"][child["job_id"]]
+        self.assertEqual(job_state["active_attempt"], child["active_attempt"])
+        self.assertEqual(job_state["attempts"][-1]["recovery_observation"], completed)
+        self.assertEqual(recovered["state"]["next_step"], "accept_completed_return")
+        self.assertNotIn(child["job_id"], {item["job_id"] for item in self.controller.available(recovered["state"])})
+        self.submit(child, started)
+        self.assertEqual(self.controller.read()["jobs"][child["job_id"]]["status"], "accepted")
+
     def test_timeout_pause_trace_and_input_tamper(self):
         job = self.controller.available(self.controller.read())[0]
         self.begin(job)

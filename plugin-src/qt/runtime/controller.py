@@ -431,6 +431,8 @@ class Controller:
                         buckets["running"].append(job_id)
                     elif packet["status"] == "completed":
                         buckets["pending"].append(job_id)
+                        job["attempts"][-1]["recovery_observation"] = packet
+                        state["next_step"] = "accept_completed_return"
                     else:
                         buckets["missing"].append(job_id)
                 except QTError as error:
