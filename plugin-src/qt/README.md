@@ -2,9 +2,11 @@
 
 ## Implementation and acceptance status
 
+The package supports Kimi and Copilot task evidence through separate host adapters. Select `kimi-native` or `copilot-native` in the project policy. The model provider is configured by the host. Copilot use does not require installing Kimi. The same task-identity, numerical reproduction and review gates apply to both adapters.
+
 The native package includes `/qt:start`, `/qt:evo`, two lead profiles, seven specialist profiles and a deterministic controller. Generator coverage requires three specialist returns. Each Critic round requires four returns, with fresh agent identities. Two clean full rounds on the exact frozen candidate permit finalization. Completed output is copied to `output/<run_id>/`, and `verify` rechecks the saved evidence and reproduces numerical artifacts.
 
-The controller has been exercised with constructed host observations, including repair, review reset, timeout, pause, trace recovery, raw-input changes and failed-freeze retry. Native journal parsing has constructed-event tests. These checks do not establish a real nested Kimi delivery. The current host-start attempt failed when sandbox policy denied its configuration file watcher. Native installation, real nested execution and model-backed evolution remain acceptance gaps. Evolution is experimental. Consult [its current limitations](references/evolution.md) before invoking it.
+The controller has been exercised with constructed host observations, including repair, review reset, timeout, pause, trace recovery, raw-input changes and failed-freeze retry. Both native journal parsers have constructed-event tests. These checks do not establish a real nested delivery through either native adapter. A prior host-start attempt failed when sandbox policy denied its configuration file watcher. Real nested execution and model-backed evolution remain acceptance gaps until separately evidenced. Evolution is experimental. Consult [its current limitations](references/evolution.md) before invoking it.
 
 ## Native operating workflow
 

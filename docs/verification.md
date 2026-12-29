@@ -55,6 +55,14 @@ Evolution in this independent package is experimental capture-and-retain. It doe
 
 Record actual commands, versions, artifact identities and failures. Deterministic regressions, prepared returns, saved historical execution and fresh model work establish different facts.
 
+## QT Copilot host adapter and execution attempt
+
+The standalone QT adapter now accepts `copilot-native` evidence in addition to the existing Kimi evidence source. Its event checks require one session identity, the exact owning tool call and task prompt marker, the owning parent agent, a matching child identity and a terminal event tied to the same tool call. The adapter deliberately uses `agentId` on the owning tool event for parent identity. Copilot event `parentId` is chronological linkage, not agent ancestry. Both host parsers and the complete QT package suite passed 21 tests in 151.141 seconds. The repository verifier checked 35 Python files and three checks with no failures.
+
+A real nested Copilot run initialized a fresh external synthetic QT project and dispatched its generator lead against an unchanged package, version `0.2.0`, SHA-256 `bfd8c5541cfe5485c101ca6c73e13e0149c24000cf4590ecfc4c55bbf8ee473f`. Native start and terminal evidence corroborated the host task. The model endpoint failed after five retries with HTTP 502 and `net::ERR_CONNECTION_CLOSED`. The controller recorded the observed failure at revision three. It accepted zero jobs, completed zero generator specialists, completed zero critic rounds and verified no delivery. The run remains blocked and is evidence of host integration up to the failed provider call, not a successful QT team execution. Its concise result record is at `submission/qt-live-current/run-result.json`; full private conversation traces were not copied into the project.
+
+The host-facing instructions now describe both evidence sources and their identity checks. A real complete nested run remains unverified until the current host model endpoint can return task results.
+
 ## QT Copilot command integration
 
 ### Actual native delivery

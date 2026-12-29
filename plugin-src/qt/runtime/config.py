@@ -68,7 +68,7 @@ def validate(value):
     integer(policy["max_stage_attempts"], "max_stage_attempts", 1, 20)
     integer(policy["max_rounds"], "max_rounds", 2, 20)
     require(type(policy["clean_reviews_required"]) is int and policy["clean_reviews_required"] == 2, "fixed acceptance requires two clean full reviews")
-    require(policy["host_evidence"] in ("kimi-native", "constructed-test"), "explicit host evidence class required")
+    require(policy["host_evidence"] in ("kimi-native", "copilot-native", "constructed-test"), "explicit host evidence class required")
     stress = value["stress"]
     keys(stress, {"lookbacks", "top_k", "cost_multipliers", "extra_lag_months"}, "stress")
     for name in stress:
