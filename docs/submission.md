@@ -17,8 +17,6 @@ Tiltwise is an individual AI-native portfolio research company prototype. The su
 | Meaningful commits and complete hidden Git history | The package command includes complete selected HEAD, branch, tag and remote-tracking ancestry and verifies a non-shallow repository |
 | One archive named studentID-aic.zip without secrets | The identity-aware package command enforces the confirmed filename and excludes local runtime and configuration |
 
-The [complete file guide](file-guide.md) inventories every tracked source, test, prompt, skill, report, manifest and configuration file and explains the main dependencies.
-
 ## Recommended inspection order
 
 1. Read the company brief and annotated workflow.
