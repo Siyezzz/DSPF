@@ -1,0 +1,26 @@
+{
+  "outcome": "BLOCKED",
+  "project": "E:\\OneDrive\\DSPF\\submission\\qt-live-current",
+  "run_id": "106322c210e842cda084a28096d837e0",
+  "controller_status": "IN_PROGRESS",
+  "state_revision": 3,
+  "attempts_used": 1,
+  "package_version": {
+    "sha256": "bfd8c5541cfe5485c101ca6c73e13e0149c24000cf4590ecfc4c55bbf8ee473f",
+    "version": "0.2.0"
+  },
+  "current_package_sha256": "bfd8c5541cfe5485c101ca6c73e13e0149c24000cf4590ecfc4c55bbf8ee473f",
+  "package_unchanged_since_fresh_init": true,
+  "native_task_error": "Agent general-purpose failed: Failed to get response from the AI model; retried 5 times (total retry wait time: 15.08 seconds) Last error: 502 Please check your firewall rules and network connection then try again. Error Code: net::ERR_CONNECTION_CLOSED.",
+  "failed_task_observation": ".qt\\host\\be48abd477c2e1ecdda39b6e-failed.json",
+  "observation_error": null,
+  "accepted_jobs": 0,
+  "generator_children_completed": 0,
+  "critic_rounds_completed": 0,
+  "delivery_verified": false,
+  "preserved_prior_attempt": "preserved-first-attempt",
+  "data_kind": "independently-constructed-synthetic",
+  "source_changes_made_by_execution": false,
+  "failed_attempt_outcome": "failed",
+  "next_step": "dispatch_lead"
+}
