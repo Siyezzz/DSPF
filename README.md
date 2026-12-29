@@ -63,6 +63,7 @@ The prototype accepts six explicit sleeve weights summing to one. Returns, expos
 | Source acquisition and example requests | [Acquisition](src/acquire.py), [house mandate](examples/mandate.json), [synthetic fixtures](tests/fixtures) |
 | Product outputs and operating evidence | [Accepted reports](docs/evidence/released/README.md), [execution record](docs/evidence/corrected-research.md) |
 | Verification and submission | [Verification register](docs/verification.md), [submission guide](docs/submission.md) |
+| Every tracked file and its purpose | [Complete file guide](docs/file-guide.md) |
 | Additional quantitative research component | [QT source and scope](plugin-src/qt/README.md) |
 
 ## Packaging
