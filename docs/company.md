@@ -26,7 +26,7 @@ The analytical scope includes one-, three- and twelve-month returns, supplied si
 
 The operating source is the Kenneth R. French Data Library's six value-weighted monthly size/book-to-market portfolios, with returns declared in percent. The supplied house mandate contains approved allocation, benchmark and scenario assumptions; it is not a record of actual client holdings. Raw provider archives stay private. Deliberately selected factual numeric research extracts and derived briefs may be published with owner approval, provenance, visible declared assumptions and exact scope. This does not establish a provider redistribution licence or authorize unrelated private source publication.
 
-The established foundation is `src/style_snapshot.py`, a standard-library calculator retained from the predecessor prototype. The [verification register](verification.md) distinguishes actual research acceptance, fresh deterministic checks, host limitations and portable-archive results. The [dated legacy record](legacy-foundation-2026-12-21.md) preserves earlier evidence.
+The six-series calculation foundation is `src/style_snapshot.py`, a standard-library spread calculator. The current service also uses `src/analytics.py` for portfolio metrics and `src/tiltwise.py` for research workflow and release controls. Current releases and execution evidence are summarized in the [verification register](verification.md) and [release history](evidence/corrected-research.md).
 
 ## Operating model
 

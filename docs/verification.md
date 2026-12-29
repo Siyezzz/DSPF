@@ -4,7 +4,7 @@ Updated 2026-12-24. A result applies only to the files, inputs, versions, and en
 
 Current acceptance: both corrected September/October candidates were substantively inspected and released by the delegated manager on 24 December. Each complete private export reproduced 144 metrics, six accepted returns and four clean reviews. Both responsive reports passed bounded desktop/mobile layout checks. The QT implementation passed 51 Python tests, with the final focused evolution regressions rerun; the latest eight constructed-host Node tests pass after terminal reconciliation. Native registration, status I/O and one accepted analyst return are verified. The actual native delivery failed at the writer after a delayed host timeout, with no candidate or reviews. The earlier full-history extraction passed its then-current 38 tests; no new archive extraction is claimed for this change. [Selected reports](evidence/released/README.md) and [execution provenance](evidence/corrected-research.md) describe scope and exclusions; both defective originals remain held.
 
-The predecessor calculator's dated acceptance record is preserved in the [legacy record](legacy-foundation-2026-12-21.md). Its current regression tests are included in the fresh integrated run; the earlier independent historical arithmetic has not been rerun.
+The predecessor calculator's dated acceptance record is preserved in the [legacy record](legacy-foundation-2026-12-21.md). Its current regression tests are included in the integrated suite; the independent historical arithmetic described in that record has not been rerun.
 
 ## Offline entry point and submission review, 29 December 2026
 

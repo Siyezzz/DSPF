@@ -10,7 +10,7 @@ Tiltwise is an individual AI-native portfolio research company prototype. The su
 | Annotated team and workflow diagram with design note | [Workflow diagram](workflow.md#annotated-workflow) and surrounding coordination explanation |
 | Role inputs, outputs, tools, skills, knowledge and permissions | [Role contracts](workflow.md#role-contracts), [agent prompts](../.github/agents), [reusable skills](../.github/skills) |
 | Agent decisions distinguished from deterministic rules and owner approvals | [Workflow guide](workflow.md), [controller](../src/tiltwise.py), [analytics](../src/analytics.py) |
-| Prototype code, prompts, skills, configuration, inputs and outputs | [File guide](../README.md#file-guide), [examples](../examples), [synthetic fixtures](../tests/fixtures), [accepted reports](evidence/released/README.md) |
+| Prototype code, prompts, skills, configuration, inputs and outputs | [Repository overview](../README.md), [examples](../examples), [synthetic fixtures](../tests/fixtures), [accepted reports](evidence/released/README.md) |
 | Verification, updates and recovery evidence | [Verification register](verification.md), [operating provenance](evidence/corrected-research.md), [evaluated schema change](evidence/focus-range-v1/README.md) |
 | Root README with setup, run instructions, dependencies and repository URL | [Root README](../README.md) |
 | Author identity in the private submission | The packaging identity option inserts the confirmed name and student ID into a temporary submission README and commits it there |
