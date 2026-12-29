@@ -17,6 +17,7 @@ The service is research-only. It does not classify arbitrary security holdings, 
 ## See the delivered reports
 
 - Open the accepted [September 2026 report](docs/evidence/released/2026-09/reading.html) and [October 2026 report](docs/evidence/released/2026-10/reading.html).
+- For the separate QT strategy experiment, read the [synthetic research report](docs/evidence/qt/research-report.md) and [reproduce its 11 trials and check the five saved files](docs/evidence/qt/README.md). The small, invented sample supports a software check only.
 - Review each report’s [source, release and review records](docs/evidence/released/README.md). The complete private exports were independently reproduced and checked before release. Public files contain selected derived reports and records, while raw provider data and private execution traces remain excluded.
 - Read the [company and customer description](docs/company.md) and the [submission guide](docs/submission.md) for the product’s scope and deliverable map.
 
