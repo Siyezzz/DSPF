@@ -6,6 +6,8 @@ Project repository: <https://github.com/Siyezzz/DSPF>
 
 Tiltwise is a research prototype for independent investment teams and portfolio advisers. It turns supplied equity-style portfolio and benchmark data into a concise review of performance, allocation, risk and declared scenarios. Deterministic Python calculations keep financial numbers reproducible. Separate analyst, writer and critic roles interpret and challenge the evidence. An accountable owner decides whether a reviewed report is released.
 
+The name combines “tilt”, a portfolio’s exposure toward investment styles such as size or value, with “wise”, reflecting careful, evidence-based judgment.
+
 ## What an analyst can do
 
 Provide returns for the six size/book-to-market styles, explicit portfolio and benchmark weights, a research period and any scenario assumptions. Tiltwise calculates supported comparisons and identifies missing or incompatible evidence. The analyst receives a brief with source attribution, observation periods, units, assumptions and review records.
